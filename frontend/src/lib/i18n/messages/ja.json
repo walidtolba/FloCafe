@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "サイドバー",
     "navLayoutSidebarHint": "ページを左側のサイドバーに一覧表示します。",
     "navLayoutTopbar": "上部メニューバー",
-    "navLayoutTopbarHint": "ページを上部のメニューバーに表示します。POSではカテゴリが左側にグリッド表示されます。"
+    "navLayoutTopbarHint": "ページを上部のメニューバーに表示します。POSではカテゴリが左側にグリッド表示されます。",
+    "clearSalesTitle": "売上データを消去",
+    "clearSalesDescription": "すべての注文、伝票、支払い、返金、シフト、日次締めを削除します。商品、カテゴリ、顧客、スタッフ、設定、在庫は保持されます。事前に自動でバックアップが作成されます。",
+    "clearSalesButton": "売上データを消去…",
+    "clearSalesDialogBody": "すべての注文、伝票、支払い、返金、シフト、日次締めを完全に削除します。注文番号と伝票番号は1から振り直されます。",
+    "clearSalesDialogKeeps": "商品、カテゴリ、オプション、価格と原価、顧客、スタッフ、設定、在庫数は保持されます。",
+    "clearSalesCounts": "削除対象: 注文 {orders} 件、伝票 {bills} 件、返金 {refunds} 件、日次締め {closures} 件。",
+    "clearSalesMasterPinPrompt": "すべての売上データを消去するには、端末のマスターPINを入力してください。",
+    "clearSalesFailed": "売上データを消去できませんでした",
+    "clearSalesDone": "売上データを消去しました（注文 {orders} 件を削除）。"
   },
   "setup": {
     "alreadyCompleted": "このインストールではセットアップが完了しています。ログインへ移動します…",
@@ -3046,6 +3055,7 @@
       "last7": "過去7日間",
       "thisMonth": "今月",
       "lastMonth": "先月",
+      "day": "日付を選択",
       "custom": "カスタム"
     },
     "from": "開始",

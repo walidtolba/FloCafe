@@ -419,7 +419,7 @@ function loadProfitItems(startDate: string, endDate: string): ProfitItemRow[] {
   const windowEnd = reportDayBounds(endDate)[1];
   // Cost comes from the sale-time snapshot; rows created before the snapshot
   // existed fall back to the item's current variant/product cost.
-  return getDatabase().prepare(`
+  const rows = getDatabase().prepare(`
     SELECT oi.order_id, o.created_at, oi.product_id, oi.product_name, oi.quantity,
       (oi.subtotal - COALESCE(oi.discount_amount, 0)) AS net_sales,
       COALESCE(oi.unit_cost, pv.cost_price, p.cost, 0) AS unit_cost,
@@ -432,6 +432,51 @@ function loadProfitItems(startDate: string, endDate: string): ProfitItemRow[] {
       AND o.status != 'cancelled'
       AND oi.status NOT IN ('cancelled', 'voided', 'refunded', 'void_adjustment')
   `).all(windowStart, windowEnd) as ProfitItemRow[];
+  return applyAmountRefunds(rows);
+}
+
+/**
+ * Item refunds already drop out through the item status; amount refunds (a
+ * sum or the whole bill) only exist in `refunds`, so they reduce each order's
+ * net sales by the refunded share of what was paid. A fully refunded order is
+ * treated as reversed, so its cost is removed too.
+ */
+function applyAmountRefunds(rows: ProfitItemRow[]): ProfitItemRow[] {
+  const orderIds = [...new Set(rows.map((row) => row.order_id))];
+  if (orderIds.length === 0) return rows;
+  const db = getDatabase();
+  const minorFactor = getCurrencyMinorUnitFactor(getTenantCurrency(db));
+  const refundedShare = new Map<number, number>();
+  for (let start = 0; start < orderIds.length; start += 500) {
+    const chunk = orderIds.slice(start, start + 500);
+    const placeholders = chunk.map(() => '?').join(',');
+    const totals = db.prepare(`
+      SELECT b.order_id,
+        SUM(b.paid_amount) AS paid,
+        COALESCE(SUM((SELECT SUM(r.amount_cents) FROM refunds r WHERE r.bill_id = b.id AND r.order_item_id IS NULL)), 0) AS refunded_cents
+      FROM bills b
+      WHERE b.order_id IN (${placeholders})
+      GROUP BY b.order_id
+    `).all(...chunk) as { order_id: number; paid: number; refunded_cents: number }[];
+    for (const total of totals) {
+      const paid = Number(total.paid) || 0;
+      const refunded = (Number(total.refunded_cents) || 0) / minorFactor;
+      if (paid > 0 && refunded > 0) refundedShare.set(total.order_id, Math.min(1, refunded / paid));
+    }
+  }
+  if (refundedShare.size === 0) return rows;
+  return rows.map((row) => {
+    const share = refundedShare.get(row.order_id);
+    if (!share) return row;
+    const fullyRefunded = share >= 0.9999;
+    return {
+      ...row,
+      net_sales: (Number(row.net_sales) || 0) * (1 - share),
+      unit_cost: fullyRefunded ? 0 : row.unit_cost,
+      quantity: fullyRefunded ? 0 : row.quantity,
+      cost_known: fullyRefunded ? 1 : row.cost_known,
+    };
+  });
 }
 
 function summariseProfit(rows: ProfitItemRow[]): ProfitTotals {
@@ -443,7 +488,7 @@ function summariseProfit(rows: ProfitItemRow[]): ProfitTotals {
     netSales += Number(row.net_sales) || 0;
     cost += (Number(row.unit_cost) || 0) * (Number(row.quantity) || 0);
     itemsSold += Number(row.quantity) || 0;
-    orders.add(row.order_id);
+    if (Number(row.quantity) || Number(row.net_sales)) orders.add(row.order_id);
   }
   const profit = netSales - cost;
   return {
@@ -482,6 +527,7 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
     }
     const products = new Map<string, { productId: string; name: string; quantity: number; netSales: number; cost: number; missingCost: boolean }>();
     for (const row of rows) {
+      if (!Number(row.quantity) && !Number(row.net_sales)) continue;
       const key = bucketKey(localDateInTimezone(parseDbTimestamp(row.created_at), timeZone, startTime));
       const bucket = buckets.get(key) ?? { netSales: 0, cost: 0 };
       const lineCost = (Number(row.unit_cost) || 0) * (Number(row.quantity) || 0);

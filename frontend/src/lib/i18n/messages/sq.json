@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Shiriti anësor",
     "navLayoutSidebarHint": "Faqet renditen në një shirit anësor në të majtë.",
     "navLayoutTopbar": "Shiriti i menysë sipër",
-    "navLayoutTopbarHint": "Faqet në një shirit menyje sipër; te POS kategoritë shfaqen si rrjetë në të majtë."
+    "navLayoutTopbarHint": "Faqet në një shirit menyje sipër; te POS kategoritë shfaqen si rrjetë në të majtë.",
+    "clearSalesTitle": "Pastro të dhënat e shitjeve",
+    "clearSalesDescription": "Fshin të gjitha porositë, faturat, pagesat, rimbursimet, turnet dhe mbylljet e ditës. Produktet, kategoritë, klientët, stafi, cilësimet dhe stoku ruhen. Paraprakisht krijohet automatikisht një kopje rezervë.",
+    "clearSalesButton": "Pastro të dhënat e shitjeve…",
+    "clearSalesDialogBody": "Kjo fshin përgjithmonë çdo porosi, faturë, pagesë, rimbursim, turn dhe mbyllje dite. Numrat e porosive dhe faturave nisin sërish nga 1.",
+    "clearSalesDialogKeeps": "Produktet, kategoritë, shtesat, çmimet dhe kostot, klientët, stafi, cilësimet dhe nivelet e stokut ruhen.",
+    "clearSalesCounts": "Do të fshihen: {orders} porosi, {bills} fatura, {refunds} rimbursime, {closures} mbyllje dite.",
+    "clearSalesMasterPinPrompt": "Fut PIN-in kryesor të pajisjes për të pastruar të gjitha të dhënat e shitjeve.",
+    "clearSalesFailed": "Pastrimi i të dhënave të shitjeve dështoi",
+    "clearSalesDone": "Të dhënat e shitjeve u pastruan (u hoqën {orders} porosi)."
   },
   "setup": {
     "alreadyCompleted": "Konfigurimi në këtë instalim është përfunduar. Po ridrejtohemi te hyrja...",
@@ -3046,6 +3055,7 @@
       "last7": "7 ditët e fundit",
       "thisMonth": "Këtë muaj",
       "lastMonth": "Muajin e kaluar",
+      "day": "Zgjidh një ditë",
       "custom": "I personalizuar"
     },
     "from": "Nga",

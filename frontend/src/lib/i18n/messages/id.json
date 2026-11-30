@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Bilah samping",
     "navLayoutSidebarHint": "Halaman tercantum di bilah samping sebelah kiri.",
     "navLayoutTopbar": "Bilah menu atas",
-    "navLayoutTopbarHint": "Halaman di bilah menu atas; di POS kategori tampil sebagai kisi di sebelah kiri."
+    "navLayoutTopbarHint": "Halaman di bilah menu atas; di POS kategori tampil sebagai kisi di sebelah kiri.",
+    "clearSalesTitle": "Hapus data penjualan",
+    "clearSalesDescription": "Menghapus semua pesanan, tagihan, pembayaran, pengembalian dana, shift, dan tutup hari. Produk, kategori, pelanggan, staf, pengaturan, dan stok tetap disimpan. Cadangan dibuat otomatis sebelumnya.",
+    "clearSalesButton": "Hapus data penjualan…",
+    "clearSalesDialogBody": "Ini menghapus permanen setiap pesanan, tagihan, pembayaran, pengembalian dana, shift, dan tutup hari. Nomor pesanan dan tagihan dimulai lagi dari 1.",
+    "clearSalesDialogKeeps": "Produk, kategori, tambahan, harga dan biaya, pelanggan, staf, pengaturan, dan tingkat stok tetap disimpan.",
+    "clearSalesCounts": "Akan dihapus: {orders} pesanan, {bills} tagihan, {refunds} pengembalian dana, {closures} tutup hari.",
+    "clearSalesMasterPinPrompt": "Masukkan PIN Master perangkat untuk menghapus semua data penjualan.",
+    "clearSalesFailed": "Gagal menghapus data penjualan",
+    "clearSalesDone": "Data penjualan dihapus ({orders} pesanan dihapus)."
   },
   "setup": {
     "alreadyCompleted": "Pengaturan awal sudah selesai dilakukan pada instalasi ini. Mengalihkan ke layar masuk…",
@@ -3046,6 +3055,7 @@
       "last7": "7 hari terakhir",
       "thisMonth": "Bulan ini",
       "lastMonth": "Bulan lalu",
+      "day": "Pilih hari",
       "custom": "Kustom"
     },
     "from": "Dari",

@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "側邊欄",
     "navLayoutSidebarHint": "頁面列在左側的側邊欄中。",
     "navLayoutTopbar": "頂部選單列",
-    "navLayoutTopbarHint": "頁面顯示在頂部選單列中；在收銀台，分類以格狀顯示在左側。"
+    "navLayoutTopbarHint": "頁面顯示在頂部選單列中；在收銀台，分類以格狀顯示在左側。",
+    "clearSalesTitle": "清除銷售資料",
+    "clearSalesDescription": "刪除所有訂單、帳單、付款、退款、班次和日結。商品、分類、顧客、員工、設定和庫存會保留。操作前會自動建立備份。",
+    "clearSalesButton": "清除銷售資料…",
+    "clearSalesDialogBody": "此操作將永久刪除所有訂單、帳單、付款、退款、班次和日結。訂單編號和帳單編號將從 1 重新開始。",
+    "clearSalesDialogKeeps": "商品、分類、加料、價格與成本、顧客、員工、設定和庫存數量會保留。",
+    "clearSalesCounts": "將刪除：{orders} 筆訂單、{bills} 張帳單、{refunds} 筆退款、{closures} 次日結。",
+    "clearSalesMasterPinPrompt": "輸入裝置主 PIN 以清除所有銷售資料。",
+    "clearSalesFailed": "清除銷售資料失敗",
+    "clearSalesDone": "已清除銷售資料（刪除了 {orders} 筆訂單）。"
   },
   "setup": {
     "alreadyCompleted": "此安裝已完成設定。正在跳轉到登入…",
@@ -3046,6 +3055,7 @@
       "last7": "最近 7 天",
       "thisMonth": "本月",
       "lastMonth": "上個月",
+      "day": "選擇日期",
       "custom": "自訂"
     },
     "from": "從",

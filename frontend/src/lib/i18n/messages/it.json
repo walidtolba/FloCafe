@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Barra laterale",
     "navLayoutSidebarHint": "Pagine elencate in una barra laterale a sinistra.",
     "navLayoutTopbar": "Barra dei menu superiore",
-    "navLayoutTopbarHint": "Pagine in una barra dei menu in alto; nel POS le categorie appaiono come griglia a sinistra."
+    "navLayoutTopbarHint": "Pagine in una barra dei menu in alto; nel POS le categorie appaiono come griglia a sinistra.",
+    "clearSalesTitle": "Cancella dati di vendita",
+    "clearSalesDescription": "Elimina tutti gli ordini, conti, pagamenti, rimborsi, turni e chiusure di giornata. Prodotti, categorie, clienti, personale, impostazioni e scorte vengono mantenuti. Prima viene creato automaticamente un backup.",
+    "clearSalesButton": "Cancella dati di vendita…",
+    "clearSalesDialogBody": "Questa operazione elimina definitivamente ogni ordine, conto, pagamento, rimborso, turno e chiusura di giornata. La numerazione di ordini e conti riparte da 1.",
+    "clearSalesDialogKeeps": "Prodotti, categorie, extra, prezzi e costi, clienti, personale, impostazioni e livelli di scorta vengono mantenuti.",
+    "clearSalesCounts": "Da eliminare: {orders} ordini, {bills} conti, {refunds} rimborsi, {closures} chiusure di giornata.",
+    "clearSalesMasterPinPrompt": "Inserisci il PIN master del dispositivo per cancellare tutti i dati di vendita.",
+    "clearSalesFailed": "Impossibile cancellare i dati di vendita",
+    "clearSalesDone": "Dati di vendita cancellati ({orders} ordini rimossi)."
   },
   "setup": {
     "alreadyCompleted": "La configurazione è già stata completata su questa installazione. Reindirizzamento all'accesso…",
@@ -3046,6 +3055,7 @@
       "last7": "Ultimi 7 giorni",
       "thisMonth": "Questo mese",
       "lastMonth": "Mese scorso",
+      "day": "Scegli un giorno",
       "custom": "Personalizzato"
     },
     "from": "Dal",

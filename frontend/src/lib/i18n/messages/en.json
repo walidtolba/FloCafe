@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Sidebar",
     "navLayoutSidebarHint": "Pages listed in a sidebar on the left.",
     "navLayoutTopbar": "Top menu bar",
-    "navLayoutTopbarHint": "Pages in a menu bar at the top; on POS the categories appear as a grid on the left."
+    "navLayoutTopbarHint": "Pages in a menu bar at the top; on POS the categories appear as a grid on the left.",
+    "clearSalesTitle": "Clear Sales Data",
+    "clearSalesDescription": "Deletes all orders, bills, payments, refunds, shifts and day closes. Products, categories, customers, staff, settings and stock are kept. A backup is created automatically beforehand.",
+    "clearSalesButton": "Clear Sales Data…",
+    "clearSalesDialogBody": "This permanently deletes every order, bill, payment, refund, shift and day close. Order and bill numbers start again from 1.",
+    "clearSalesDialogKeeps": "Products, categories, add-ons, prices and costs, customers, staff, settings and stock levels are kept.",
+    "clearSalesCounts": "To delete: {orders} orders, {bills} bills, {refunds} refunds, {closures} day closes.",
+    "clearSalesMasterPinPrompt": "Enter your device Master PIN to clear all sales data.",
+    "clearSalesFailed": "Clearing sales data failed",
+    "clearSalesDone": "Sales data cleared ({orders} orders removed)."
   },
   "setup": {
     "alreadyCompleted": "Setup has already been completed on this install. Redirecting to login…",
@@ -3046,6 +3055,7 @@
       "last7": "Last 7 days",
       "thisMonth": "This month",
       "lastMonth": "Last month",
+      "day": "Pick a day",
       "custom": "Custom"
     },
     "from": "From",

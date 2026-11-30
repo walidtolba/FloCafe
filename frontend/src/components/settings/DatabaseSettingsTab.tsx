@@ -7,6 +7,7 @@ import {
   RefreshCw,
   HardDrive,
   AlertTriangle,
+  Eraser,
   CheckCircle2,
   CloudOff,
   UploadCloud,
@@ -142,6 +143,7 @@ export interface DatabaseSettingsTabProps {
   onRequestPinGate: (gate: PinGate) => void;
   onRunHealthCheck: () => void;
   onRequestInitializeDb: () => void;
+  onRequestClearSales: () => void;
   confirm: (message: string, options?: { title?: string; confirmLabel?: string; destructive?: boolean }) => Promise<boolean>;
 }
 
@@ -211,6 +213,7 @@ export function DatabaseSettingsTab({
   onRequestPinGate,
   onRunHealthCheck,
   onRequestInitializeDb,
+  onRequestClearSales,
   confirm,
 }: DatabaseSettingsTabProps) {
   const t = useTranslations('settings');
@@ -853,6 +856,22 @@ export function DatabaseSettingsTab({
               </button>
             </div>
           )}
+        </div>
+
+        <div className="bg-card rounded-xl border border-amber-300/70 p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Eraser size={20} className="text-amber-600" />
+            <h2 className="font-semibold text-amber-600">{t('clearSalesTitle')}</h2>
+          </div>
+          <p className="text-sm text-muted-foreground mb-4">
+            {t('clearSalesDescription')}
+          </p>
+          <button
+            onClick={onRequestClearSales}
+            className="px-5 py-2 text-sm bg-amber-600 text-white rounded-lg hover:opacity-90 font-medium"
+          >
+            {t('clearSalesButton')}
+          </button>
         </div>
 
         {/* Danger Zone: Initialize Database */}

@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Thanh bên",
     "navLayoutSidebarHint": "Các trang được liệt kê trong thanh bên bên trái.",
     "navLayoutTopbar": "Thanh menu trên cùng",
-    "navLayoutTopbarHint": "Các trang nằm trong thanh menu phía trên; ở POS, danh mục hiển thị dạng lưới bên trái."
+    "navLayoutTopbarHint": "Các trang nằm trong thanh menu phía trên; ở POS, danh mục hiển thị dạng lưới bên trái.",
+    "clearSalesTitle": "Xóa dữ liệu bán hàng",
+    "clearSalesDescription": "Xóa toàn bộ đơn hàng, hóa đơn, thanh toán, hoàn tiền, ca làm và chốt ngày. Sản phẩm, danh mục, khách hàng, nhân viên, cài đặt và tồn kho được giữ lại. Bản sao lưu được tạo tự động trước đó.",
+    "clearSalesButton": "Xóa dữ liệu bán hàng…",
+    "clearSalesDialogBody": "Thao tác này xóa vĩnh viễn mọi đơn hàng, hóa đơn, thanh toán, hoàn tiền, ca làm và chốt ngày. Số đơn hàng và hóa đơn sẽ bắt đầu lại từ 1.",
+    "clearSalesDialogKeeps": "Sản phẩm, danh mục, món thêm, giá và chi phí, khách hàng, nhân viên, cài đặt và mức tồn kho được giữ lại.",
+    "clearSalesCounts": "Sẽ xóa: {orders} đơn hàng, {bills} hóa đơn, {refunds} lần hoàn tiền, {closures} lần chốt ngày.",
+    "clearSalesMasterPinPrompt": "Nhập mã PIN chính của thiết bị để xóa toàn bộ dữ liệu bán hàng.",
+    "clearSalesFailed": "Không xóa được dữ liệu bán hàng",
+    "clearSalesDone": "Đã xóa dữ liệu bán hàng (đã xóa {orders} đơn hàng)."
   },
   "setup": {
     "alreadyCompleted": "Bản cài đặt này đã hoàn tất thiết lập. Đang chuyển đến đăng nhập…",
@@ -3046,6 +3055,7 @@
       "last7": "7 ngày qua",
       "thisMonth": "Tháng này",
       "lastMonth": "Tháng trước",
+      "day": "Chọn ngày",
       "custom": "Tùy chỉnh"
     },
     "from": "Từ",

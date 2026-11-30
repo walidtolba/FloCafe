@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "侧边栏",
     "navLayoutSidebarHint": "页面列在左侧的侧边栏中。",
     "navLayoutTopbar": "顶部菜单栏",
-    "navLayoutTopbarHint": "页面显示在顶部菜单栏中；在收银台，分类以网格形式显示在左侧。"
+    "navLayoutTopbarHint": "页面显示在顶部菜单栏中；在收银台，分类以网格形式显示在左侧。",
+    "clearSalesTitle": "清除销售数据",
+    "clearSalesDescription": "删除所有订单、账单、付款、退款、班次和日结。商品、分类、顾客、员工、设置和库存将保留。操作前会自动创建备份。",
+    "clearSalesButton": "清除销售数据…",
+    "clearSalesDialogBody": "此操作将永久删除所有订单、账单、付款、退款、班次和日结。订单号和账单号将从 1 重新开始。",
+    "clearSalesDialogKeeps": "商品、分类、加料、价格与成本、顾客、员工、设置和库存数量将保留。",
+    "clearSalesCounts": "将删除：{orders} 个订单、{bills} 张账单、{refunds} 笔退款、{closures} 次日结。",
+    "clearSalesMasterPinPrompt": "输入设备主 PIN 以清除所有销售数据。",
+    "clearSalesFailed": "清除销售数据失败",
+    "clearSalesDone": "已清除销售数据（删除了 {orders} 个订单）。"
   },
   "setup": {
     "alreadyCompleted": "此安装已完成设置。正在跳转到登录…",
@@ -3046,6 +3055,7 @@
       "last7": "最近 7 天",
       "thisMonth": "本月",
       "lastMonth": "上月",
+      "day": "选择日期",
       "custom": "自定义"
     },
     "from": "从",

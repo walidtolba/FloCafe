@@ -28,6 +28,7 @@ import { MasterPinPrompt } from '@/components/settings/MasterPinPrompt';
 import BetaChannelToggle from '@/components/settings/BetaChannelToggle';
 import { HealthCheckDialog } from '@/components/settings/HealthCheckDialog';
 import { InitializeDatabaseDialog } from '@/components/settings/InitializeDatabaseDialog';
+import { ClearSalesDataDialog } from '@/components/settings/ClearSalesDataDialog';
 import { CurrencyResetDialog } from '@/components/settings/CurrencyResetDialog';
 import { WhatsAppEnableCard } from '@/components/settings/WhatsAppEnableCard';
 import { TaxConfigurationPanel } from '@/components/settings/TaxConfigurationPanel';
@@ -354,6 +355,7 @@ export default function SettingsPage() {
   const [healthReport, setHealthReport] = useState<HealthCheckReport | null>(null);
   const [applyingFixes, setApplyingFixes] = useState(false);
   const [initializeDbOpen, setInitializeDbOpen] = useState(() => searchParams?.get('action') === 'initialize-db');
+  const [clearSalesOpen, setClearSalesOpen] = useState(false);
   const [currencyResetTarget, setCurrencyResetTarget] = useState('');
   const [shakeSaveBar, setShakeSaveBar] = useState(false);
   const [savingAllSettings, setSavingAllSettings] = useState(false);
@@ -4420,6 +4422,7 @@ export default function SettingsPage() {
             onRequestPinGate={setPinGate}
             onRunHealthCheck={runHealthCheck}
             onRequestInitializeDb={() => setInitializeDbOpen(true)}
+            onRequestClearSales={() => setClearSalesOpen(true)}
             confirm={confirm}
           />
         </TabsContent>
@@ -4970,6 +4973,11 @@ export default function SettingsPage() {
         onApplySafeFixes={applySafeFixes}
       />
 
+      <ClearSalesDataDialog
+        open={clearSalesOpen}
+        onOpenChange={setClearSalesOpen}
+        onSuccess={(cleared) => toast.success(t('clearSalesDone', { orders: cleared.orders }))}
+      />
       <InitializeDatabaseDialog
         open={initializeDbOpen}
         onOpenChange={setInitializeDbOpen}

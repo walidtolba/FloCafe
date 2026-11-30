@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Zijbalk",
     "navLayoutSidebarHint": "Pagina's in een zijbalk links.",
     "navLayoutTopbar": "Bovenste menubalk",
-    "navLayoutTopbarHint": "Pagina's in een menubalk bovenaan; in de kassa verschijnen de categorieën als raster links."
+    "navLayoutTopbarHint": "Pagina's in een menubalk bovenaan; in de kassa verschijnen de categorieën als raster links.",
+    "clearSalesTitle": "Verkoopgegevens wissen",
+    "clearSalesDescription": "Verwijdert alle bestellingen, rekeningen, betalingen, terugbetalingen, diensten en dagafsluitingen. Producten, categorieën, klanten, personeel, instellingen en voorraad blijven behouden. Vooraf wordt automatisch een back-up gemaakt.",
+    "clearSalesButton": "Verkoopgegevens wissen…",
+    "clearSalesDialogBody": "Hiermee worden alle bestellingen, rekeningen, betalingen, terugbetalingen, diensten en dagafsluitingen definitief verwijderd. Bestel- en rekeningnummers beginnen weer bij 1.",
+    "clearSalesDialogKeeps": "Producten, categorieën, extra's, prijzen en kosten, klanten, personeel, instellingen en voorraadniveaus blijven behouden.",
+    "clearSalesCounts": "Te verwijderen: {orders} bestellingen, {bills} rekeningen, {refunds} terugbetalingen, {closures} dagafsluitingen.",
+    "clearSalesMasterPinPrompt": "Voer de master-pincode van het apparaat in om alle verkoopgegevens te wissen.",
+    "clearSalesFailed": "Verkoopgegevens wissen mislukt",
+    "clearSalesDone": "Verkoopgegevens gewist ({orders} bestellingen verwijderd)."
   },
   "setup": {
     "alreadyCompleted": "De installatie is bij deze installatie al voltooid. Omleiden naar inloggen…",
@@ -3046,6 +3055,7 @@
       "last7": "Laatste 7 dagen",
       "thisMonth": "Deze maand",
       "lastMonth": "Vorige maand",
+      "day": "Kies een dag",
       "custom": "Aangepast"
     },
     "from": "Van",

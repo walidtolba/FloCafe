@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Kenar çubuğu",
     "navLayoutSidebarHint": "Sayfalar solda bir kenar çubuğunda listelenir.",
     "navLayoutTopbar": "Üst menü çubuğu",
-    "navLayoutTopbarHint": "Sayfalar üstte bir menü çubuğunda; POS'ta kategoriler solda ızgara olarak görünür."
+    "navLayoutTopbarHint": "Sayfalar üstte bir menü çubuğunda; POS'ta kategoriler solda ızgara olarak görünür.",
+    "clearSalesTitle": "Satış verilerini temizle",
+    "clearSalesDescription": "Tüm siparişleri, hesapları, ödemeleri, iadeleri, vardiyaları ve gün sonlarını siler. Ürünler, kategoriler, müşteriler, personel, ayarlar ve stok korunur. Öncesinde otomatik olarak yedek alınır.",
+    "clearSalesButton": "Satış verilerini temizle…",
+    "clearSalesDialogBody": "Bu işlem tüm siparişleri, hesapları, ödemeleri, iadeleri, vardiyaları ve gün sonlarını kalıcı olarak siler. Sipariş ve hesap numaraları yeniden 1'den başlar.",
+    "clearSalesDialogKeeps": "Ürünler, kategoriler, ekstralar, fiyatlar ve maliyetler, müşteriler, personel, ayarlar ve stok seviyeleri korunur.",
+    "clearSalesCounts": "Silinecek: {orders} sipariş, {bills} hesap, {refunds} iade, {closures} gün sonu.",
+    "clearSalesMasterPinPrompt": "Tüm satış verilerini temizlemek için cihazın Ana PIN'ini girin.",
+    "clearSalesFailed": "Satış verileri temizlenemedi",
+    "clearSalesDone": "Satış verileri temizlendi ({orders} sipariş silindi)."
   },
   "setup": {
     "alreadyCompleted": "Kurulum bu cihazda zaten tamamlandı. Giriş ekranına yönlendiriliyorsunuz…",
@@ -3046,6 +3055,7 @@
       "last7": "Son 7 gün",
       "thisMonth": "Bu ay",
       "lastMonth": "Geçen ay",
+      "day": "Gün seç",
       "custom": "Özel"
     },
     "from": "Başlangıç",

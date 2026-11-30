@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Gilid na panel",
     "navLayoutSidebarHint": "Nakalista ang mga pahina sa sidebar sa kaliwa.",
     "navLayoutTopbar": "Menu bar sa itaas",
-    "navLayoutTopbarHint": "Mga pahina sa menu bar sa itaas; sa POS lumalabas ang mga kategorya bilang grid sa kaliwa."
+    "navLayoutTopbarHint": "Mga pahina sa menu bar sa itaas; sa POS lumalabas ang mga kategorya bilang grid sa kaliwa.",
+    "clearSalesTitle": "I-clear ang datos ng benta",
+    "clearSalesDescription": "Binubura ang lahat ng order, bill, bayad, refund, shift at pagsasara ng araw. Nananatili ang mga produkto, kategorya, customer, staff, setting at stock. Awtomatikong gumagawa muna ng backup.",
+    "clearSalesButton": "I-clear ang datos ng benta…",
+    "clearSalesDialogBody": "Permanenteng binubura nito ang bawat order, bill, bayad, refund, shift at pagsasara ng araw. Magsisimula muli sa 1 ang numero ng order at bill.",
+    "clearSalesDialogKeeps": "Nananatili ang mga produkto, kategorya, add-on, presyo at gastos, customer, staff, setting at antas ng stock.",
+    "clearSalesCounts": "Buburahin: {orders} order, {bills} bill, {refunds} refund, {closures} pagsasara ng araw.",
+    "clearSalesMasterPinPrompt": "Ilagay ang Master PIN ng device para i-clear ang lahat ng datos ng benta.",
+    "clearSalesFailed": "Hindi na-clear ang datos ng benta",
+    "clearSalesDone": "Na-clear ang datos ng benta ({orders} order ang inalis)."
   },
   "setup": {
     "alreadyCompleted": "Nakumpleto na ang setup sa installation na ito. Nireredirect sa pag-login…",
@@ -3046,6 +3055,7 @@
       "last7": "Huling 7 araw",
       "thisMonth": "Ngayong buwan",
       "lastMonth": "Nakaraang buwan",
+      "day": "Pumili ng araw",
       "custom": "Pasadya"
     },
     "from": "Mula",

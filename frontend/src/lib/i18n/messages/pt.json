@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Barra lateral",
     "navLayoutSidebarHint": "Páginas listadas numa barra lateral à esquerda.",
     "navLayoutTopbar": "Barra de menus superior",
-    "navLayoutTopbarHint": "Páginas numa barra de menus no topo; no PDV as categorias aparecem em grade à esquerda."
+    "navLayoutTopbarHint": "Páginas numa barra de menus no topo; no PDV as categorias aparecem em grade à esquerda.",
+    "clearSalesTitle": "Limpar dados de vendas",
+    "clearSalesDescription": "Exclui todos os pedidos, contas, pagamentos, reembolsos, turnos e fechamentos do dia. Produtos, categorias, clientes, equipe, configurações e estoque são mantidos. Um backup é criado automaticamente antes.",
+    "clearSalesButton": "Limpar dados de vendas…",
+    "clearSalesDialogBody": "Isto exclui permanentemente cada pedido, conta, pagamento, reembolso, turno e fechamento do dia. A numeração de pedidos e contas recomeça do 1.",
+    "clearSalesDialogKeeps": "Produtos, categorias, adicionais, preços e custos, clientes, equipe, configurações e níveis de estoque são mantidos.",
+    "clearSalesCounts": "A excluir: {orders} pedidos, {bills} contas, {refunds} reembolsos, {closures} fechamentos do dia.",
+    "clearSalesMasterPinPrompt": "Digite o PIN mestre do dispositivo para limpar todos os dados de vendas.",
+    "clearSalesFailed": "Falha ao limpar os dados de vendas",
+    "clearSalesDone": "Dados de vendas limpos ({orders} pedidos removidos)."
   },
   "setup": {
     "alreadyCompleted": "A configuração já foi concluída nesta instalação. Redirecionando para o login…",
@@ -3046,6 +3055,7 @@
       "last7": "Últimos 7 dias",
       "thisMonth": "Este mês",
       "lastMonth": "Mês passado",
+      "day": "Escolher dia",
       "custom": "Personalizado"
     },
     "from": "De",

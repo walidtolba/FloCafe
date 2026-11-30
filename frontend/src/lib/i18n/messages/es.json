@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Barra lateral",
     "navLayoutSidebarHint": "Páginas en una barra lateral a la izquierda.",
     "navLayoutTopbar": "Barra de menú superior",
-    "navLayoutTopbarHint": "Páginas en una barra de menú arriba; en el TPV las categorías aparecen en una cuadrícula a la izquierda."
+    "navLayoutTopbarHint": "Páginas en una barra de menú arriba; en el TPV las categorías aparecen en una cuadrícula a la izquierda.",
+    "clearSalesTitle": "Borrar datos de ventas",
+    "clearSalesDescription": "Elimina todos los pedidos, facturas, pagos, reembolsos, turnos y cierres de día. Se conservan productos, categorías, clientes, personal, ajustes y stock. Antes se crea una copia de seguridad automáticamente.",
+    "clearSalesButton": "Borrar datos de ventas…",
+    "clearSalesDialogBody": "Esto elimina permanentemente cada pedido, factura, pago, reembolso, turno y cierre de día. La numeración de pedidos y facturas vuelve a empezar desde 1.",
+    "clearSalesDialogKeeps": "Se conservan productos, categorías, complementos, precios y costos, clientes, personal, ajustes y niveles de stock.",
+    "clearSalesCounts": "Se eliminarán: {orders} pedidos, {bills} facturas, {refunds} reembolsos, {closures} cierres de día.",
+    "clearSalesMasterPinPrompt": "Introduce el PIN maestro del dispositivo para borrar todos los datos de ventas.",
+    "clearSalesFailed": "No se pudieron borrar los datos de ventas",
+    "clearSalesDone": "Datos de ventas borrados ({orders} pedidos eliminados)."
   },
   "setup": {
     "alreadyCompleted": "La configuración ya se completó en esta instalación. Redirigiendo al inicio de sesión…",
@@ -3046,6 +3055,7 @@
       "last7": "Últimos 7 días",
       "thisMonth": "Este mes",
       "lastMonth": "Mes pasado",
+      "day": "Elegir día",
       "custom": "Personalizado"
     },
     "from": "Desde",

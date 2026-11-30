@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Seitenleiste",
     "navLayoutSidebarHint": "Seiten in einer Seitenleiste links.",
     "navLayoutTopbar": "Menüleiste oben",
-    "navLayoutTopbarHint": "Seiten in einer Menüleiste oben; an der Kasse erscheinen die Kategorien links als Raster."
+    "navLayoutTopbarHint": "Seiten in einer Menüleiste oben; an der Kasse erscheinen die Kategorien links als Raster.",
+    "clearSalesTitle": "Verkaufsdaten löschen",
+    "clearSalesDescription": "Löscht alle Bestellungen, Rechnungen, Zahlungen, Erstattungen, Schichten und Tagesabschlüsse. Produkte, Kategorien, Kunden, Personal, Einstellungen und Bestände bleiben erhalten. Vorher wird automatisch eine Sicherung erstellt.",
+    "clearSalesButton": "Verkaufsdaten löschen…",
+    "clearSalesDialogBody": "Dadurch werden alle Bestellungen, Rechnungen, Zahlungen, Erstattungen, Schichten und Tagesabschlüsse dauerhaft gelöscht. Bestell- und Rechnungsnummern beginnen wieder bei 1.",
+    "clearSalesDialogKeeps": "Produkte, Kategorien, Extras, Preise und Kosten, Kunden, Personal, Einstellungen und Lagerbestände bleiben erhalten.",
+    "clearSalesCounts": "Zu löschen: {orders} Bestellungen, {bills} Rechnungen, {refunds} Erstattungen, {closures} Tagesabschlüsse.",
+    "clearSalesMasterPinPrompt": "Gib die Master-PIN des Geräts ein, um alle Verkaufsdaten zu löschen.",
+    "clearSalesFailed": "Verkaufsdaten konnten nicht gelöscht werden",
+    "clearSalesDone": "Verkaufsdaten gelöscht ({orders} Bestellungen entfernt)."
   },
   "setup": {
     "alreadyCompleted": "Die Ersteinrichtung wurde bereits abgeschlossen. Weiterleitung zur Anmeldung…",
@@ -3046,6 +3055,7 @@
       "last7": "Letzte 7 Tage",
       "thisMonth": "Dieser Monat",
       "lastMonth": "Letzter Monat",
+      "day": "Tag wählen",
       "custom": "Benutzerdefiniert"
     },
     "from": "Von",

@@ -96,6 +96,22 @@ async function main() {
   const prev = addOrder('ORD-P-4', prevDay);
   addItem(prev, 'prod-tea', 'Tea', 20, 1, { unitCost: 4 });
 
+  // Amount refunds (no order_item_id) on a later day's orders.
+  const addBillWithRefund = (order: { id: number; at: string }, number: string, paid: number, refunded: number) => {
+    db.prepare(`INSERT INTO bills (bill_number, order_id, total, paid_amount, balance, payment_status, paid_at, created_at, updated_at) VALUES (?, ?, ?, ?, 0, 'paid', ?, ?, ?)`)
+      .run(number, order.id, paid, paid, order.at, order.at, order.at);
+    const billId = (db.prepare(`SELECT id FROM bills WHERE bill_number = ?`).get(number) as any).id;
+    db.prepare(`INSERT INTO refunds (bill_id, order_item_id, amount_cents, method, approved_by, created_by, created_at) VALUES (?, NULL, ?, 'cash', ?, ?, ?)`)
+      .run(billId, Math.round(refunded * 100), ownerId, ownerId, order.at);
+  };
+  const refundDay = utcDate(-5);
+  const partial = addOrder('ORD-P-PARTIAL', refundDay);
+  addItem(partial, 'prod-tea', 'Tea', 20, 5, { unitCost: 4 }); // net 100, cost 20
+  addBillWithRefund(partial, 'BILL-PARTIAL', 100, 25); // a quarter refunded
+  const full = addOrder('ORD-P-FULL', refundDay);
+  addItem(full, 'prod-tea', 'Tea', 20, 3, { unitCost: 4 }); // net 60, cost 12
+  addBillWithRefund(full, 'BILL-FULL', 60, 60); // whole bill refunded
+
   const app = express();
   app.use(express.json());
   app.use((req: any, res: any, next: any) => {
@@ -149,6 +165,13 @@ async function main() {
     assertEqualOrThrow((await get(`start_date=${day2}&end_date=${day1}`)).status, 400, 'inverted range is rejected');
     assertEqualOrThrow((await get(`start_date=2020-01-01&end_date=${day2}`)).status, 400, 'oversized range is rejected');
     assertEqualOrThrow((await get(`start_date=${day1}&end_date=${day2}`, waiterToken)).status, 403, 'non-owners are rejected');
+    const refunded = (await get(`start_date=${refundDay}&end_date=${refundDay}`)).body.profit;
+    assertEqualOrThrow(refunded.totals.netSales, 75, 'an amount refund reduces net sales by the refunded share');
+    assertEqualOrThrow(refunded.totals.cost, 20, 'a fully refunded bill removes its cost; a partial refund keeps it');
+    assertEqualOrThrow(refunded.totals.profit, 55, 'profit reflects amount refunds');
+    assertEqualOrThrow(refunded.totals.orders, 1, 'a fully refunded order no longer counts as an order');
+    assertEqualOrThrow(refunded.totals.itemsSold, 5, 'items from a fully refunded order are not counted as sold');
+
     console.log('reports-profit: all checks passed');
   } finally {
     closeDatabase();

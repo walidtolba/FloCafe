@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { resetDatabaseWithBackup, resetDatabaseForCurrencyChange, getCurrencyResetImpact, listBackups, deleteBackup, getCurrentSchemaVersion } from '../db';
+import { clearSalesData, getSalesDataCounts, resetDatabaseWithBackup, resetDatabaseForCurrencyChange, getCurrencyResetImpact, listBackups, deleteBackup, getCurrentSchemaVersion } from '../db';
 import { clearInMemoryRevokedTokens, clearUserAuthCache } from '../middleware/security';
 import { requirePermission } from '../services/authorization';
 import { requireMasterPin } from '../middleware/master-pin';
@@ -152,6 +152,30 @@ router.post('/currency-reset', requirePermission('database.manage'), requireMast
     res.status(500).json({ error: 'Currency reset failed' });
   } finally {
     if (restorePrepared) googleDrive.releaseDatabaseRestore();
+  }
+}));
+
+const CLEAR_SALES_CONFIRM_PHRASE = 'CLEAR';
+
+router.get('/clear-sales/impact', requirePermission('database.manage'), (_req: Request, res: Response) => {
+  try {
+    res.json({ counts: getSalesDataCounts() });
+  } catch (error) {
+    console.error('[DB Tools] clear-sales impact error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+router.post('/clear-sales', requirePermission('database.manage'), requireMasterPin, asyncHandler(async (req: Request, res: Response) => {
+  if (req.body?.confirmation_phrase !== CLEAR_SALES_CONFIRM_PHRASE) {
+    return res.status(400).json({ error: `Type "${CLEAR_SALES_CONFIRM_PHRASE}" to confirm` });
+  }
+  try {
+    const result = await clearSalesData(getHttpRequestSignal(req));
+    res.json({ success: true, ...result });
+  } catch (error) {
+    console.error('[DB Tools] clear-sales error:', error);
+    res.status(500).json({ error: 'Clearing sales data failed' });
   }
 }));
 

@@ -1675,6 +1675,61 @@ function restoreCurrencyResetMenu(dbInstance: Database.Database, snapshot: Curre
   insertSnapshotRows(dbInstance, 'category_addon_groups', categoryAddonGroups);
 }
 
+/** Sales-history tables cleared by clearSalesData, children before parents. */
+const SALES_DATA_TABLES = [
+  'order_item_addons', 'bill_items', 'order_audit_log', 'refund_idempotency', 'refunds',
+  'payment_transaction_ref_conflicts', 'payment_transaction_refs', 'payment_idempotency', 'print_logs',
+  'order_items', 'bills', 'order_idempotency', 'orders', 'held_orders',
+  'cash_drawer_movements', 'cash_sessions', 'cash_closures',
+] as const;
+
+export interface SalesDataCounts {
+  orders: number;
+  bills: number;
+  refunds: number;
+  cashClosures: number;
+}
+
+function tableExists(dbInstance: Database.Database, table: string): boolean {
+  return Boolean(dbInstance.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(table));
+}
+
+export function getSalesDataCounts(dbInstance: Database.Database = getDatabase()): SalesDataCounts {
+  return {
+    orders: countTableRows(dbInstance, 'orders'),
+    bills: countTableRows(dbInstance, 'bills'),
+    refunds: countTableRows(dbInstance, 'refunds'),
+    cashClosures: countTableRows(dbInstance, 'cash_closures'),
+  };
+}
+
+/**
+ * Deletes sales history (orders, bills, payments, refunds, shifts and day
+ * closes) after a backup, keeping the menu, customers, staff, settings and
+ * stock levels. Order and bill numbering restart, and occupied tables are freed.
+ */
+export async function clearSalesData(signal?: AbortSignal): Promise<{ backupPath: string; cleared: SalesDataCounts }> {
+  return withDatabaseMaintenanceLock(async (maintenanceSignal) => {
+    const { path: backupPath } = await createBackupUnlocked(undefined, maintenanceSignal);
+    const dbInstance = getDatabase();
+    const cleared = getSalesDataCounts(dbInstance);
+    dbInstance.transaction(() => {
+      if (tableExists(dbInstance, 'whatsapp_messages')) {
+        dbInstance.prepare('UPDATE whatsapp_messages SET bill_id = NULL WHERE bill_id IS NOT NULL').run();
+      }
+      if (tableExists(dbInstance, 'loyalty_ledger')) {
+        dbInstance.prepare('DELETE FROM loyalty_ledger WHERE bill_id IS NOT NULL').run();
+      }
+      for (const table of SALES_DATA_TABLES) {
+        if (tableExists(dbInstance, table)) dbInstance.prepare(`DELETE FROM ${table}`).run();
+      }
+      dbInstance.prepare("DELETE FROM sequences WHERE name IN ('orders', 'bills')").run();
+      dbInstance.prepare("UPDATE tables SET status = 'available', updated_at = ? WHERE status = 'occupied'").run(now());
+    })();
+    return { backupPath, cleared };
+  }, signal);
+}
+
 export async function resetDatabaseForCurrencyChange(
   targetCurrency: string,
   expectedCurrentCurrency: string,

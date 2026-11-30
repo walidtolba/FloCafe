@@ -2238,7 +2238,16 @@
     "navLayoutSidebar": "Barre latérale",
     "navLayoutSidebarHint": "Pages listées dans une barre latérale à gauche.",
     "navLayoutTopbar": "Barre de menu supérieure",
-    "navLayoutTopbarHint": "Pages dans une barre de menu en haut ; sur la caisse, les catégories s'affichent en grille à gauche."
+    "navLayoutTopbarHint": "Pages dans une barre de menu en haut ; sur la caisse, les catégories s'affichent en grille à gauche.",
+    "clearSalesTitle": "Effacer les données de vente",
+    "clearSalesDescription": "Supprime toutes les commandes, factures, paiements, remboursements, services et clôtures de journée. Les produits, catégories, clients, employés, réglages et stocks sont conservés. Une sauvegarde est créée automatiquement avant.",
+    "clearSalesButton": "Effacer les données de vente…",
+    "clearSalesDialogBody": "Cette action supprime définitivement chaque commande, facture, paiement, remboursement, service et clôture de journée. Les numéros de commande et de facture repartent de 1.",
+    "clearSalesDialogKeeps": "Les produits, catégories, suppléments, prix et coûts, clients, employés, réglages et niveaux de stock sont conservés.",
+    "clearSalesCounts": "À supprimer : {orders} commandes, {bills} factures, {refunds} remboursements, {closures} clôtures de journée.",
+    "clearSalesMasterPinPrompt": "Saisissez le code PIN maître de l'appareil pour effacer toutes les données de vente.",
+    "clearSalesFailed": "Échec de l'effacement des données de vente",
+    "clearSalesDone": "Données de vente effacées ({orders} commandes supprimées)."
   },
   "setup": {
     "alreadyCompleted": "La configuration a déjà été effectuée sur cette installation. Redirection vers la connexion…",
@@ -3046,6 +3055,7 @@
       "last7": "7 derniers jours",
       "thisMonth": "Ce mois",
       "lastMonth": "Mois dernier",
+      "day": "Choisir un jour",
       "custom": "Personnalisé"
     },
     "from": "Du",

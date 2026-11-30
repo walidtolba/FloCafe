@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, Minus, PiggyBank, Percent, Receipt, ShoppingBag, Wallet, type LucideIcon } from 'lucide-react';
+import { AlertTriangle, ArrowDownRight, CalendarDays, ArrowUpRight, Minus, PiggyBank, Percent, Receipt, ShoppingBag, Wallet, type LucideIcon } from 'lucide-react';
 import { useTranslations, useLocale } from 'use-intl';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
@@ -14,7 +14,7 @@ import { businessDateForInstant } from '@shared/business-date';
 import { ProfitTrendChart, type ProfitPoint } from '@/components/profit/ProfitTrendChart';
 import { ProductProfitBars } from '@/components/profit/ProductProfitBars';
 
-type Preset = 'today' | 'yesterday' | 'last7' | 'thisMonth' | 'lastMonth' | 'custom';
+type Preset = 'today' | 'yesterday' | 'last7' | 'thisMonth' | 'lastMonth' | 'day' | 'custom';
 type SortKey = 'profit' | 'marginPct' | 'quantity' | 'netSales';
 
 interface Totals {
@@ -96,6 +96,7 @@ export default function ProfitPage() {
   const { currentTenant } = useAuthStore();
   const t = useTranslations('profit');
   const tCommon = useTranslations('common');
+  const tDashboard = useTranslations('dashboard');
   const locale = useLocale();
   const fmt = useFormatCurrency();
 
@@ -107,7 +108,9 @@ export default function ProfitPage() {
     startTime: currentTenant?.business_day_start_time || '00:00',
   });
 
-  const [preset, setPreset] = useState<Preset>('last7');
+  const [preset, setPreset] = useState<Preset>('today');
+  const [selectedDay, setSelectedDay] = useState(todayLocal);
+  const dayInputRef = useRef<HTMLInputElement>(null);
   const [customStart, setCustomStart] = useState(shiftDate(todayLocal, -6));
   const [customEnd, setCustomEnd] = useState(todayLocal);
   const [groupBy, setGroupBy] = useState<'day' | 'month'>('day');
@@ -123,9 +126,10 @@ export default function ProfitPage() {
       case 'last7': return { start: shiftDate(todayLocal, -6), end: todayLocal };
       case 'thisMonth': return { start: monthBounds(todayLocal, 0).start, end: todayLocal };
       case 'lastMonth': { const m = monthBounds(todayLocal, -1); return { start: m.start, end: m.end }; }
+      case 'day': return { start: selectedDay, end: selectedDay };
       default: return customStart <= customEnd ? { start: customStart, end: customEnd } : { start: customEnd, end: customStart };
     }
-  }, [preset, todayLocal, customStart, customEnd]);
+  }, [preset, todayLocal, selectedDay, customStart, customEnd]);
 
   const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}`;
   const loading = loadedKey !== queryKey;
@@ -168,7 +172,7 @@ export default function ProfitPage() {
   const previous = report?.previous?.totals;
   const totals = report?.totals;
   const missingCostCount = report?.products.filter((p) => p.missingCost).length ?? 0;
-  const presets: Preset[] = ['today', 'yesterday', 'last7', 'thisMonth', 'lastMonth', 'custom'];
+  const presets: Preset[] = ['today', 'yesterday', 'last7', 'thisMonth', 'lastMonth', 'day', 'custom'];
   const pct = (value: number | null | undefined) => (value == null ? '—' : `${value.toFixed(1)}%`);
 
   if (!canView) return null;
@@ -189,10 +193,35 @@ export default function ProfitPage() {
               onClick={() => setPreset(key)}
               className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${preset === key ? 'bg-brand text-white' : 'text-muted-foreground hover:bg-muted'}`}
             >
-              {t(`preset.${key}` as 'preset.today' | 'preset.yesterday' | 'preset.last7' | 'preset.thisMonth' | 'preset.lastMonth' | 'preset.custom')}
+              {t(`preset.${key}` as 'preset.today' | 'preset.yesterday' | 'preset.last7' | 'preset.thisMonth' | 'preset.lastMonth' | 'preset.day' | 'preset.custom')}
             </button>
           ))}
         </div>
+        {preset === 'day' && (
+          <div className="relative">
+            <input
+              ref={dayInputRef}
+              type="date"
+              value={selectedDay}
+              max={todayLocal}
+              onChange={(e) => e.target.value && setSelectedDay(e.target.value)}
+              className="h-9 appearance-none rounded-lg border border-border bg-card ps-3 pe-10 text-sm text-foreground [color-scheme:light] focus:outline-none focus:ring-2 focus:ring-brand/30 dark:[color-scheme:dark] [&::-webkit-calendar-picker-indicator]:pointer-events-none [&::-webkit-calendar-picker-indicator]:opacity-0"
+              aria-label={tDashboard('selectDate')}
+            />
+            <button
+              type="button"
+              onClick={() => {
+                const input = dayInputRef.current;
+                if (!input) return;
+                try { input.showPicker(); } catch { input.focus(); }
+              }}
+              className="absolute inset-y-0 end-0 flex w-9 items-center justify-center rounded-e-lg text-muted-foreground hover:bg-muted hover:text-foreground"
+              aria-label={tDashboard('openDatePicker')}
+            >
+              <CalendarDays size={16} />
+            </button>
+          </div>
+        )}
         {preset === 'custom' && (
           <div className="flex items-center gap-2">
             <input type="date" value={customStart} max={todayLocal} onChange={(e) => e.target.value && setCustomStart(e.target.value)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm" aria-label={t('from')} />
