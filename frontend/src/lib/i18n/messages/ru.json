@@ -3062,6 +3062,8 @@
     "to": "По",
     "groupDay": "По дням",
     "groupMonth": "По месяцам",
+    "allCategories": "Все категории",
+    "filterCategory": "Категория",
     "compare": "Сравнить с предыдущим периодом",
     "previousPeriod": "Предыдущий период: {start} – {end}",
     "netSales": "Чистые продажи",

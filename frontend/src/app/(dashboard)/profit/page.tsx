@@ -12,6 +12,7 @@ import { tenantCan } from '@/lib/permissions';
 import { useFormatCurrency } from '@/hooks/useFormatCurrency';
 import { businessDateForInstant } from '@shared/business-date';
 import { ProfitTrendChart, type ProfitPoint } from '@/components/profit/ProfitTrendChart';
+import type { Category } from '@/lib/types';
 import { ProductProfitBars } from '@/components/profit/ProductProfitBars';
 
 type Preset = 'today' | 'yesterday' | 'last7' | 'thisMonth' | 'lastMonth' | 'day' | 'custom';
@@ -116,6 +117,8 @@ export default function ProfitPage() {
   const [groupBy, setGroupBy] = useState<'day' | 'month'>('day');
   const [compare, setCompare] = useState(true);
   const [sortKey, setSortKey] = useState<SortKey>('profit');
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoryId, setCategoryId] = useState('');
   const [report, setReport] = useState<ProfitReport | null>(null);
   const [loadedKey, setLoadedKey] = useState('');
 
@@ -131,7 +134,7 @@ export default function ProfitPage() {
     }
   }, [preset, todayLocal, selectedDay, customStart, customEnd]);
 
-  const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}`;
+  const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}:${categoryId}`;
   const loading = loadedKey !== queryKey;
 
   useEffect(() => {
@@ -140,9 +143,16 @@ export default function ProfitPage() {
 
   useEffect(() => {
     if (!canView) return;
+    api.get('/categories')
+      .then((res) => setCategories(((res.data.categories as Category[]) || []).filter((c) => c.is_active)))
+      .catch(() => setCategories([]));
+  }, [canView]);
+
+  useEffect(() => {
+    if (!canView) return;
     const controller = new AbortController();
     api.get('/reports/profit', {
-      params: { start_date: range.start, end_date: range.end, group_by: groupBy, compare: compare ? 'previous' : undefined },
+      params: { start_date: range.start, end_date: range.end, group_by: groupBy, compare: compare ? 'previous' : undefined, category_id: categoryId || undefined },
       signal: controller.signal,
     })
       .then((res) => {
@@ -232,6 +242,10 @@ export default function ProfitPage() {
         <select value={groupBy} onChange={(e) => setGroupBy(e.target.value === 'month' ? 'month' : 'day')} className="h-9 rounded-lg border border-border bg-card px-2 text-sm">
           <option value="day">{t('groupDay')}</option>
           <option value="month">{t('groupMonth')}</option>
+        </select>
+        <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm" aria-label={t('filterCategory')}>
+          <option value="">{t('allCategories')}</option>
+          {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
         <label className="flex items-center gap-2 text-sm text-foreground">
           <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="size-4 accent-[var(--brand)]" />

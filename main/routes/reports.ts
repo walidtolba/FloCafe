@@ -414,7 +414,7 @@ interface ProfitTotals {
   itemsSold: number;
 }
 
-function loadProfitItems(startDate: string, endDate: string): ProfitItemRow[] {
+function loadProfitItems(startDate: string, endDate: string, categoryId?: string): ProfitItemRow[] {
   const windowStart = reportDayBounds(startDate)[0];
   const windowEnd = reportDayBounds(endDate)[1];
   // Cost comes from the sale-time snapshot; rows created before the snapshot
@@ -431,7 +431,8 @@ function loadProfitItems(startDate: string, endDate: string): ProfitItemRow[] {
     WHERE o.created_at >= ? AND o.created_at < ?
       AND o.status != 'cancelled'
       AND oi.status NOT IN ('cancelled', 'voided', 'refunded', 'void_adjustment')
-  `).all(windowStart, windowEnd) as ProfitItemRow[];
+      ${categoryId ? 'AND p.category_id = ?' : ''}
+  `).all(...(categoryId ? [windowStart, windowEnd, categoryId] : [windowStart, windowEnd])) as ProfitItemRow[];
   return applyAmountRefunds(rows);
 }
 
@@ -517,7 +518,8 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
     const timeZone = tenantTimezone();
     const startTime = tenantStartTime();
 
-    const rows = loadProfitItems(startDate, endDate);
+    const categoryId = typeof req.query.category_id === 'string' && req.query.category_id ? req.query.category_id : undefined;
+    const rows = loadProfitItems(startDate, endDate, categoryId);
     const totals = summariseProfit(rows);
 
     const buckets = new Map<string, { netSales: number; cost: number }>();
@@ -561,7 +563,7 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
     if (req.query.compare === 'previous') {
       const previousEnd = shiftIsoDate(startDate, -1);
       const previousStart = shiftIsoDate(previousEnd, -(spanDays - 1));
-      previous = { startDate: previousStart, endDate: previousEnd, totals: summariseProfit(loadProfitItems(previousStart, previousEnd)) };
+      previous = { startDate: previousStart, endDate: previousEnd, totals: summariseProfit(loadProfitItems(previousStart, previousEnd, categoryId)) };
     }
 
     res.json({

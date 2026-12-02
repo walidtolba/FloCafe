@@ -3062,6 +3062,8 @@
     "to": "To",
     "groupDay": "By day",
     "groupMonth": "By month",
+    "allCategories": "All categories",
+    "filterCategory": "Category",
     "compare": "Compare with previous period",
     "previousPeriod": "Previous period: {start} – {end}",
     "netSales": "Net sales",

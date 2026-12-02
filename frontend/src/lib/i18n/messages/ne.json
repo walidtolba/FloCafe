@@ -3062,6 +3062,8 @@
     "to": "सम्म",
     "groupDay": "दिन अनुसार",
     "groupMonth": "महिना अनुसार",
+    "allCategories": "सबै वर्गहरू",
+    "filterCategory": "वर्ग",
     "compare": "अघिल्लो अवधिसँग तुलना गर्नुहोस्",
     "previousPeriod": "अघिल्लो अवधि: {start} – {end}",
     "netSales": "खुद बिक्री",

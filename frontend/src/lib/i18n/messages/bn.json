@@ -3062,6 +3062,8 @@
     "to": "পর্যন্ত",
     "groupDay": "দিন অনুযায়ী",
     "groupMonth": "মাস অনুযায়ী",
+    "allCategories": "সব বিভাগ",
+    "filterCategory": "বিভাগ",
     "compare": "আগের সময়ের সাথে তুলনা করুন",
     "previousPeriod": "আগের সময়কাল: {start} – {end}",
     "netSales": "নিট বিক্রয়",

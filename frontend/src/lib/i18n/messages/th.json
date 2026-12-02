@@ -3062,6 +3062,8 @@
     "to": "ถึง",
     "groupDay": "รายวัน",
     "groupMonth": "รายเดือน",
+    "allCategories": "ทุกหมวดหมู่",
+    "filterCategory": "หมวดหมู่",
     "compare": "เปรียบเทียบกับช่วงก่อนหน้า",
     "previousPeriod": "ช่วงก่อนหน้า: {start} – {end}",
     "netSales": "ยอดขายสุทธิ",

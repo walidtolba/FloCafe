@@ -3062,6 +3062,8 @@
     "to": "至",
     "groupDay": "按日",
     "groupMonth": "按月",
+    "allCategories": "所有類別",
+    "filterCategory": "類別",
     "compare": "與上一期間比較",
     "previousPeriod": "上一期間：{start} – {end}",
     "netSales": "淨銷售額",

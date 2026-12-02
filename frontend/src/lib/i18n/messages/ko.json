@@ -3062,6 +3062,8 @@
     "to": "종료",
     "groupDay": "일별",
     "groupMonth": "월별",
+    "allCategories": "모든 카테고리",
+    "filterCategory": "카테고리",
     "compare": "이전 기간과 비교",
     "previousPeriod": "이전 기간: {start} – {end}",
     "netSales": "순매출",

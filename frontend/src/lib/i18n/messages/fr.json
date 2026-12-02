@@ -3062,6 +3062,8 @@
     "to": "Au",
     "groupDay": "Par jour",
     "groupMonth": "Par mois",
+    "allCategories": "Toutes les catégories",
+    "filterCategory": "Catégorie",
     "compare": "Comparer à la période précédente",
     "previousPeriod": "Période précédente : {start} – {end}",
     "netSales": "Ventes nettes",

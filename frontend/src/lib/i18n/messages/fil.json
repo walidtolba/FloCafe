@@ -3062,6 +3062,8 @@
     "to": "Hanggang",
     "groupDay": "Kada araw",
     "groupMonth": "Kada buwan",
+    "allCategories": "Lahat ng kategorya",
+    "filterCategory": "Kategorya",
     "compare": "Ihambing sa nakaraang panahon",
     "previousPeriod": "Nakaraang panahon: {start} – {end}",
     "netSales": "Netong benta",

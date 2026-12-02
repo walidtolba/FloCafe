@@ -3062,6 +3062,8 @@
     "to": "Đến",
     "groupDay": "Theo ngày",
     "groupMonth": "Theo tháng",
+    "allCategories": "Tất cả danh mục",
+    "filterCategory": "Danh mục",
     "compare": "So sánh với kỳ trước",
     "previousPeriod": "Kỳ trước: {start} – {end}",
     "netSales": "Doanh thu ròng",

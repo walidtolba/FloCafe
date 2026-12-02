@@ -3062,6 +3062,8 @@
     "to": "Deri",
     "groupDay": "Sipas ditës",
     "groupMonth": "Sipas muajit",
+    "allCategories": "Të gjitha kategoritë",
+    "filterCategory": "Kategoria",
     "compare": "Krahaso me periudhën e mëparshme",
     "previousPeriod": "Periudha e mëparshme: {start} – {end}",
     "netSales": "Shitjet neto",

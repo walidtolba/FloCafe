@@ -3062,6 +3062,8 @@
     "to": "Sampai",
     "groupDay": "Per hari",
     "groupMonth": "Per bulan",
+    "allCategories": "Semua kategori",
+    "filterCategory": "Kategori",
     "compare": "Bandingkan dengan periode sebelumnya",
     "previousPeriod": "Periode sebelumnya: {start} – {end}",
     "netSales": "Penjualan bersih",

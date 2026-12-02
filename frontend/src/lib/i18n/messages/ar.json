@@ -3062,6 +3062,8 @@
     "to": "إلى",
     "groupDay": "حسب اليوم",
     "groupMonth": "حسب الشهر",
+    "allCategories": "كل الفئات",
+    "filterCategory": "الفئة",
     "compare": "مقارنة بالفترة السابقة",
     "previousPeriod": "الفترة السابقة: {start} – {end}",
     "netSales": "صافي المبيعات",

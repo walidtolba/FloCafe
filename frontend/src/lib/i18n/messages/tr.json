@@ -3062,6 +3062,8 @@
     "to": "Bitiş",
     "groupDay": "Güne göre",
     "groupMonth": "Aya göre",
+    "allCategories": "Tüm kategoriler",
+    "filterCategory": "Kategori",
     "compare": "Önceki dönemle karşılaştır",
     "previousPeriod": "Önceki dönem: {start} – {end}",
     "netSales": "Net satış",

@@ -3062,6 +3062,8 @@
     "to": "Al",
     "groupDay": "Per giorno",
     "groupMonth": "Per mese",
+    "allCategories": "Tutte le categorie",
+    "filterCategory": "Categoria",
     "compare": "Confronta con il periodo precedente",
     "previousPeriod": "Periodo precedente: {start} – {end}",
     "netSales": "Vendite nette",

@@ -3062,6 +3062,8 @@
     "to": "تا",
     "groupDay": "روزانه",
     "groupMonth": "ماهانه",
+    "allCategories": "همه دسته‌بندی‌ها",
+    "filterCategory": "دسته‌بندی",
     "compare": "مقایسه با دوره قبل",
     "previousPeriod": "دوره قبل: {start} – {end}",
     "netSales": "فروش خالص",

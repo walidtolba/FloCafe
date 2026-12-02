@@ -3062,6 +3062,8 @@
     "to": "تا",
     "groupDay": "روزانہ",
     "groupMonth": "ماہانہ",
+    "allCategories": "تمام زمرے",
+    "filterCategory": "زمرہ",
     "compare": "پچھلی مدت سے موازنہ کریں",
     "previousPeriod": "پچھلی مدت: {start} – {end}",
     "netSales": "خالص فروخت",

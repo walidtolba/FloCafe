@@ -3062,6 +3062,8 @@
     "to": "Bis",
     "groupDay": "Pro Tag",
     "groupMonth": "Pro Monat",
+    "allCategories": "Alle Kategorien",
+    "filterCategory": "Kategorie",
     "compare": "Mit Vorperiode vergleichen",
     "previousPeriod": "Vorperiode: {start} – {end}",
     "netSales": "Nettoumsatz",

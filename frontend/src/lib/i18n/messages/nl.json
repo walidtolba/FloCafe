@@ -3062,6 +3062,8 @@
     "to": "Tot",
     "groupDay": "Per dag",
     "groupMonth": "Per maand",
+    "allCategories": "Alle categorieën",
+    "filterCategory": "Categorie",
     "compare": "Vergelijk met vorige periode",
     "previousPeriod": "Vorige periode: {start} – {end}",
     "netSales": "Netto-omzet",

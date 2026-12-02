@@ -3062,6 +3062,8 @@
     "to": "終了",
     "groupDay": "日別",
     "groupMonth": "月別",
+    "allCategories": "すべてのカテゴリ",
+    "filterCategory": "カテゴリ",
     "compare": "前の期間と比較",
     "previousPeriod": "前の期間: {start} – {end}",
     "netSales": "純売上",

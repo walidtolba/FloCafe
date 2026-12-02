@@ -3062,6 +3062,8 @@
     "to": "तक",
     "groupDay": "दिन के अनुसार",
     "groupMonth": "महीने के अनुसार",
+    "allCategories": "सभी श्रेणियाँ",
+    "filterCategory": "श्रेणी",
     "compare": "पिछली अवधि से तुलना करें",
     "previousPeriod": "पिछली अवधि: {start} – {end}",
     "netSales": "शुद्ध बिक्री",

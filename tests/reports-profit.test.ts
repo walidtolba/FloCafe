@@ -69,6 +69,8 @@ async function main() {
     db.prepare(`INSERT INTO products (id, category_id, name, price, cost, is_active, sort_order) VALUES (?, 'cat-x', ?, ?, ?, 1, 1)`).run(id, name, price, cost);
   addProduct('prod-tea', 'Tea', 20, 5);
   addProduct('prod-nocost', 'Water', 10, null);
+  db.prepare(`INSERT INTO categories (id, name, sort_order) VALUES ('cat-y', 'Y', 2)`).run();
+  db.prepare(`INSERT INTO products (id, category_id, name, price, cost, is_active, sort_order) VALUES ('prod-cake', 'cat-y', 'Cake', 50, 20, 1, 1)`).run();
 
   const day1 = utcDate(-1);
   const day2 = utcDate(0);
@@ -111,6 +113,14 @@ async function main() {
   const full = addOrder('ORD-P-FULL', refundDay);
   addItem(full, 'prod-tea', 'Tea', 20, 3, { unitCost: 4 }); // net 60, cost 12
   addBillWithRefund(full, 'BILL-FULL', 60, 60); // whole bill refunded
+
+  const catDay = utcDate(-8);
+  const catOrder = addOrder('ORD-P-CAT', catDay);
+  addItem(catOrder, 'prod-tea', 'Tea', 20, 2, { unitCost: 4 }); // cat-x: net 40, cost 8
+  addItem(catOrder, 'prod-cake', 'Cake', 50, 1, { unitCost: 20 }); // cat-y: net 50, cost 20
+  const catPrev = addOrder('ORD-P-CAT-PREV', utcDate(-9));
+  addItem(catPrev, 'prod-tea', 'Tea', 20, 1, { unitCost: 4 });
+  addItem(catPrev, 'prod-cake', 'Cake', 50, 1, { unitCost: 20 });
 
   const app = express();
   app.use(express.json());
@@ -171,6 +181,20 @@ async function main() {
     assertEqualOrThrow(refunded.totals.profit, 55, 'profit reflects amount refunds');
     assertEqualOrThrow(refunded.totals.orders, 1, 'a fully refunded order no longer counts as an order');
     assertEqualOrThrow(refunded.totals.itemsSold, 5, 'items from a fully refunded order are not counted as sold');
+
+    const all = (await get(`start_date=${catDay}&end_date=${catDay}`)).body.profit;
+    assertEqualOrThrow(all.totals.netSales, 90, 'without a category filter every category is counted');
+    const catY = (await get(`start_date=${catDay}&end_date=${catDay}&category_id=cat-y&compare=previous`)).body.profit;
+    assertEqualOrThrow(catY.totals.netSales, 50, 'category filter limits net sales to that category');
+    assertEqualOrThrow(catY.totals.cost, 20, 'category filter limits cost to that category');
+    assertEqualOrThrow(catY.products.length, 1, 'category filter limits the product list');
+    assertEqualOrThrow(catY.products[0].productId, 'prod-cake', 'category filter keeps the matching product');
+    assertEqualOrThrow(catY.previous.totals.netSales, 50, 'category filter also applies to the comparison period');
+    const catX = (await get(`start_date=${catDay}&end_date=${catDay}&category_id=cat-x`)).body.profit;
+    assertEqualOrThrow(catX.totals.profit, 32, 'other category is filtered independently');
+    const none = await get(`start_date=${catDay}&end_date=${catDay}&category_id=missing`);
+    assertEqualOrThrow(none.status, 200, 'unknown category returns an empty report');
+    assertEqualOrThrow(none.body.profit.totals.netSales, 0, 'unknown category has no sales');
 
     console.log('reports-profit: all checks passed');
   } finally {
