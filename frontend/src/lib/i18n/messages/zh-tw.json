@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "刪除這筆支出？",
     "registerPayouts": "從錢櫃取出的現金",
     "addAsExpense": "記為支出",
-    "netProfitFiltered": "選取分類時不顯示淨利。"
+    "netProfitFiltered": "選取分類時不顯示淨利。",
+    "incomplete": "不完整：部分商品沒有成本。",
+    "unitCost": "單件成本",
+    "unitProfit": "單件利潤"
   }
 }

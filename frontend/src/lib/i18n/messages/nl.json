@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Deze uitgave verwijderen?",
     "registerPayouts": "Contant geld uit de kassa",
     "addAsExpense": "Als uitgave boeken",
-    "netProfitFiltered": "Nettowinst is verborgen als een categorie is gekozen."
+    "netProfitFiltered": "Nettowinst is verborgen als een categorie is gekozen.",
+    "incomplete": "Onvolledig: sommige producten hebben geen kostprijs.",
+    "unitCost": "Kostprijs per stuk",
+    "unitProfit": "Winst per stuk"
   }
 }

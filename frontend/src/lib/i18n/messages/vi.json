@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Xóa chi phí này?",
     "registerPayouts": "Tiền mặt lấy từ két",
     "addAsExpense": "Ghi thành chi phí",
-    "netProfitFiltered": "Lợi nhuận ròng bị ẩn khi đang chọn danh mục."
+    "netProfitFiltered": "Lợi nhuận ròng bị ẩn khi đang chọn danh mục.",
+    "incomplete": "Chưa đầy đủ: một số sản phẩm chưa có giá vốn.",
+    "unitCost": "Giá vốn mỗi đơn vị",
+    "unitProfit": "Lợi nhuận mỗi đơn vị"
   }
 }

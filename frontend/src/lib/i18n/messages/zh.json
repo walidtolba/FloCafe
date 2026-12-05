@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "删除这笔支出？",
     "registerPayouts": "从钱箱取出的现金",
     "addAsExpense": "记为支出",
-    "netProfitFiltered": "选择分类时不显示净利润。"
+    "netProfitFiltered": "选择分类时不显示净利润。",
+    "incomplete": "不完整：部分商品没有成本。",
+    "unitCost": "单件成本",
+    "unitProfit": "单件利润"
   }
 }

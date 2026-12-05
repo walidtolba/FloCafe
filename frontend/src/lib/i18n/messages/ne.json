@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "यो खर्च मेटाउने?",
     "registerPayouts": "गल्लाबाट निकालिएको नगद",
     "addAsExpense": "खर्चको रूपमा राख्नुहोस्",
-    "netProfitFiltered": "वर्ग छानिएको बेला खुद नाफा देखाइँदैन।"
+    "netProfitFiltered": "वर्ग छानिएको बेला खुद नाफा देखाइँदैन।",
+    "incomplete": "अपूर्ण: केही सामानको लागत छैन।",
+    "unitCost": "प्रति एकाइ लागत",
+    "unitProfit": "प्रति एकाइ नाफा"
   }
 }

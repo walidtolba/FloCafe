@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Delete this expense?",
     "registerPayouts": "Cash taken from the register",
     "addAsExpense": "Record as expense",
-    "netProfitFiltered": "Net profit is hidden while a category is selected."
+    "netProfitFiltered": "Net profit is hidden while a category is selected.",
+    "incomplete": "Incomplete: some products have no cost.",
+    "unitCost": "Cost per unit",
+    "unitProfit": "Profit per unit"
   }
 }

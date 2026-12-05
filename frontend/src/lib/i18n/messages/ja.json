@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "この経費を削除しますか？",
     "registerPayouts": "レジから出した現金",
     "addAsExpense": "経費として記録",
-    "netProfitFiltered": "カテゴリを選択中は純利益を表示しません。"
+    "netProfitFiltered": "カテゴリを選択中は純利益を表示しません。",
+    "incomplete": "不完全：原価がない商品があります。",
+    "unitCost": "1点あたり原価",
+    "unitProfit": "1点あたり利益"
   }
 }

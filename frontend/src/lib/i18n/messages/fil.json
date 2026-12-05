@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Burahin ang gastos na ito?",
     "registerPayouts": "Perang kinuha sa kaha",
     "addAsExpense": "Itala bilang gastos",
-    "netProfitFiltered": "Nakatago ang netong tubo kapag may piniling kategorya."
+    "netProfitFiltered": "Nakatago ang netong tubo kapag may piniling kategorya.",
+    "incomplete": "Kulang: may mga produktong walang gastos.",
+    "unitCost": "Gastos kada piraso",
+    "unitProfit": "Tubo kada piraso"
   }
 }

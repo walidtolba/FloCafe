@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Eliminare questa spesa?",
     "registerPayouts": "Contanti prelevati dalla cassa",
     "addAsExpense": "Registra come spesa",
-    "netProfitFiltered": "L'utile netto è nascosto quando è selezionata una categoria."
+    "netProfitFiltered": "L'utile netto è nascosto quando è selezionata una categoria.",
+    "incomplete": "Incompleto: alcuni prodotti non hanno un costo.",
+    "unitCost": "Costo unitario",
+    "unitProfit": "Utile unitario"
   }
 }

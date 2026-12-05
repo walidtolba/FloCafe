@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Bu gider silinsin mi?",
     "registerPayouts": "Kasadan alınan nakit",
     "addAsExpense": "Gider olarak kaydet",
-    "netProfitFiltered": "Kategori seçiliyken net kâr gizlenir."
+    "netProfitFiltered": "Kategori seçiliyken net kâr gizlenir.",
+    "incomplete": "Eksik: bazı ürünlerin maliyeti yok.",
+    "unitCost": "Birim maliyet",
+    "unitProfit": "Birim kâr"
   }
 }

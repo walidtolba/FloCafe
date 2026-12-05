@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Supprimer cette dépense ?",
     "registerPayouts": "Espèces retirées de la caisse",
     "addAsExpense": "Enregistrer en dépense",
-    "netProfitFiltered": "Le bénéfice net est masqué quand une catégorie est choisie."
+    "netProfitFiltered": "Le bénéfice net est masqué quand une catégorie est choisie.",
+    "incomplete": "Incomplet : certains produits n'ont pas de coût.",
+    "unitCost": "Coût unitaire",
+    "unitProfit": "Bénéfice unitaire"
   }
 }

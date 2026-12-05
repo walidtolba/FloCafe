@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Diese Ausgabe löschen?",
     "registerPayouts": "Bargeld aus der Kasse",
     "addAsExpense": "Als Ausgabe erfassen",
-    "netProfitFiltered": "Bei ausgewählter Kategorie wird der Reingewinn ausgeblendet."
+    "netProfitFiltered": "Bei ausgewählter Kategorie wird der Reingewinn ausgeblendet.",
+    "incomplete": "Unvollständig: Bei manchen Produkten fehlen die Kosten.",
+    "unitCost": "Kosten pro Stück",
+    "unitProfit": "Gewinn pro Stück"
   }
 }

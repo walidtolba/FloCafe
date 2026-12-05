@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "هل تريد حذف هذا المصروف؟",
     "registerPayouts": "نقود مسحوبة من الصندوق",
     "addAsExpense": "تسجيل كمصروف",
-    "netProfitFiltered": "يُخفى صافي الربح عند اختيار فئة."
+    "netProfitFiltered": "يُخفى صافي الربح عند اختيار فئة.",
+    "incomplete": "غير مكتمل: بعض المنتجات بلا تكلفة.",
+    "unitCost": "تكلفة الوحدة",
+    "unitProfit": "ربح الوحدة"
   }
 }

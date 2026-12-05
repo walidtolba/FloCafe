@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "¿Eliminar este gasto?",
     "registerPayouts": "Efectivo retirado de la caja",
     "addAsExpense": "Registrar como gasto",
-    "netProfitFiltered": "El beneficio neto se oculta al elegir una categoría."
+    "netProfitFiltered": "El beneficio neto se oculta al elegir una categoría.",
+    "incomplete": "Incompleto: algunos productos no tienen coste.",
+    "unitCost": "Coste por unidad",
+    "unitProfit": "Beneficio por unidad"
   }
 }

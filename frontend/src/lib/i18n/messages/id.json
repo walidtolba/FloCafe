@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Hapus pengeluaran ini?",
     "registerPayouts": "Uang tunai diambil dari laci kas",
     "addAsExpense": "Catat sebagai pengeluaran",
-    "netProfitFiltered": "Laba bersih disembunyikan saat kategori dipilih."
+    "netProfitFiltered": "Laba bersih disembunyikan saat kategori dipilih.",
+    "incomplete": "Belum lengkap: ada produk tanpa biaya.",
+    "unitCost": "Biaya per unit",
+    "unitProfit": "Laba per unit"
   }
 }

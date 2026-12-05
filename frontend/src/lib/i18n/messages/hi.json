@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "यह खर्च हटाएँ?",
     "registerPayouts": "गल्ले से निकाली गई नकदी",
     "addAsExpense": "खर्च के रूप में दर्ज करें",
-    "netProfitFiltered": "श्रेणी चुनने पर शुद्ध लाभ नहीं दिखता।"
+    "netProfitFiltered": "श्रेणी चुनने पर शुद्ध लाभ नहीं दिखता।",
+    "incomplete": "अधूरा: कुछ उत्पादों की लागत नहीं है।",
+    "unitCost": "प्रति इकाई लागत",
+    "unitProfit": "प्रति इकाई लाभ"
   }
 }

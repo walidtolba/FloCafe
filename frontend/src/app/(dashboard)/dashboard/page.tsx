@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/auth';
 import api from '@/lib/api';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Banknote, BarChart3, CalendarDays, ChevronDown, ClipboardList, Download, FileSpreadsheet, FileText, Hourglass, Lock, Minus, PiggyBank, ReceiptText, RotateCcw, ShoppingBag, Tags, Timer, TrendingUp, Trophy, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Banknote, BarChart3, CalendarDays, ChevronDown, ClipboardList, Download, FileSpreadsheet, FileText, Lock, Minus, PiggyBank, ReceiptText, RotateCcw, ShoppingBag, Tags, Timer, TrendingUp, Trophy, Wallet, type LucideIcon } from 'lucide-react';
 import { useTranslations, useLocale, type AppConfig } from 'use-intl';
 import { Ltr } from '@/components/layout/Ltr';
 import { CashCloseModal } from '@/components/dashboard/CashCloseModal';
@@ -23,7 +23,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { PAYMENT_METHODS } from '@/lib/payment-methods';
 import { ORDER_STATUS_LABEL_KEYS } from '@/lib/i18n-enums';
-import { splitHoursMinutes } from '@/lib/table-timing';
 import { tenantCan } from '@/lib/permissions';
 import { businessDateForInstant } from '@shared/business-date';
 import { downloadBlob } from '@/lib/download';
@@ -33,12 +32,6 @@ interface PaymentMethodBreakdown {
   method: string | null;
   count: number;
   total: number;
-}
-
-interface DailyStats {
-  sales: number;
-  avgTableTurnMinutes?: number | null;
-  paymentMethods: PaymentMethodBreakdown[];
 }
 
 interface TodayProfit {
@@ -215,7 +208,6 @@ export default function DashboardPage() {
   const tPos = useTranslations('pos');
   const tOrders = useTranslations('orders');
   const router = useRouter();
-  const [stats, setStats] = useState<DailyStats | null>(null);
   const [todayProfit, setTodayProfit] = useState<TodayProfit | null>(null);
   const [daySummary, setDaySummary] = useState<DaySummary | null>(null);
   const [financialSummary, setFinancialSummary] = useState<FinancialSummary | null>(null);
@@ -283,9 +275,6 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!isOwner) return;
     const controller = new AbortController();
-    const dailyStatsRequest = isToday
-      ? api.get('/reports/daily-stats', { signal: controller.signal })
-      : Promise.resolve(null);
     const scopedSummary = periodMode === 'month'
       ? Promise.resolve(null)
       : api.get('/reports/summary', { params: { date: selectedDate }, signal: controller.signal });
@@ -315,7 +304,6 @@ export default function DashboardPage() {
       ? api.get('/reports/profit', { params: { start_date: selectedDate, end_date: selectedDate }, signal: controller.signal })
       : Promise.resolve(null);
     Promise.all([
-      dailyStatsRequest,
       scopedSummary,
       financialSummaryRequest,
       api.get('/reports/topProducts', { params: { start_date: range.startDate, end_date: range.endDate, limit: 5 }, signal: controller.signal }),
@@ -330,9 +318,8 @@ export default function DashboardPage() {
       comparisonRequest,
       todayProfitRequest,
     ])
-      .then(([statsRes, summaryRes, financialRes, topRes, recentRes, insightsRes, categoriesRes, comparisonRes, profitRes]) => {
+      .then(([summaryRes, financialRes, topRes, recentRes, insightsRes, categoriesRes, comparisonRes, profitRes]) => {
         setTodayProfit(profitRes?.data.profit.totals ?? null);
-        setStats(statsRes?.data ?? null);
         setDaySummary(summaryRes?.data?.summary ?? null);
         setFinancialSummary(financialRes?.data.financialSummary ?? null);
         setTopProducts(topRes.data.topProducts || []);
@@ -540,17 +527,6 @@ export default function DashboardPage() {
   const secondaryMetrics: DashboardMetric[] = periodMode === 'day' && isToday
     ? [
         {
-          label: t('avgTableTurn'),
-          value: stats?.avgTableTurnMinutes != null
-            ? (() => {
-                const { h, m } = splitHoursMinutes(stats.avgTableTurnMinutes);
-                return h > 0 ? tCommon('timeHoursMinutes', { h, m }) : tCommon('timeMinutes', { m });
-              })()
-            : '—',
-          icon: Hourglass,
-          iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
-        },
-        {
           label: t('aov'),
           value: fmtFinancial(financialSummary?.averageOrderValue ?? 0),
           comparison: aovComparison,
@@ -710,7 +686,7 @@ export default function DashboardPage() {
           </div>
 
           {secondaryMetrics.length > 0 && (
-            <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:grid-cols-2">
               {secondaryMetrics.map((metric, index) => (
                 <div key={metric.label} className={`flex items-center gap-3 p-4 sm:p-5 ${index > 0 ? 'border-t border-border sm:border-s-0 sm:border-t-0 sm:border-s' : ''}`}>
                   <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${metric.iconBg}`}>

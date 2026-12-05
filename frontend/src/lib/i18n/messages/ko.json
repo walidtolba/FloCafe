@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "이 지출을 삭제할까요?",
     "registerPayouts": "금전함에서 꺼낸 현금",
     "addAsExpense": "지출로 기록",
-    "netProfitFiltered": "카테고리를 선택하면 순이익은 숨겨집니다."
+    "netProfitFiltered": "카테고리를 선택하면 순이익은 숨겨집니다.",
+    "incomplete": "불완전: 원가가 없는 상품이 있습니다.",
+    "unitCost": "개당 원가",
+    "unitProfit": "개당 이익"
   }
 }

@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Excluir esta despesa?",
     "registerPayouts": "Dinheiro retirado do caixa",
     "addAsExpense": "Registrar como despesa",
-    "netProfitFiltered": "O lucro líquido fica oculto quando uma categoria é selecionada."
+    "netProfitFiltered": "O lucro líquido fica oculto quando uma categoria é selecionada.",
+    "incomplete": "Incompleto: alguns produtos não têm custo.",
+    "unitCost": "Custo por unidade",
+    "unitProfit": "Lucro por unidade"
   }
 }

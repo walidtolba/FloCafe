@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "Të fshihet ky shpenzim?",
     "registerPayouts": "Para të marra nga arka",
     "addAsExpense": "Regjistro si shpenzim",
-    "netProfitFiltered": "Fitimi neto fshihet kur zgjidhet një kategori."
+    "netProfitFiltered": "Fitimi neto fshihet kur zgjidhet një kategori.",
+    "incomplete": "E paplotë: disa produkte nuk kanë kosto.",
+    "unitCost": "Kostoja për njësi",
+    "unitProfit": "Fitimi për njësi"
   }
 }

@@ -3104,6 +3104,9 @@
     "deleteExpenseConfirm": "یہ خرچ حذف کریں؟",
     "registerPayouts": "گلے سے نکالی گئی نقدی",
     "addAsExpense": "خرچ کے طور پر درج کریں",
-    "netProfitFiltered": "زمرہ منتخب ہونے پر خالص منافع نہیں دکھایا جاتا۔"
+    "netProfitFiltered": "زمرہ منتخب ہونے پر خالص منافع نہیں دکھایا جاتا۔",
+    "incomplete": "نامکمل: کچھ مصنوعات کی لاگت درج نہیں۔",
+    "unitCost": "فی عدد لاگت",
+    "unitProfit": "فی عدد منافع"
   }
 }

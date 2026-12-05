@@ -186,6 +186,7 @@ export default function ProfitPage() {
   const previous = report?.previous?.totals;
   const totals = report?.totals;
   const missingCostCount = report?.products.filter((p) => p.missingCost).length ?? 0;
+  const comparablePeriods = (report?.series.filter((point) => point.netSales !== 0 || point.cost !== 0).length ?? 0) > 1;
   const presets: Preset[] = ['today', 'yesterday', 'last7', 'thisMonth', 'lastMonth', 'day', 'custom'];
   const pct = (value: number | null | undefined) => (value == null ? '—' : `${value.toFixed(1)}%`);
 
@@ -271,6 +272,7 @@ export default function ProfitPage() {
           </Tile>
           <Tile label={t('grossProfit')} value={fmt(totals?.profit ?? 0)} icon={PiggyBank} tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
             {compare && totals && <Delta current={totals.profit} previous={previous?.profit} />}
+            {missingCostCount > 0 && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{t('incomplete')}</p>}
           </Tile>
           <Tile label={t('margin')} value={pct(totals?.marginPct)} icon={Percent} tone="bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
             {compare && totals && previous && totals.marginPct != null && previous.marginPct != null && (
@@ -288,6 +290,7 @@ export default function ProfitPage() {
             </Tile>
             <Tile label={t('netProfit')} value={fmt(totals?.netProfit ?? 0)} icon={PiggyBank} tone="bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300">
               {compare && totals && <Delta current={totals.netProfit ?? 0} previous={previous?.netProfit ?? undefined} />}
+              {missingCostCount > 0 && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{t('incomplete')}</p>}
             </Tile>
           </div>
         )}
@@ -315,6 +318,8 @@ export default function ProfitPage() {
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <h2 className="mb-3 font-semibold text-foreground">{t('highlights')}</h2>
             <dl className="space-y-3 text-sm">
+              {comparablePeriods && (
+                <>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">{t('bestPeriod')}</dt>
                 <dd className="text-end font-medium text-foreground">{report?.bestPeriod ? `${periodLabel(report.bestPeriod.period)} · ${fmt(report.bestPeriod.profit)}` : '—'}</dd>
@@ -323,6 +328,8 @@ export default function ProfitPage() {
                 <dt className="text-muted-foreground">{t('worstPeriod')}</dt>
                 <dd className="text-end font-medium text-foreground">{report?.worstPeriod ? `${periodLabel(report.worstPeriod.period)} · ${fmt(report.worstPeriod.profit)}` : '—'}</dd>
               </div>
+                </>
+              )}
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">{t('orders')}</dt>
                 <dd className="font-medium text-foreground">{totals?.orders ?? 0}</dd>
@@ -367,6 +374,8 @@ export default function ProfitPage() {
                     <th className="px-3 py-2.5 text-end font-medium">{t('netSales')}</th>
                     <th className="px-3 py-2.5 text-end font-medium">{t('cost')}</th>
                     <th className="px-3 py-2.5 text-end font-medium">{t('profit')}</th>
+                    <th className="px-3 py-2.5 text-end font-medium">{t('unitCost')}</th>
+                    <th className="px-3 py-2.5 text-end font-medium">{t('unitProfit')}</th>
                     <th className="px-5 py-2.5 text-end font-medium">{t('margin')}</th>
                   </tr>
                 </thead>
@@ -385,6 +394,8 @@ export default function ProfitPage() {
                       <td className="px-3 py-2.5 text-end tabular-nums">{fmt(row.netSales)}</td>
                       <td className="px-3 py-2.5 text-end tabular-nums">{fmt(row.cost)}</td>
                       <td className={`px-3 py-2.5 text-end font-semibold tabular-nums ${row.profit < 0 ? 'text-red-600' : 'text-foreground'}`}>{fmt(row.profit)}</td>
+                      <td className="px-3 py-2.5 text-end tabular-nums">{row.quantity > 0 && !row.missingCost ? fmt(row.cost / row.quantity) : '—'}</td>
+                      <td className="px-3 py-2.5 text-end tabular-nums">{row.quantity > 0 && !row.missingCost ? fmt(row.profit / row.quantity) : '—'}</td>
                       <td className="px-5 py-2.5 text-end tabular-nums">{pct(row.marginPct)}</td>
                     </tr>
                   ))}
