@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Se eliminarán: {orders} pedidos, {bills} facturas, {refunds} reembolsos, {closures} cierres de día.",
     "clearSalesMasterPinPrompt": "Introduce el PIN maestro del dispositivo para borrar todos los datos de ventas.",
     "clearSalesFailed": "No se pudieron borrar los datos de ventas",
-    "clearSalesDone": "Datos de ventas borrados ({orders} pedidos eliminados)."
+    "clearSalesDone": "Datos de ventas borrados ({orders} pedidos eliminados).",
+    "clearSalesExpenses": "Los gastos registrados también se eliminan."
   },
   "setup": {
     "alreadyCompleted": "La configuración ya se completó en esta instalación. Redirigiendo al inicio de sesión…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Este producto no tiene costo definido, por lo que su ganancia es igual a sus ventas.",
     "missingCostBanner": "{count, plural, one {# producto no tiene} other {# productos no tienen}} costo definido, lo que sobrestima la ganancia.",
     "setCosts": "Definir costos",
-    "loadFailed": "No se pudo cargar el informe"
+    "loadFailed": "No se pudo cargar el informe",
+    "grossProfit": "Beneficio bruto",
+    "netProfit": "Beneficio neto",
+    "expenses": "Gastos",
+    "addExpense": "Añadir gasto",
+    "expenseDate": "Fecha",
+    "expenseCategory": "Categoría (alquiler, sueldo…)",
+    "expenseAmount": "Importe",
+    "expenseNote": "Nota",
+    "noExpenses": "No hay gastos en este periodo.",
+    "deleteExpenseConfirm": "¿Eliminar este gasto?",
+    "registerPayouts": "Efectivo retirado de la caja",
+    "addAsExpense": "Registrar como gasto",
+    "netProfitFiltered": "El beneficio neto se oculta al elegir una categoría."
   }
 }

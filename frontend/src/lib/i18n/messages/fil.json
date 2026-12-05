@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Buburahin: {orders} order, {bills} bill, {refunds} refund, {closures} pagsasara ng araw.",
     "clearSalesMasterPinPrompt": "Ilagay ang Master PIN ng device para i-clear ang lahat ng datos ng benta.",
     "clearSalesFailed": "Hindi na-clear ang datos ng benta",
-    "clearSalesDone": "Na-clear ang datos ng benta ({orders} order ang inalis)."
+    "clearSalesDone": "Na-clear ang datos ng benta ({orders} order ang inalis).",
+    "clearSalesExpenses": "Buburahin din ang mga naitalang gastos."
   },
   "setup": {
     "alreadyCompleted": "Nakumpleto na ang setup sa installation na ito. Nireredirect sa pag-login…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Walang itinakdang gastos ang produktong ito, kaya ang tubo nito ay katumbas ng benta.",
     "missingCostBanner": "{count, plural, one {# produkto ang walang} other {# produkto ang walang}} itinakdang gastos, kaya mas mataas ang ipinapakitang tubo.",
     "setCosts": "Itakda ang gastos ng mga produkto",
-    "loadFailed": "Hindi ma-load ang ulat ng tubo"
+    "loadFailed": "Hindi ma-load ang ulat ng tubo",
+    "grossProfit": "Kabuuang tubo",
+    "netProfit": "Netong tubo",
+    "expenses": "Mga gastos",
+    "addExpense": "Magdagdag ng gastos",
+    "expenseDate": "Petsa",
+    "expenseCategory": "Kategorya (upa, sahod…)",
+    "expenseAmount": "Halaga",
+    "expenseNote": "Tala",
+    "noExpenses": "Walang gastos sa panahong ito.",
+    "deleteExpenseConfirm": "Burahin ang gastos na ito?",
+    "registerPayouts": "Perang kinuha sa kaha",
+    "addAsExpense": "Itala bilang gastos",
+    "netProfitFiltered": "Nakatago ang netong tubo kapag may piniling kategorya."
   }
 }

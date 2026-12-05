@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "削除対象: 注文 {orders} 件、伝票 {bills} 件、返金 {refunds} 件、日次締め {closures} 件。",
     "clearSalesMasterPinPrompt": "すべての売上データを消去するには、端末のマスターPINを入力してください。",
     "clearSalesFailed": "売上データを消去できませんでした",
-    "clearSalesDone": "売上データを消去しました（注文 {orders} 件を削除）。"
+    "clearSalesDone": "売上データを消去しました（注文 {orders} 件を削除）。",
+    "clearSalesExpenses": "記録した経費も削除されます。"
   },
   "setup": {
     "alreadyCompleted": "このインストールではセットアップが完了しています。ログインへ移動します…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "この商品には原価が設定されていないため、利益は売上と同額になります。",
     "missingCostBanner": "{count, plural, other {#件の商品に}}原価が設定されていないため、利益が実際より高く表示されています。",
     "setCosts": "商品の原価を設定",
-    "loadFailed": "利益レポートを読み込めませんでした"
+    "loadFailed": "利益レポートを読み込めませんでした",
+    "grossProfit": "粗利益",
+    "netProfit": "純利益",
+    "expenses": "経費",
+    "addExpense": "経費を追加",
+    "expenseDate": "日付",
+    "expenseCategory": "区分（家賃、給与など）",
+    "expenseAmount": "金額",
+    "expenseNote": "メモ",
+    "noExpenses": "この期間の経費はありません。",
+    "deleteExpenseConfirm": "この経費を削除しますか？",
+    "registerPayouts": "レジから出した現金",
+    "addAsExpense": "経費として記録",
+    "netProfitFiltered": "カテゴリを選択中は純利益を表示しません。"
   }
 }

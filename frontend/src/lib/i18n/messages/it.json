@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Da eliminare: {orders} ordini, {bills} conti, {refunds} rimborsi, {closures} chiusure di giornata.",
     "clearSalesMasterPinPrompt": "Inserisci il PIN master del dispositivo per cancellare tutti i dati di vendita.",
     "clearSalesFailed": "Impossibile cancellare i dati di vendita",
-    "clearSalesDone": "Dati di vendita cancellati ({orders} ordini rimossi)."
+    "clearSalesDone": "Dati di vendita cancellati ({orders} ordini rimossi).",
+    "clearSalesExpenses": "Vengono eliminate anche le spese registrate."
   },
   "setup": {
     "alreadyCompleted": "La configurazione è già stata completata su questa installazione. Reindirizzamento all'accesso…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Questo prodotto non ha un costo impostato, quindi il profitto coincide con le vendite.",
     "missingCostBanner": "{count, plural, one {# prodotto non ha} other {# prodotti non hanno}} un costo impostato, il che sovrastima il profitto.",
     "setCosts": "Imposta i costi dei prodotti",
-    "loadFailed": "Impossibile caricare il report dei profitti"
+    "loadFailed": "Impossibile caricare il report dei profitti",
+    "grossProfit": "Utile lordo",
+    "netProfit": "Utile netto",
+    "expenses": "Spese",
+    "addExpense": "Aggiungi spesa",
+    "expenseDate": "Data",
+    "expenseCategory": "Categoria (affitto, stipendio…)",
+    "expenseAmount": "Importo",
+    "expenseNote": "Nota aggiuntiva",
+    "noExpenses": "Nessuna spesa in questo periodo.",
+    "deleteExpenseConfirm": "Eliminare questa spesa?",
+    "registerPayouts": "Contanti prelevati dalla cassa",
+    "addAsExpense": "Registra come spesa",
+    "netProfitFiltered": "L'utile netto è nascosto quando è selezionata una categoria."
   }
 }

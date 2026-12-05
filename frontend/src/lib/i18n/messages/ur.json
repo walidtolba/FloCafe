@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "حذف ہوں گے: {orders} آرڈرز، {bills} بل، {refunds} واپسیاں، {closures} دن کی بندشیں۔",
     "clearSalesMasterPinPrompt": "فروخت کا تمام ڈیٹا صاف کرنے کے لیے ڈیوائس کا ماسٹر PIN درج کریں۔",
     "clearSalesFailed": "فروخت کا ڈیٹا صاف نہیں ہو سکا",
-    "clearSalesDone": "فروخت کا ڈیٹا صاف ہو گیا ({orders} آرڈرز حذف)۔"
+    "clearSalesDone": "فروخت کا ڈیٹا صاف ہو گیا ({orders} آرڈرز حذف)۔",
+    "clearSalesExpenses": "درج شدہ اخراجات بھی حذف ہو جائیں گے۔"
   },
   "setup": {
     "alreadyCompleted": "اس انسٹال کا سیٹ اپ پہلے ہی مکمل ہو چکا ہے۔ سائن ان پر بھیج رہا ہے…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "اس مصنوعات کی لاگت درج نہیں، اس لیے اس کا منافع اس کی فروخت کے برابر ہے۔",
     "missingCostBanner": "{count, plural, one {# مصنوعات کی} other {# مصنوعات کی}} لاگت درج نہیں، جس سے منافع زیادہ ظاہر ہوتا ہے۔",
     "setCosts": "مصنوعات کی لاگت مقرر کریں",
-    "loadFailed": "منافع کی رپورٹ لوڈ نہیں ہو سکی"
+    "loadFailed": "منافع کی رپورٹ لوڈ نہیں ہو سکی",
+    "grossProfit": "مجموعی منافع",
+    "netProfit": "خالص منافع",
+    "expenses": "اخراجات",
+    "addExpense": "خرچ شامل کریں",
+    "expenseDate": "تاریخ",
+    "expenseCategory": "زمرہ (کرایہ، تنخواہ…)",
+    "expenseAmount": "رقم",
+    "expenseNote": "نوٹ",
+    "noExpenses": "اس مدت میں کوئی خرچ نہیں۔",
+    "deleteExpenseConfirm": "یہ خرچ حذف کریں؟",
+    "registerPayouts": "گلے سے نکالی گئی نقدی",
+    "addAsExpense": "خرچ کے طور پر درج کریں",
+    "netProfitFiltered": "زمرہ منتخب ہونے پر خالص منافع نہیں دکھایا جاتا۔"
   }
 }

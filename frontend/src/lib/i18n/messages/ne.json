@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "मेटिने: {orders} अर्डर, {bills} बिल, {refunds} फिर्ता, {closures} दिन बन्द।",
     "clearSalesMasterPinPrompt": "सबै बिक्री डेटा मेटाउन यन्त्रको मास्टर PIN हाल्नुहोस्।",
     "clearSalesFailed": "बिक्री डेटा मेटाउन सकिएन",
-    "clearSalesDone": "बिक्री डेटा मेटाइयो ({orders} अर्डर हटाइयो)।"
+    "clearSalesDone": "बिक्री डेटा मेटाइयो ({orders} अर्डर हटाइयो)।",
+    "clearSalesExpenses": "राखिएका खर्चहरू पनि मेटिन्छन्।"
   },
   "setup": {
     "alreadyCompleted": "यस स्थापनामा सेटअप पहिले नै पूरा भइसकेको छ। लगइन गर्न रिडिरेक्ट गर्दै...",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "यो उत्पादनको लागत राखिएको छैन, त्यसैले यसको नाफा बिक्रीसँग बराबर देखिन्छ।",
     "missingCostBanner": "{count, plural, one {# उत्पादनको} other {# उत्पादनको}} लागत राखिएको छैन, जसले नाफा बढी देखाउँछ।",
     "setCosts": "उत्पादनको लागत सेट गर्नुहोस्",
-    "loadFailed": "नाफा रिपोर्ट लोड गर्न सकिएन"
+    "loadFailed": "नाफा रिपोर्ट लोड गर्न सकिएन",
+    "grossProfit": "कुल नाफा",
+    "netProfit": "खुद नाफा",
+    "expenses": "खर्चहरू",
+    "addExpense": "खर्च थप्नुहोस्",
+    "expenseDate": "मिति",
+    "expenseCategory": "वर्ग (भाडा, तलब…)",
+    "expenseAmount": "रकम",
+    "expenseNote": "टिप्पणी",
+    "noExpenses": "यस अवधिमा कुनै खर्च छैन।",
+    "deleteExpenseConfirm": "यो खर्च मेटाउने?",
+    "registerPayouts": "गल्लाबाट निकालिएको नगद",
+    "addAsExpense": "खर्चको रूपमा राख्नुहोस्",
+    "netProfitFiltered": "वर्ग छानिएको बेला खुद नाफा देखाइँदैन।"
   }
 }

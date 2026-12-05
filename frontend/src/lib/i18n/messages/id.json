@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Akan dihapus: {orders} pesanan, {bills} tagihan, {refunds} pengembalian dana, {closures} tutup hari.",
     "clearSalesMasterPinPrompt": "Masukkan PIN Master perangkat untuk menghapus semua data penjualan.",
     "clearSalesFailed": "Gagal menghapus data penjualan",
-    "clearSalesDone": "Data penjualan dihapus ({orders} pesanan dihapus)."
+    "clearSalesDone": "Data penjualan dihapus ({orders} pesanan dihapus).",
+    "clearSalesExpenses": "Pengeluaran yang tercatat juga dihapus."
   },
   "setup": {
     "alreadyCompleted": "Pengaturan awal sudah selesai dilakukan pada instalasi ini. Mengalihkan ke layar masuk…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Produk ini belum memiliki biaya, jadi labanya sama dengan penjualannya.",
     "missingCostBanner": "{count, plural, other {# produk belum memiliki}} biaya, sehingga laba terlihat terlalu tinggi.",
     "setCosts": "Atur biaya produk",
-    "loadFailed": "Gagal memuat laporan laba"
+    "loadFailed": "Gagal memuat laporan laba",
+    "grossProfit": "Laba kotor",
+    "netProfit": "Laba bersih",
+    "expenses": "Pengeluaran",
+    "addExpense": "Tambah pengeluaran",
+    "expenseDate": "Tanggal",
+    "expenseCategory": "Kategori (sewa, gaji…)",
+    "expenseAmount": "Jumlah",
+    "expenseNote": "Catatan",
+    "noExpenses": "Tidak ada pengeluaran pada periode ini.",
+    "deleteExpenseConfirm": "Hapus pengeluaran ini?",
+    "registerPayouts": "Uang tunai diambil dari laci kas",
+    "addAsExpense": "Catat sebagai pengeluaran",
+    "netProfitFiltered": "Laba bersih disembunyikan saat kategori dipilih."
   }
 }

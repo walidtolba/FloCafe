@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Sẽ xóa: {orders} đơn hàng, {bills} hóa đơn, {refunds} lần hoàn tiền, {closures} lần chốt ngày.",
     "clearSalesMasterPinPrompt": "Nhập mã PIN chính của thiết bị để xóa toàn bộ dữ liệu bán hàng.",
     "clearSalesFailed": "Không xóa được dữ liệu bán hàng",
-    "clearSalesDone": "Đã xóa dữ liệu bán hàng (đã xóa {orders} đơn hàng)."
+    "clearSalesDone": "Đã xóa dữ liệu bán hàng (đã xóa {orders} đơn hàng).",
+    "clearSalesExpenses": "Các chi phí đã ghi cũng bị xóa."
   },
   "setup": {
     "alreadyCompleted": "Bản cài đặt này đã hoàn tất thiết lập. Đang chuyển đến đăng nhập…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Sản phẩm này chưa có chi phí, nên lợi nhuận bằng doanh thu.",
     "missingCostBanner": "{count, plural, other {# sản phẩm chưa có}} chi phí, khiến lợi nhuận bị tính cao hơn thực tế.",
     "setCosts": "Đặt chi phí sản phẩm",
-    "loadFailed": "Không tải được báo cáo lợi nhuận"
+    "loadFailed": "Không tải được báo cáo lợi nhuận",
+    "grossProfit": "Lợi nhuận gộp",
+    "netProfit": "Lợi nhuận ròng",
+    "expenses": "Chi phí",
+    "addExpense": "Thêm chi phí",
+    "expenseDate": "Ngày",
+    "expenseCategory": "Loại (thuê, lương…)",
+    "expenseAmount": "Số tiền",
+    "expenseNote": "Ghi chú",
+    "noExpenses": "Không có chi phí trong kỳ này.",
+    "deleteExpenseConfirm": "Xóa chi phí này?",
+    "registerPayouts": "Tiền mặt lấy từ két",
+    "addAsExpense": "Ghi thành chi phí",
+    "netProfitFiltered": "Lợi nhuận ròng bị ẩn khi đang chọn danh mục."
   }
 }

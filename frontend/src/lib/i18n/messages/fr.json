@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "À supprimer : {orders} commandes, {bills} factures, {refunds} remboursements, {closures} clôtures de journée.",
     "clearSalesMasterPinPrompt": "Saisissez le code PIN maître de l'appareil pour effacer toutes les données de vente.",
     "clearSalesFailed": "Échec de l'effacement des données de vente",
-    "clearSalesDone": "Données de vente effacées ({orders} commandes supprimées)."
+    "clearSalesDone": "Données de vente effacées ({orders} commandes supprimées).",
+    "clearSalesExpenses": "Les dépenses enregistrées sont aussi supprimées."
   },
   "setup": {
     "alreadyCompleted": "La configuration a déjà été effectuée sur cette installation. Redirection vers la connexion…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Ce produit n'a pas de coût défini : son bénéfice égale ses ventes.",
     "missingCostBanner": "{count, plural, one {# produit n'a} other {# produits n'ont}} pas de coût défini, ce qui surestime le bénéfice.",
     "setCosts": "Définir les coûts",
-    "loadFailed": "Échec du chargement du rapport"
+    "loadFailed": "Échec du chargement du rapport",
+    "grossProfit": "Marge brute",
+    "netProfit": "Bénéfice net",
+    "expenses": "Dépenses",
+    "addExpense": "Ajouter une dépense",
+    "expenseDate": "Date de la dépense",
+    "expenseCategory": "Catégorie (loyer, salaire…)",
+    "expenseAmount": "Montant",
+    "expenseNote": "Remarque",
+    "noExpenses": "Aucune dépense sur cette période.",
+    "deleteExpenseConfirm": "Supprimer cette dépense ?",
+    "registerPayouts": "Espèces retirées de la caisse",
+    "addAsExpense": "Enregistrer en dépense",
+    "netProfitFiltered": "Le bénéfice net est masqué quand une catégorie est choisie."
   }
 }

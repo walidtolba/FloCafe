@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "মুছে ফেলা হবে: {orders}টি অর্ডার, {bills}টি বিল, {refunds}টি রিফান্ড, {closures}টি দিনের সমাপ্তি।",
     "clearSalesMasterPinPrompt": "সব বিক্রয় ডেটা মুছতে ডিভাইসের মাস্টার PIN দিন।",
     "clearSalesFailed": "বিক্রয় ডেটা মোছা যায়নি",
-    "clearSalesDone": "বিক্রয় ডেটা মুছে ফেলা হয়েছে ({orders}টি অর্ডার সরানো হয়েছে)।"
+    "clearSalesDone": "বিক্রয় ডেটা মুছে ফেলা হয়েছে ({orders}টি অর্ডার সরানো হয়েছে)।",
+    "clearSalesExpenses": "লিপিবদ্ধ খরচগুলোও মুছে যাবে।"
   },
   "setup": {
     "alreadyCompleted": "এই ইনস্টলে সেটআপ ইতিমধ্যেই সম্পন্ন হয়েছে। লগইন করার জন্য পুনঃনির্দেশ করা হচ্ছে...",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "এই পণ্যের কোনো খরচ দেওয়া নেই, তাই এর মুনাফা বিক্রয়ের সমান।",
     "missingCostBanner": "{count, plural, one {#টি পণ্যের} other {#টি পণ্যের}} খরচ দেওয়া নেই, ফলে মুনাফা বেশি দেখায়।",
     "setCosts": "পণ্যের খরচ নির্ধারণ করুন",
-    "loadFailed": "মুনাফার রিপোর্ট লোড করা যায়নি"
+    "loadFailed": "মুনাফার রিপোর্ট লোড করা যায়নি",
+    "grossProfit": "মোট মুনাফা",
+    "netProfit": "নিট মুনাফা",
+    "expenses": "খরচ",
+    "addExpense": "খরচ যোগ করুন",
+    "expenseDate": "তারিখ",
+    "expenseCategory": "বিভাগ (ভাড়া, বেতন…)",
+    "expenseAmount": "পরিমাণ",
+    "expenseNote": "নোট",
+    "noExpenses": "এই সময়ে কোনো খরচ নেই।",
+    "deleteExpenseConfirm": "এই খরচটি মুছবেন?",
+    "registerPayouts": "ক্যাশ ড্রয়ার থেকে নেওয়া নগদ",
+    "addAsExpense": "খরচ হিসেবে লিখুন",
+    "netProfitFiltered": "কোনো বিভাগ বাছাই করা থাকলে নিট মুনাফা দেখানো হয় না।"
   }
 }

@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "จะลบ: คำสั่งซื้อ {orders} รายการ บิล {bills} ใบ การคืนเงิน {refunds} รายการ การปิดวัน {closures} ครั้ง",
     "clearSalesMasterPinPrompt": "ป้อน PIN หลักของอุปกรณ์เพื่อล้างข้อมูลการขายทั้งหมด",
     "clearSalesFailed": "ล้างข้อมูลการขายไม่สำเร็จ",
-    "clearSalesDone": "ล้างข้อมูลการขายแล้ว (ลบคำสั่งซื้อ {orders} รายการ)"
+    "clearSalesDone": "ล้างข้อมูลการขายแล้ว (ลบคำสั่งซื้อ {orders} รายการ)",
+    "clearSalesExpenses": "ค่าใช้จ่ายที่บันทึกไว้จะถูกลบด้วย"
   },
   "setup": {
     "alreadyCompleted": "ตั้งค่าการติดตั้งนี้เสร็จสมบูรณ์แล้ว กำลังกลับไปหน้าเข้าสู่ระบบ…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "สินค้านี้ยังไม่ได้ตั้งต้นทุน กำไรจึงเท่ากับยอดขาย",
     "missingCostBanner": "{count, plural, other {สินค้า # รายการยังไม่ได้ตั้ง}}ต้นทุน ทำให้กำไรสูงกว่าความเป็นจริง",
     "setCosts": "ตั้งต้นทุนสินค้า",
-    "loadFailed": "โหลดรายงานกำไรไม่สำเร็จ"
+    "loadFailed": "โหลดรายงานกำไรไม่สำเร็จ",
+    "grossProfit": "กำไรขั้นต้น",
+    "netProfit": "กำไรสุทธิ",
+    "expenses": "ค่าใช้จ่าย",
+    "addExpense": "เพิ่มค่าใช้จ่าย",
+    "expenseDate": "วันที่",
+    "expenseCategory": "หมวด (ค่าเช่า เงินเดือน…)",
+    "expenseAmount": "จำนวนเงิน",
+    "expenseNote": "หมายเหตุ",
+    "noExpenses": "ไม่มีค่าใช้จ่ายในช่วงนี้",
+    "deleteExpenseConfirm": "ลบค่าใช้จ่ายนี้หรือไม่",
+    "registerPayouts": "เงินสดที่นำออกจากลิ้นชัก",
+    "addAsExpense": "บันทึกเป็นค่าใช้จ่าย",
+    "netProfitFiltered": "เมื่อเลือกหมวดหมู่จะไม่แสดงกำไรสุทธิ"
   }
 }

@@ -210,6 +210,19 @@ Router: `main/routes/recipes.ts`. Full path: `/api/recipes`.
 | `PUT` | `/product/:productId` | `ROLE_ACCESS.ownerManager` | path: `productId`; body: `yield_quantity`, `is_active`, `items` | - |
 | `DELETE` | `/product/:productId` | `ROLE_ACCESS.ownerManager` | path: `productId` | - |
 
+### Expenses
+
+Router: `main/routes/expenses.ts`. Full path: `/api/expenses`. All routes require `reports.financial.view`.
+
+| Method | Path | Parameters | Response |
+| --- | --- | --- | --- |
+| `GET` | `/` | query: `start_date`, `end_date` | `{ expenses, payouts }`; `payouts` are register pay-outs not yet recorded as expenses. |
+| `POST` | `/` | body: `expense_date`, `category`, `amount`, `note`, `cash_movement_id` (optional pay-out) | `{ id }`; `409` if the pay-out is already recorded. |
+| `PUT` | `/:id` | body: `expense_date`, `category`, `amount`, `note` | `{ success }`. |
+| `DELETE` | `/:id` | none | `{ success }`; the row is kept with the deleting user and time. |
+
+An expense counts on its `expense_date`. One linked to a voided pay-out is ignored.
+
 ### Supplies
 
 Router: `main/routes/supplies.ts`. Full path: `/api/supplies`.
@@ -685,7 +698,7 @@ day-boundary rules.
 | `GET` | `/sales` | `ROLE_ACCESS.ownerManager` | query: `?start_date`, `?end_date` | - |
 | `GET` | `/topProducts` | `ROLE_ACCESS.ownerManager` | query: `?start_date`, `?end_date`, `?limit` | - |
 | `GET` | `/topCategories` | `reports.view` | query: `?start_date`, `?end_date`, `?limit` (max 100) | Categories ranked by revenue for a business-date range; cancelled items are excluded. |
-| `GET` | `/profit` | `reports.financial.view` (`ROLE_ACCESS.owner` by default) | query: `?start_date`, `?end_date` (max 800 days), `?group_by` (`day` or `month`), `?compare=previous`, `?category_id` (only items whose product is in that category, including the comparison period) | Net sales (item subtotal minus item discount, tax excluded) minus cost of goods. Cost is the `order_items.unit_cost` sale-time snapshot (variant cost, else product cost) and falls back to the current variant or product cost for rows that predate the snapshot. Cancelled orders and cancelled, voided, refunded, and void-adjustment items are excluded. Amount refunds (refunds without an `order_item_id`) reduce each order's net sales by the refunded share of what its bills paid; a fully refunded order is treated as reversed and its cost is removed too. Order-level discounts are not allocated to items. Returns `totals`, a gap-free `series` bucketed by tenant business day or month, `bestPeriod`, `worstPeriod`, per-product rows with a `missingCost` flag, and, with `compare=previous`, the preceding period of equal length. |
+| `GET` | `/profit` | `reports.financial.view` (`ROLE_ACCESS.owner` by default) | query: `?start_date`, `?end_date` (max 800 days), `?group_by` (`day` or `month`), `?compare=previous`, `?category_id` (only items whose product is in that category, including the comparison period) | Net sales (item subtotal minus item discount, tax excluded) minus cost of goods. Cost is the `order_items.unit_cost` sale-time snapshot (variant cost, else product cost) and falls back to the current variant or product cost for rows that predate the snapshot. Cancelled orders and cancelled, voided, refunded, and void-adjustment items are excluded. Amount refunds (refunds without an `order_item_id`) reduce each order's net sales by the refunded share of what its bills paid; a fully refunded order is treated as reversed and its cost is removed too. Order-level discounts are not allocated to items. Returns `totals`, a gap-free `series` bucketed by tenant business day or month, `bestPeriod`, `worstPeriod`, per-product rows with a `missingCost` flag, and, with `compare=previous`, the preceding period of equal length. `totals` also carry `expenses` and `netProfit` (profit minus expenses); both are `null` when `category_id` is set. |
 | `GET` | `/recentOrders` | `ROLE_ACCESS.ownerManager` | query: `?limit`, `?date`, `?start_date`, `?end_date` | - |
 | `GET` | `/tables` | `ROLE_ACCESS.ownerManager` | none | Table-level utilisation for the current business date; no date parameter. |
 | `GET` | `/insights` | `ROLE_ACCESS.ownerManager` | query: `?days` | - |

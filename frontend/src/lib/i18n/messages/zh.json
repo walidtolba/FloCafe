@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "将删除：{orders} 个订单、{bills} 张账单、{refunds} 笔退款、{closures} 次日结。",
     "clearSalesMasterPinPrompt": "输入设备主 PIN 以清除所有销售数据。",
     "clearSalesFailed": "清除销售数据失败",
-    "clearSalesDone": "已清除销售数据（删除了 {orders} 个订单）。"
+    "clearSalesDone": "已清除销售数据（删除了 {orders} 个订单）。",
+    "clearSalesExpenses": "已记录的支出也会被删除。"
   },
   "setup": {
     "alreadyCompleted": "此安装已完成设置。正在跳转到登录…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "该商品未设置成本，因此利润等于销售额。",
     "missingCostBanner": "{count, plural, other {# 个商品}}未设置成本，导致利润被高估。",
     "setCosts": "设置商品成本",
-    "loadFailed": "无法加载利润报表"
+    "loadFailed": "无法加载利润报表",
+    "grossProfit": "毛利润",
+    "netProfit": "净利润",
+    "expenses": "支出",
+    "addExpense": "添加支出",
+    "expenseDate": "日期",
+    "expenseCategory": "类别（房租、工资…）",
+    "expenseAmount": "金额",
+    "expenseNote": "备注",
+    "noExpenses": "此期间没有支出。",
+    "deleteExpenseConfirm": "删除这笔支出？",
+    "registerPayouts": "从钱箱取出的现金",
+    "addAsExpense": "记为支出",
+    "netProfitFiltered": "选择分类时不显示净利润。"
   }
 }

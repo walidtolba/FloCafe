@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Silinecek: {orders} sipariş, {bills} hesap, {refunds} iade, {closures} gün sonu.",
     "clearSalesMasterPinPrompt": "Tüm satış verilerini temizlemek için cihazın Ana PIN'ini girin.",
     "clearSalesFailed": "Satış verileri temizlenemedi",
-    "clearSalesDone": "Satış verileri temizlendi ({orders} sipariş silindi)."
+    "clearSalesDone": "Satış verileri temizlendi ({orders} sipariş silindi).",
+    "clearSalesExpenses": "Kaydedilen giderler de silinir."
   },
   "setup": {
     "alreadyCompleted": "Kurulum bu cihazda zaten tamamlandı. Giriş ekranına yönlendiriliyorsunuz…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Bu ürüne maliyet girilmemiş, bu yüzden kârı satışına eşit görünüyor.",
     "missingCostBanner": "{count, plural, one {# ürüne} other {# ürüne}} maliyet girilmemiş; bu, kârı olduğundan yüksek gösterir.",
     "setCosts": "Ürün maliyetlerini ayarla",
-    "loadFailed": "Kâr raporu yüklenemedi"
+    "loadFailed": "Kâr raporu yüklenemedi",
+    "grossProfit": "Brüt kâr",
+    "netProfit": "Net kâr",
+    "expenses": "Giderler",
+    "addExpense": "Gider ekle",
+    "expenseDate": "Tarih",
+    "expenseCategory": "Kategori (kira, maaş…)",
+    "expenseAmount": "Tutar",
+    "expenseNote": "Not",
+    "noExpenses": "Bu dönemde gider yok.",
+    "deleteExpenseConfirm": "Bu gider silinsin mi?",
+    "registerPayouts": "Kasadan alınan nakit",
+    "addAsExpense": "Gider olarak kaydet",
+    "netProfitFiltered": "Kategori seçiliyken net kâr gizlenir."
   }
 }

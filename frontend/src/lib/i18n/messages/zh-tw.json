@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "將刪除：{orders} 筆訂單、{bills} 張帳單、{refunds} 筆退款、{closures} 次日結。",
     "clearSalesMasterPinPrompt": "輸入裝置主 PIN 以清除所有銷售資料。",
     "clearSalesFailed": "清除銷售資料失敗",
-    "clearSalesDone": "已清除銷售資料（刪除了 {orders} 筆訂單）。"
+    "clearSalesDone": "已清除銷售資料（刪除了 {orders} 筆訂單）。",
+    "clearSalesExpenses": "已記錄的支出也會一併刪除。"
   },
   "setup": {
     "alreadyCompleted": "此安裝已完成設定。正在跳轉到登入…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "此商品未設定成本，因此利潤等於銷售額。",
     "missingCostBanner": "{count, plural, other {# 個商品}}未設定成本，導致利潤被高估。",
     "setCosts": "設定商品成本",
-    "loadFailed": "無法載入利潤報表"
+    "loadFailed": "無法載入利潤報表",
+    "grossProfit": "毛利",
+    "netProfit": "淨利",
+    "expenses": "支出",
+    "addExpense": "新增支出",
+    "expenseDate": "日期",
+    "expenseCategory": "類別（房租、薪資…）",
+    "expenseAmount": "金額",
+    "expenseNote": "備註",
+    "noExpenses": "此期間沒有支出。",
+    "deleteExpenseConfirm": "刪除這筆支出？",
+    "registerPayouts": "從錢櫃取出的現金",
+    "addAsExpense": "記為支出",
+    "netProfitFiltered": "選取分類時不顯示淨利。"
   }
 }

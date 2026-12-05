@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "Do të fshihen: {orders} porosi, {bills} fatura, {refunds} rimbursime, {closures} mbyllje dite.",
     "clearSalesMasterPinPrompt": "Fut PIN-in kryesor të pajisjes për të pastruar të gjitha të dhënat e shitjeve.",
     "clearSalesFailed": "Pastrimi i të dhënave të shitjeve dështoi",
-    "clearSalesDone": "Të dhënat e shitjeve u pastruan (u hoqën {orders} porosi)."
+    "clearSalesDone": "Të dhënat e shitjeve u pastruan (u hoqën {orders} porosi).",
+    "clearSalesExpenses": "Fshihen edhe shpenzimet e regjistruara."
   },
   "setup": {
     "alreadyCompleted": "Konfigurimi në këtë instalim është përfunduar. Po ridrejtohemi te hyrja...",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "Ky produkt nuk ka kosto të caktuar, ndaj fitimi i tij është i barabartë me shitjet.",
     "missingCostBanner": "{count, plural, one {# produkt nuk ka} other {# produkte nuk kanë}} kosto të caktuar, gjë që e rrit fitimin.",
     "setCosts": "Cakto kostot e produkteve",
-    "loadFailed": "Raporti i fitimit nuk u ngarkua"
+    "loadFailed": "Raporti i fitimit nuk u ngarkua",
+    "grossProfit": "Fitimi bruto",
+    "netProfit": "Fitimi neto",
+    "expenses": "Shpenzimet",
+    "addExpense": "Shto shpenzim",
+    "expenseDate": "Data",
+    "expenseCategory": "Kategoria (qira, rrogë…)",
+    "expenseAmount": "Shuma",
+    "expenseNote": "Shënim",
+    "noExpenses": "Nuk ka shpenzime në këtë periudhë.",
+    "deleteExpenseConfirm": "Të fshihet ky shpenzim?",
+    "registerPayouts": "Para të marra nga arka",
+    "addAsExpense": "Regjistro si shpenzim",
+    "netProfitFiltered": "Fitimi neto fshihet kur zgjidhet një kategori."
   }
 }

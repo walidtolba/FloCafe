@@ -13,6 +13,7 @@ import { useFormatCurrency } from '@/hooks/useFormatCurrency';
 import { businessDateForInstant } from '@shared/business-date';
 import { ProfitTrendChart, type ProfitPoint } from '@/components/profit/ProfitTrendChart';
 import type { Category } from '@/lib/types';
+import { ExpensesSection } from '@/components/profit/ExpensesSection';
 import { ProductProfitBars } from '@/components/profit/ProductProfitBars';
 
 type Preset = 'today' | 'yesterday' | 'last7' | 'thisMonth' | 'lastMonth' | 'day' | 'custom';
@@ -25,6 +26,8 @@ interface Totals {
   marginPct: number | null;
   orders: number;
   itemsSold: number;
+  expenses: number | null;
+  netProfit: number | null;
 }
 
 interface ProductRow {
@@ -121,6 +124,7 @@ export default function ProfitPage() {
   const [categoryId, setCategoryId] = useState('');
   const [report, setReport] = useState<ProfitReport | null>(null);
   const [loadedKey, setLoadedKey] = useState('');
+  const [expensesVersion, setExpensesVersion] = useState(0);
 
   const range = useMemo(() => {
     switch (preset) {
@@ -134,7 +138,7 @@ export default function ProfitPage() {
     }
   }, [preset, todayLocal, selectedDay, customStart, customEnd]);
 
-  const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}:${categoryId}`;
+  const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}:${categoryId}:${expensesVersion}`;
   const loading = loadedKey !== queryKey;
 
   useEffect(() => {
@@ -265,7 +269,7 @@ export default function ProfitPage() {
           <Tile label={t('cost')} value={fmt(totals?.cost ?? 0)} icon={ShoppingBag} tone="bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300">
             {compare && totals && <Delta current={totals.cost} previous={previous?.cost} invert />}
           </Tile>
-          <Tile label={t('profit')} value={fmt(totals?.profit ?? 0)} icon={PiggyBank} tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+          <Tile label={t('grossProfit')} value={fmt(totals?.profit ?? 0)} icon={PiggyBank} tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
             {compare && totals && <Delta current={totals.profit} previous={previous?.profit} />}
           </Tile>
           <Tile label={t('margin')} value={pct(totals?.marginPct)} icon={Percent} tone="bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
@@ -274,6 +278,19 @@ export default function ProfitPage() {
             )}
           </Tile>
         </div>
+
+        {categoryId ? (
+          <p className="mt-3 text-sm text-muted-foreground">{t('netProfitFiltered')}</p>
+        ) : (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Tile label={t('expenses')} value={fmt(totals?.expenses ?? 0)} icon={Receipt} tone="bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">
+              {compare && totals && <Delta current={totals.expenses ?? 0} previous={previous?.expenses ?? undefined} invert />}
+            </Tile>
+            <Tile label={t('netProfit')} value={fmt(totals?.netProfit ?? 0)} icon={PiggyBank} tone="bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300">
+              {compare && totals && <Delta current={totals.netProfit ?? 0} previous={previous?.netProfit ?? undefined} />}
+            </Tile>
+          </div>
+        )}
 
         {missingCostCount > 0 && (
           <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
@@ -376,6 +393,8 @@ export default function ProfitPage() {
             </div>
           )}
         </section>
+
+        <ExpensesSection startDate={range.start} endDate={range.end} today={todayLocal} onChange={() => setExpensesVersion((value) => value + 1)} />
       </div>
     </div>
   );

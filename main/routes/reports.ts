@@ -6,6 +6,7 @@ import {
 } from '../db';
 import { requirePermission } from '../services/authorization';
 import { getHttpRequestSignal, trackHttpRequestWork } from '../shutdown';
+import { sumExpenses } from './expenses';
 import * as whatsapp from '../services/whatsapp';
 import { parsePhoneE164 } from '../lib/phone';
 import { getOrdersWithItemsForBills } from './bills';
@@ -520,7 +521,12 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
 
     const categoryId = typeof req.query.category_id === 'string' && req.query.category_id ? req.query.category_id : undefined;
     const rows = loadProfitItems(startDate, endDate, categoryId);
-    const totals = summariseProfit(rows);
+    // Rent and salaries belong to no category, so a filtered report stays gross-only.
+    const withExpenses = (value: ProfitTotals, from: string, to: string) => {
+      const expenses = categoryId ? null : roundMoney(sumExpenses(from, to));
+      return { ...value, expenses, netProfit: expenses === null ? null : roundMoney(value.profit - expenses) };
+    };
+    const totals = withExpenses(summariseProfit(rows), startDate, endDate);
 
     const buckets = new Map<string, { netSales: number; cost: number }>();
     const bucketKey = (date: string) => (groupBy === 'month' ? date.slice(0, 7) : date);
@@ -559,11 +565,11 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
     const best = active.reduce<typeof series[number] | null>((acc, point) => (!acc || point.profit > acc.profit ? point : acc), null);
     const worst = active.reduce<typeof series[number] | null>((acc, point) => (!acc || point.profit < acc.profit ? point : acc), null);
 
-    let previous: { startDate: string; endDate: string; totals: ProfitTotals } | null = null;
+    let previous: { startDate: string; endDate: string; totals: ReturnType<typeof withExpenses> } | null = null;
     if (req.query.compare === 'previous') {
       const previousEnd = shiftIsoDate(startDate, -1);
       const previousStart = shiftIsoDate(previousEnd, -(spanDays - 1));
-      previous = { startDate: previousStart, endDate: previousEnd, totals: summariseProfit(loadProfitItems(previousStart, previousEnd, categoryId)) };
+      previous = { startDate: previousStart, endDate: previousEnd, totals: withExpenses(summariseProfit(loadProfitItems(previousStart, previousEnd, categoryId)), previousStart, previousEnd) };
     }
 
     res.json({

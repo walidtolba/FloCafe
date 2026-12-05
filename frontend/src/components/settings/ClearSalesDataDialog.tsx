@@ -76,6 +76,7 @@ export function ClearSalesDataDialog({ open, onOpenChange, onSuccess }: ClearSal
             </DialogTitle>
             <DialogDescription className="space-y-2 pt-2 text-start">
               <span className="block">{t('clearSalesDialogBody')}</span>
+              <span className="block">{t('clearSalesExpenses')}</span>
               <span className="block">{t('clearSalesDialogKeeps')}</span>
               {counts && (
                 <span className="block font-medium text-foreground">

@@ -43,6 +43,8 @@ interface DailyStats {
 
 interface TodayProfit {
   profit: number;
+  netProfit: number | null;
+  expenses: number | null;
   marginPct: number | null;
   orders: number;
   itemsSold: number;
@@ -472,9 +474,9 @@ export default function DashboardPage() {
             href: '/orders',
           },
           {
-            label: tProfit('profit'),
-            value: todayProfit ? fmt(todayProfit.profit) : '—',
-            meta: todayProfit?.marginPct != null ? `${tProfit('margin')}: ${todayProfit.marginPct.toFixed(1)}%` : undefined,
+            label: tProfit('netProfit'),
+            value: todayProfit ? fmt(todayProfit.netProfit ?? todayProfit.profit) : '—',
+            meta: todayProfit ? `${tProfit('expenses')}: ${fmt(todayProfit.expenses ?? 0)}` : undefined,
             icon: PiggyBank,
             color: 'border-blue-200 bg-blue-50/80 dark:border-blue-800/50 dark:bg-blue-950/30',
             iconBg: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',

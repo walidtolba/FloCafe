@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "To delete: {orders} orders, {bills} bills, {refunds} refunds, {closures} day closes.",
     "clearSalesMasterPinPrompt": "Enter your device Master PIN to clear all sales data.",
     "clearSalesFailed": "Clearing sales data failed",
-    "clearSalesDone": "Sales data cleared ({orders} orders removed)."
+    "clearSalesDone": "Sales data cleared ({orders} orders removed).",
+    "clearSalesExpenses": "Recorded expenses are deleted too."
   },
   "setup": {
     "alreadyCompleted": "Setup has already been completed on this install. Redirecting to login…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "This product has no cost set, so its profit equals its sales.",
     "missingCostBanner": "{count, plural, one {# product has} other {# products have}} no cost set, which overstates profit.",
     "setCosts": "Set product costs",
-    "loadFailed": "Failed to load profit report"
+    "loadFailed": "Failed to load profit report",
+    "grossProfit": "Gross profit",
+    "netProfit": "Net profit",
+    "expenses": "Expenses",
+    "addExpense": "Add expense",
+    "expenseDate": "Date",
+    "expenseCategory": "Category (rent, salary…)",
+    "expenseAmount": "Amount",
+    "expenseNote": "Note",
+    "noExpenses": "No expenses in this period.",
+    "deleteExpenseConfirm": "Delete this expense?",
+    "registerPayouts": "Cash taken from the register",
+    "addAsExpense": "Record as expense",
+    "netProfitFiltered": "Net profit is hidden while a category is selected."
   }
 }

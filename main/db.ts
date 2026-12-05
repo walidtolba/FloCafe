@@ -1680,7 +1680,7 @@ const SALES_DATA_TABLES = [
   'order_item_addons', 'bill_items', 'order_audit_log', 'refund_idempotency', 'refunds',
   'payment_transaction_ref_conflicts', 'payment_transaction_refs', 'payment_idempotency', 'print_logs',
   'order_items', 'bills', 'order_idempotency', 'orders', 'held_orders',
-  'cash_drawer_movements', 'cash_sessions', 'cash_closures',
+  'cash_drawer_movements', 'cash_sessions', 'cash_closures', 'expenses',
 ] as const;
 
 export interface SalesDataCounts {
@@ -5868,6 +5868,31 @@ export const MIGRATIONS: { version: number; name: string; up: () => void }[] = [
       if (!getColumns(db, 'order_items').includes('unit_cost')) {
         db.exec(`ALTER TABLE order_items ADD COLUMN unit_cost REAL DEFAULT NULL`);
       }
+    },
+  },
+  {
+    version: 111,
+    name: 'add_expenses',
+    up: () => {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS expenses (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          expense_date TEXT NOT NULL CHECK (expense_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+          category TEXT NOT NULL,
+          amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),
+          note TEXT,
+          cash_movement_id INTEGER,
+          created_by TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          updated_by TEXT,
+          updated_at TEXT NOT NULL,
+          deleted_by TEXT,
+          deleted_at TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_expenses_date ON expenses (expense_date);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_expenses_cash_movement
+          ON expenses (cash_movement_id) WHERE cash_movement_id IS NOT NULL AND deleted_at IS NULL;
+      `);
     },
   },
 ];

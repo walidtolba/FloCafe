@@ -2247,7 +2247,8 @@
     "clearSalesCounts": "سيتم حذف: {orders} طلب، {bills} فاتورة، {refunds} مبلغ مسترد، {closures} إغلاق يوم.",
     "clearSalesMasterPinPrompt": "أدخل رمز PIN الرئيسي للجهاز لمسح جميع بيانات المبيعات.",
     "clearSalesFailed": "فشل مسح بيانات المبيعات",
-    "clearSalesDone": "تم مسح بيانات المبيعات (حُذف {orders} طلب)."
+    "clearSalesDone": "تم مسح بيانات المبيعات (حُذف {orders} طلب).",
+    "clearSalesExpenses": "تُحذف المصاريف المسجلة أيضًا."
   },
   "setup": {
     "alreadyCompleted": "تم الانتهاء من عملية الإعداد في هذا التثبيت. يتم إعادة التوجيه إلى صفحة تسجيل الدخول…",
@@ -3090,6 +3091,19 @@
     "missingCostHint": "هذا المنتج بلا تكلفة محددة، لذا يساوي ربحه مبيعاته.",
     "missingCostBanner": "{count, plural, one {# منتج بلا تكلفة محددة} other {# منتجات بلا تكلفة محددة}}، مما يضخّم الربح.",
     "setCosts": "تحديد التكاليف",
-    "loadFailed": "فشل تحميل التقرير"
+    "loadFailed": "فشل تحميل التقرير",
+    "grossProfit": "إجمالي الربح",
+    "netProfit": "صافي الربح",
+    "expenses": "المصاريف",
+    "addExpense": "إضافة مصروف",
+    "expenseDate": "التاريخ",
+    "expenseCategory": "الفئة (إيجار، راتب…)",
+    "expenseAmount": "المبلغ",
+    "expenseNote": "ملاحظة",
+    "noExpenses": "لا توجد مصاريف في هذه الفترة.",
+    "deleteExpenseConfirm": "هل تريد حذف هذا المصروف؟",
+    "registerPayouts": "نقود مسحوبة من الصندوق",
+    "addAsExpense": "تسجيل كمصروف",
+    "netProfitFiltered": "يُخفى صافي الربح عند اختيار فئة."
   }
 }
