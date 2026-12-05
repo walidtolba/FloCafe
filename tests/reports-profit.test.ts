@@ -166,6 +166,16 @@ async function main() {
     assertEqualOrThrow(profit.previous.totals.netSales, 20, 'comparison covers the preceding period of equal length');
     assertEqualOrThrow(profit.previous.totals.profit, 16, 'comparison profit uses its own snapshot cost');
 
+    assertEqualOrThrow(profit.hourly, null, 'hourly buckets are only returned for a single day');
+    const single = (await get(`start_date=${day1}&end_date=${day1}`)).body.profit;
+    assertEqualOrThrow(single.hourly.length, 1, 'one active hour gives one bucket');
+    assertEqualOrThrow(single.hourly[0].period, '12', 'the bucket is the local hour');
+    assertEqualOrThrow(single.hourly[0].profit, 160, 'hourly profit');
+    assertEqualOrThrow(profit.staff[0].orders, 2, 'staff orders are counted once each');
+    assertEqualOrThrow(profit.staff[0].netSales, 260, 'staff sales follow net sales');
+    assertEqualOrThrow(profit.staff[0].averageOrder, 130, 'staff average order');
+    assertEqualOrThrow(profit.customers.length, 0, 'walk-in orders have no customer row');
+
     const monthly = await get(`start_date=${day1}&end_date=${day2}&group_by=month`);
     const periods = monthly.body.profit.series.map((p: any) => p.period);
     assertOrThrow(periods.every((p: string) => /^\d{4}-\d{2}$/.test(p)), 'month grouping buckets by YYYY-MM');

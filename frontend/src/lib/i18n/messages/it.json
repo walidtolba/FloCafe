@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Apertura di WhatsApp con il report...",
     "salesSummary": "RIEPILOGO VENDITE",
     "paymentBreakdown": "PAGAMENTI",
-    "drawerReconciliation": "RICONCILIAZIONE CASSA"
+    "drawerReconciliation": "RICONCILIAZIONE CASSA",
+    "lowStockSupplies": "Ingredienti in esaurimento"
   },
   "inventory": {
     "tabSupplies": "Scorte",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "L'utile netto è nascosto quando è selezionata una categoria.",
     "incomplete": "Incompleto: alcuni prodotti non hanno un costo.",
     "unitCost": "Costo unitario",
-    "unitProfit": "Utile unitario"
+    "unitProfit": "Utile unitario",
+    "hourlyTitle": "Vendite per ora",
+    "bestSeller": "Più venduto",
+    "mostProfitable": "Più redditizio",
+    "lowestMargin": "Margine più basso",
+    "staffTitle": "Personale",
+    "customersTitle": "Clienti",
+    "colName": "Nome",
+    "avgOrder": "Ordine medio",
+    "repeatCustomer": "Abituale"
   }
 }

@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "प्रतिवेदनसहित WhatsApp खोलिँदैछ...",
     "salesSummary": "बिक्री सारांश",
     "paymentBreakdown": "भुक्तानी",
-    "drawerReconciliation": "नगद दराज मिलान"
+    "drawerReconciliation": "नगद दराज मिलान",
+    "lowStockSupplies": "सकिन लागेका सामग्री"
   },
   "inventory": {
     "tabSupplies": "आपूर्तिहरू",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "वर्ग छानिएको बेला खुद नाफा देखाइँदैन।",
     "incomplete": "अपूर्ण: केही सामानको लागत छैन।",
     "unitCost": "प्रति एकाइ लागत",
-    "unitProfit": "प्रति एकाइ नाफा"
+    "unitProfit": "प्रति एकाइ नाफा",
+    "hourlyTitle": "घण्टा अनुसार बिक्री",
+    "bestSeller": "धेरै बिक्ने",
+    "mostProfitable": "सबैभन्दा नाफामूलक",
+    "lowestMargin": "सबैभन्दा कम मार्जिन",
+    "staffTitle": "कर्मचारी",
+    "customersTitle": "ग्राहकहरू",
+    "colName": "नाम",
+    "avgOrder": "औसत अर्डर",
+    "repeatCustomer": "दोहोरिने"
   }
 }

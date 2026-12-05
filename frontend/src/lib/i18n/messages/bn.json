@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "প্রতিবেদনসহ WhatsApp খোলা হচ্ছে...",
     "salesSummary": "বিক্রয় সারাংশ",
     "paymentBreakdown": "পেমেন্ট",
-    "drawerReconciliation": "ক্যাশ ড্রয়ার মিল"
+    "drawerReconciliation": "ক্যাশ ড্রয়ার মিল",
+    "lowStockSupplies": "ফুরিয়ে আসা উপকরণ"
   },
   "inventory": {
     "tabSupplies": "সরবরাহ",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "কোনো বিভাগ বাছাই করা থাকলে নিট মুনাফা দেখানো হয় না।",
     "incomplete": "অসম্পূর্ণ: কিছু পণ্যের খরচ দেওয়া নেই।",
     "unitCost": "প্রতি এককে খরচ",
-    "unitProfit": "প্রতি এককে মুনাফা"
+    "unitProfit": "প্রতি এককে মুনাফা",
+    "hourlyTitle": "ঘণ্টা অনুযায়ী বিক্রি",
+    "bestSeller": "সর্বাধিক বিক্রীত",
+    "mostProfitable": "সবচেয়ে লাভজনক",
+    "lowestMargin": "সর্বনিম্ন মার্জিন",
+    "staffTitle": "কর্মী",
+    "customersTitle": "গ্রাহক",
+    "colName": "নাম",
+    "avgOrder": "গড় অর্ডার",
+    "repeatCustomer": "নিয়মিত"
   }
 }

@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Abriendo WhatsApp con el informe...",
     "salesSummary": "RESUMEN DE VENTAS",
     "paymentBreakdown": "PAGOS",
-    "drawerReconciliation": "CUADRE DE CAJA"
+    "drawerReconciliation": "CUADRE DE CAJA",
+    "lowStockSupplies": "Ingredientes a punto de agotarse"
   },
   "inventory": {
     "tabSupplies": "Insumos",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "El beneficio neto se oculta al elegir una categoría.",
     "incomplete": "Incompleto: algunos productos no tienen coste.",
     "unitCost": "Coste por unidad",
-    "unitProfit": "Beneficio por unidad"
+    "unitProfit": "Beneficio por unidad",
+    "hourlyTitle": "Ventas por hora",
+    "bestSeller": "Más vendido",
+    "mostProfitable": "Más rentable",
+    "lowestMargin": "Margen más bajo",
+    "staffTitle": "Personal",
+    "customersTitle": "Clientes",
+    "colName": "Nombre",
+    "avgOrder": "Pedido medio",
+    "repeatCustomer": "Recurrente"
   }
 }

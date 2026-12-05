@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Abrindo o WhatsApp com o relatório...",
     "salesSummary": "RESUMO DE VENDAS",
     "paymentBreakdown": "PAGAMENTOS",
-    "drawerReconciliation": "CONCILIAÇÃO DO CAIXA"
+    "drawerReconciliation": "CONCILIAÇÃO DO CAIXA",
+    "lowStockSupplies": "Ingredientes acabando"
   },
   "inventory": {
     "tabSupplies": "Insumos",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "O lucro líquido fica oculto quando uma categoria é selecionada.",
     "incomplete": "Incompleto: alguns produtos não têm custo.",
     "unitCost": "Custo por unidade",
-    "unitProfit": "Lucro por unidade"
+    "unitProfit": "Lucro por unidade",
+    "hourlyTitle": "Vendas por hora",
+    "bestSeller": "Mais vendido",
+    "mostProfitable": "Mais lucrativo",
+    "lowestMargin": "Menor margem",
+    "staffTitle": "Equipe",
+    "customersTitle": "Clientes",
+    "colName": "Nome",
+    "avgOrder": "Pedido médio",
+    "repeatCustomer": "Recorrente"
   }
 }

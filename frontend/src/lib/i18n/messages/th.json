@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "กำลังเปิด WhatsApp พร้อมรายงาน...",
     "salesSummary": "สรุปยอดขาย",
     "paymentBreakdown": "การชำระเงิน",
-    "drawerReconciliation": "การกระทบยอดลิ้นชักเงินสด"
+    "drawerReconciliation": "การกระทบยอดลิ้นชักเงินสด",
+    "lowStockSupplies": "วัตถุดิบใกล้หมด"
   },
   "inventory": {
     "tabSupplies": "วัสดุ",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "เมื่อเลือกหมวดหมู่จะไม่แสดงกำไรสุทธิ",
     "incomplete": "ยังไม่ครบ: สินค้าบางรายการไม่มีต้นทุน",
     "unitCost": "ต้นทุนต่อหน่วย",
-    "unitProfit": "กำไรต่อหน่วย"
+    "unitProfit": "กำไรต่อหน่วย",
+    "hourlyTitle": "ยอดขายรายชั่วโมง",
+    "bestSeller": "ขายดีที่สุด",
+    "mostProfitable": "กำไรมากที่สุด",
+    "lowestMargin": "อัตรากำไรต่ำสุด",
+    "staffTitle": "พนักงาน",
+    "customersTitle": "ลูกค้า",
+    "colName": "ชื่อ",
+    "avgOrder": "ยอดเฉลี่ยต่อออเดอร์",
+    "repeatCustomer": "ลูกค้าประจำ"
   }
 }

@@ -447,6 +447,7 @@ function handleStatusUpdate(client: KdsClient, message: any): void {
       if (updateResult.changes !== 1) {
         return { error: 'Item status changed; refresh and try again' };
       }
+      stampKitchenTimes(db, existingItem.order_id, status);
 
       return { success: true };
     });
@@ -466,6 +467,18 @@ function handleStatusUpdate(client: KdsClient, message: any): void {
   } catch (error: any) {
     console.error('[KDS] Status update error:', error);
     client.ws.send(JSON.stringify({ type: 'error', message: 'Could not update item status' }));
+  }
+}
+
+/** Records when an order's cooking began and when its last item became ready, for preparation time. */
+export function stampKitchenTimes(db: ReturnType<typeof getDatabase>, orderId: number | string, itemStatus: string): void {
+  const at = now();
+  if (itemStatus === 'preparing') {
+    db.prepare('UPDATE orders SET cooking_started_at = COALESCE(cooking_started_at, ?) WHERE id = ?').run(at, orderId);
+  }
+  if (itemStatus === 'ready' || itemStatus === 'served') {
+    db.prepare(`UPDATE orders SET ready_at = COALESCE(ready_at, ?) WHERE id = ? AND NOT EXISTS (
+      SELECT 1 FROM order_items WHERE order_id = ? AND status IN ('pending', 'preparing'))`).run(at, orderId, orderId);
   }
 }
 

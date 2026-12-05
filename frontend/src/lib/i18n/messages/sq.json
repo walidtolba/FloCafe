@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Po hapet WhatsApp me raportin...",
     "salesSummary": "PËRMBLEDHJE E SHITJEVE",
     "paymentBreakdown": "PAGESAT",
-    "drawerReconciliation": "RAKORDIMI I ARKËS"
+    "drawerReconciliation": "RAKORDIMI I ARKËS",
+    "lowStockSupplies": "Përbërës që po mbarojnë"
   },
   "inventory": {
     "tabSupplies": "Materialet",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Fitimi neto fshihet kur zgjidhet një kategori.",
     "incomplete": "E paplotë: disa produkte nuk kanë kosto.",
     "unitCost": "Kostoja për njësi",
-    "unitProfit": "Fitimi për njësi"
+    "unitProfit": "Fitimi për njësi",
+    "hourlyTitle": "Shitjet sipas orës",
+    "bestSeller": "Më i shituri",
+    "mostProfitable": "Më fitimprurësi",
+    "lowestMargin": "Marzhi më i ulët",
+    "staffTitle": "Stafi",
+    "customersTitle": "Klientët",
+    "colName": "Emri",
+    "avgOrder": "Porosia mesatare",
+    "repeatCustomer": "I rregullt"
   }
 }

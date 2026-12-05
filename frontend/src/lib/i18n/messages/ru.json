@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Открываем WhatsApp с отчётом...",
     "salesSummary": "СВОДКА ПРОДАЖ",
     "paymentBreakdown": "ПЛАТЕЖИ",
-    "drawerReconciliation": "СВЕРКА ДЕНЕЖНОГО ЯЩИКА"
+    "drawerReconciliation": "СВЕРКА ДЕНЕЖНОГО ЯЩИКА",
+    "lowStockSupplies": "Заканчиваются ингредиенты"
   },
   "inventory": {
     "tabSupplies": "Расходные материалы",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Чистая прибыль скрыта, пока выбрана категория.",
     "incomplete": "Неполные данные: у некоторых товаров нет себестоимости.",
     "unitCost": "Себестоимость единицы",
-    "unitProfit": "Прибыль с единицы"
+    "unitProfit": "Прибыль с единицы",
+    "hourlyTitle": "Продажи по часам",
+    "bestSeller": "Хит продаж",
+    "mostProfitable": "Самый прибыльный",
+    "lowestMargin": "Самая низкая маржа",
+    "staffTitle": "Сотрудники",
+    "customersTitle": "Клиенты",
+    "colName": "Имя",
+    "avgOrder": "Средний чек",
+    "repeatCustomer": "Повторный"
   }
 }

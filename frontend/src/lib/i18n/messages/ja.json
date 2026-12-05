@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "レポートを添えてWhatsAppを開いています...",
     "salesSummary": "売上概要",
     "paymentBreakdown": "支払い",
-    "drawerReconciliation": "レジ現金の照合"
+    "drawerReconciliation": "レジ現金の照合",
+    "lowStockSupplies": "残りわずかな材料"
   },
   "inventory": {
     "tabSupplies": "食材",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "カテゴリを選択中は純利益を表示しません。",
     "incomplete": "不完全：原価がない商品があります。",
     "unitCost": "1点あたり原価",
-    "unitProfit": "1点あたり利益"
+    "unitProfit": "1点あたり利益",
+    "hourlyTitle": "時間帯別の売上",
+    "bestSeller": "一番人気",
+    "mostProfitable": "最も利益が大きい",
+    "lowestMargin": "利益率が最も低い",
+    "staffTitle": "スタッフ",
+    "customersTitle": "顧客",
+    "colName": "名前",
+    "avgOrder": "平均注文額",
+    "repeatCustomer": "リピーター"
   }
 }

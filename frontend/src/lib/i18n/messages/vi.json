@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Đang mở WhatsApp cùng báo cáo...",
     "salesSummary": "TÓM TẮT DOANH SỐ",
     "paymentBreakdown": "THANH TOÁN",
-    "drawerReconciliation": "ĐỐI SOÁT NGĂN KÉO TIỀN"
+    "drawerReconciliation": "ĐỐI SOÁT NGĂN KÉO TIỀN",
+    "lowStockSupplies": "Nguyên liệu sắp hết"
   },
   "inventory": {
     "tabSupplies": "Vật tư",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Lợi nhuận ròng bị ẩn khi đang chọn danh mục.",
     "incomplete": "Chưa đầy đủ: một số sản phẩm chưa có giá vốn.",
     "unitCost": "Giá vốn mỗi đơn vị",
-    "unitProfit": "Lợi nhuận mỗi đơn vị"
+    "unitProfit": "Lợi nhuận mỗi đơn vị",
+    "hourlyTitle": "Doanh số theo giờ",
+    "bestSeller": "Bán chạy nhất",
+    "mostProfitable": "Lãi nhiều nhất",
+    "lowestMargin": "Biên lãi thấp nhất",
+    "staffTitle": "Nhân viên",
+    "customersTitle": "Khách hàng",
+    "colName": "Tên",
+    "avgOrder": "Đơn trung bình",
+    "repeatCustomer": "Khách quen"
   }
 }

@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "WhatsApp mit Bericht wird geöffnet...",
     "salesSummary": "UMSATZÜBERSICHT",
     "paymentBreakdown": "ZAHLUNGEN",
-    "drawerReconciliation": "KASSENABSTIMMUNG"
+    "drawerReconciliation": "KASSENABSTIMMUNG",
+    "lowStockSupplies": "Zutaten werden knapp"
   },
   "inventory": {
     "tabSupplies": "Vorräte",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Bei ausgewählter Kategorie wird der Reingewinn ausgeblendet.",
     "incomplete": "Unvollständig: Bei manchen Produkten fehlen die Kosten.",
     "unitCost": "Kosten pro Stück",
-    "unitProfit": "Gewinn pro Stück"
+    "unitProfit": "Gewinn pro Stück",
+    "hourlyTitle": "Umsatz nach Stunde",
+    "bestSeller": "Meistverkauft",
+    "mostProfitable": "Am profitabelsten",
+    "lowestMargin": "Niedrigste Marge",
+    "staffTitle": "Personal",
+    "customersTitle": "Kunden",
+    "colName": "Bezeichnung",
+    "avgOrder": "Ø Bestellwert",
+    "repeatCustomer": "Wiederkehrend"
   }
 }

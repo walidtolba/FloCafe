@@ -404,6 +404,10 @@ interface ProfitItemRow {
   net_sales: number;
   unit_cost: number;
   cost_known: number;
+  user_id: string | null;
+  staff_name: string | null;
+  customer_id: string | null;
+  customer_name: string | null;
 }
 
 interface ProfitTotals {
@@ -421,7 +425,7 @@ function loadProfitItems(startDate: string, endDate: string, categoryId?: string
   // Cost comes from the sale-time snapshot; rows created before the snapshot
   // existed fall back to the item's current variant/product cost.
   const rows = getDatabase().prepare(`
-    SELECT oi.order_id, o.created_at, oi.product_id, oi.product_name, oi.quantity,
+    SELECT oi.order_id, o.created_at, o.user_id, u.name AS staff_name, o.customer_id, c.name AS customer_name, oi.product_id, oi.product_name, oi.quantity,
       (oi.subtotal - COALESCE(oi.discount_amount, 0)) AS net_sales,
       COALESCE(oi.unit_cost, pv.cost_price, p.cost, 0) AS unit_cost,
       CASE WHEN COALESCE(oi.unit_cost, pv.cost_price, p.cost, 0) > 0 THEN 1 ELSE 0 END AS cost_known
@@ -429,6 +433,8 @@ function loadProfitItems(startDate: string, endDate: string, categoryId?: string
     JOIN orders o ON o.id = oi.order_id
     LEFT JOIN products p ON p.id = oi.product_id
     LEFT JOIN product_variants pv ON pv.id = oi.variant_id
+    LEFT JOIN users u ON u.id = o.user_id
+    LEFT JOIN customers c ON c.id = o.customer_id
     WHERE o.created_at >= ? AND o.created_at < ?
       AND o.status != 'cancelled'
       AND oi.status NOT IN ('cancelled', 'voided', 'refunded', 'void_adjustment')
@@ -501,6 +507,56 @@ function summariseProfit(rows: ProfitItemRow[]): ProfitTotals {
     orders: orders.size,
     itemsSold: roundMoney(itemsSold),
   };
+}
+
+function rankByOrderOwner(rows: ProfitItemRow[], id: 'user_id' | 'customer_id', name: 'staff_name' | 'customer_name') {
+  const groups = new Map<string, { name: string; netSales: number; orders: Set<number> }>();
+  for (const row of rows) {
+    const key = row[id];
+    if (!key || (!Number(row.quantity) && !Number(row.net_sales))) continue;
+    const group = groups.get(String(key)) ?? { name: row[name] ?? String(key), netSales: 0, orders: new Set<number>() };
+    group.netSales += Number(row.net_sales) || 0;
+    group.orders.add(row.order_id);
+    groups.set(String(key), group);
+  }
+  return [...groups.entries()]
+    .map(([key, group]) => ({
+      id: key,
+      name: group.name,
+      orders: group.orders.size,
+      netSales: roundMoney(group.netSales),
+      averageOrder: roundMoney(group.netSales / group.orders.size),
+    }))
+    .sort((left, right) => right.netSales - left.netSales)
+    .slice(0, 10);
+}
+
+/** Per-hour buckets in business-day order, for single-day reports. */
+function hourlySeries(rows: ProfitItemRow[], timeZone: string, startTime: string) {
+  const formatter = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' });
+  const dayStart = Number(startTime.slice(0, 2)) || 0;
+  const hours = new Map<number, { netSales: number; cost: number }>();
+  for (const row of rows) {
+    if (!Number(row.quantity) && !Number(row.net_sales)) continue;
+    const hour = Number(formatter.format(parseDbTimestamp(row.created_at)));
+    const offset = (hour - dayStart + 24) % 24;
+    const bucket = hours.get(offset) ?? { netSales: 0, cost: 0 };
+    bucket.netSales += Number(row.net_sales) || 0;
+    bucket.cost += (Number(row.unit_cost) || 0) * (Number(row.quantity) || 0);
+    hours.set(offset, bucket);
+  }
+  if (hours.size === 0) return [];
+  const first = Math.min(...hours.keys());
+  return Array.from({ length: Math.max(...hours.keys()) - first + 1 }, (_, index) => {
+    const offset = first + index;
+    const bucket = hours.get(offset) ?? { netSales: 0, cost: 0 };
+    return {
+      period: String((offset + dayStart) % 24).padStart(2, '0'),
+      netSales: roundMoney(bucket.netSales),
+      cost: roundMoney(bucket.cost),
+      profit: roundMoney(bucket.netSales - bucket.cost),
+    };
+  });
 }
 
 router.get('/profit', requirePermission('reports.financial.view'), (req: Request, res: Response) => {
@@ -580,6 +636,9 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
         totals,
         previous,
         series,
+        hourly: spanDays === 1 ? hourlySeries(rows, timeZone, startTime) : null,
+        staff: rankByOrderOwner(rows, 'user_id', 'staff_name'),
+        customers: rankByOrderOwner(rows, 'customer_id', 'customer_name'),
         bestPeriod: best,
         worstPeriod: worst,
         products: [...products.values()]

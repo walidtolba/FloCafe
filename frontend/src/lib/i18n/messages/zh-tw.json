@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "正在開啟含報表的 WhatsApp...",
     "salesSummary": "銷售摘要",
     "paymentBreakdown": "付款",
-    "drawerReconciliation": "錢櫃核對"
+    "drawerReconciliation": "錢櫃核對",
+    "lowStockSupplies": "即將用完的原料"
   },
   "inventory": {
     "tabSupplies": "庫存",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "選取分類時不顯示淨利。",
     "incomplete": "不完整：部分商品沒有成本。",
     "unitCost": "單件成本",
-    "unitProfit": "單件利潤"
+    "unitProfit": "單件利潤",
+    "hourlyTitle": "各時段銷售額",
+    "bestSeller": "最暢銷",
+    "mostProfitable": "利潤最高",
+    "lowestMargin": "利潤率最低",
+    "staffTitle": "員工",
+    "customersTitle": "顧客",
+    "colName": "姓名",
+    "avgOrder": "平均訂單金額",
+    "repeatCustomer": "回頭客"
   }
 }

@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Membuka WhatsApp dengan laporan...",
     "salesSummary": "RINGKASAN PENJUALAN",
     "paymentBreakdown": "PEMBAYARAN",
-    "drawerReconciliation": "REKONSILIASI LACI KAS"
+    "drawerReconciliation": "REKONSILIASI LACI KAS",
+    "lowStockSupplies": "Bahan hampir habis"
   },
   "inventory": {
     "tabSupplies": "Persediaan",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Laba bersih disembunyikan saat kategori dipilih.",
     "incomplete": "Belum lengkap: ada produk tanpa biaya.",
     "unitCost": "Biaya per unit",
-    "unitProfit": "Laba per unit"
+    "unitProfit": "Laba per unit",
+    "hourlyTitle": "Penjualan per jam",
+    "bestSeller": "Terlaris",
+    "mostProfitable": "Paling menguntungkan",
+    "lowestMargin": "Margin terendah",
+    "staffTitle": "Karyawan",
+    "customersTitle": "Pelanggan",
+    "colName": "Nama",
+    "avgOrder": "Rata-rata pesanan",
+    "repeatCustomer": "Berulang"
   }
 }

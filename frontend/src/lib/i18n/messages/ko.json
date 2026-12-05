@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "보고서와 함께 WhatsApp을 여는 중...",
     "salesSummary": "매출 요약",
     "paymentBreakdown": "결제",
-    "drawerReconciliation": "현금 서랍 대사"
+    "drawerReconciliation": "현금 서랍 대사",
+    "lowStockSupplies": "부족한 재료"
   },
   "inventory": {
     "tabSupplies": "재고",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "카테고리를 선택하면 순이익은 숨겨집니다.",
     "incomplete": "불완전: 원가가 없는 상품이 있습니다.",
     "unitCost": "개당 원가",
-    "unitProfit": "개당 이익"
+    "unitProfit": "개당 이익",
+    "hourlyTitle": "시간대별 매출",
+    "bestSeller": "최다 판매",
+    "mostProfitable": "최고 수익",
+    "lowestMargin": "최저 마진",
+    "staffTitle": "직원",
+    "customersTitle": "고객",
+    "colName": "이름",
+    "avgOrder": "평균 주문액",
+    "repeatCustomer": "재방문"
   }
 }

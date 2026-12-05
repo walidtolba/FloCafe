@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Opening WhatsApp with report...",
     "salesSummary": "SALES SUMMARY",
     "paymentBreakdown": "PAYMENTS",
-    "drawerReconciliation": "DRAWER RECONCILIATION"
+    "drawerReconciliation": "DRAWER RECONCILIATION",
+    "lowStockSupplies": "Ingredients running low"
   },
   "inventory": {
     "tabSupplies": "Supplies",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Net profit is hidden while a category is selected.",
     "incomplete": "Incomplete: some products have no cost.",
     "unitCost": "Cost per unit",
-    "unitProfit": "Profit per unit"
+    "unitProfit": "Profit per unit",
+    "hourlyTitle": "Sales by hour",
+    "bestSeller": "Best seller",
+    "mostProfitable": "Most profitable",
+    "lowestMargin": "Lowest margin",
+    "staffTitle": "Staff",
+    "customersTitle": "Customers",
+    "colName": "Name",
+    "avgOrder": "Average order",
+    "repeatCustomer": "Repeat"
   }
 }

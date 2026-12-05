@@ -209,6 +209,7 @@ export default function DashboardPage() {
   const tOrders = useTranslations('orders');
   const router = useRouter();
   const [todayProfit, setTodayProfit] = useState<TodayProfit | null>(null);
+  const [lowStock, setLowStock] = useState<{ id: string; name: string; stock_quantity: number; base_unit: string }[]>([]);
   const [daySummary, setDaySummary] = useState<DaySummary | null>(null);
   const [financialSummary, setFinancialSummary] = useState<FinancialSummary | null>(null);
   const [topProducts, setTopProducts] = useState<TopProduct[]>([]);
@@ -263,6 +264,14 @@ export default function DashboardPage() {
       router.replace('/pos');
     }
   }, [currentTenant, isOwner, router]);
+
+  const canManageSupplies = tenantCan(currentTenant, 'supplies.manage');
+  useEffect(() => {
+    if (!isOwner || !canManageSupplies) return;
+    api.get('/supplies', { params: { low_stock: true } })
+      .then((res) => setLowStock(res.data.supplies || []))
+      .catch(() => setLowStock([]));
+  }, [isOwner, canManageSupplies]);
 
   // Reset loading state during render when query parameters change.
   const syncKey = `${isOwner}:${periodMode}:${range.startDate}:${range.endDate}`;
@@ -684,6 +693,13 @@ export default function DashboardPage() {
               </Link>
             ))}
           </div>
+
+          {lowStock.length > 0 && (
+            <Link href="/inventory" className="mt-5 block rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
+              <p className="font-semibold">{t('lowStockSupplies')}</p>
+              <p className="mt-1">{lowStock.map((supply) => `${supply.name} (${supply.stock_quantity} ${supply.base_unit})`).join(' · ')}</p>
+            </Link>
+          )}
 
           {secondaryMetrics.length > 0 && (
             <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:grid-cols-2">

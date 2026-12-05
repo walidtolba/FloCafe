@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { getDatabase, getKdsStationCategoryIds, getKdsStationRoutingScope, getUserKdsStationIds, hasUserKdsStationAssignments, isKdsStationItemAllowed, now, parseItemJson, attachEffectiveAddons, isVoidedItemKdsVisible, projectKdsItem, projectKdsOrder, withTxn } from '../db';
-import { notifyKdsUpdate } from '../services/kds';
+import { notifyKdsUpdate, stampKitchenTimes } from '../services/kds';
 import { parseCategoryIds } from './auth';
 import { requireKdsEnabled, isTokenRevoked, isTokenStale } from '../middleware/security';
 import { hasPermission, requirePermission } from '../services/authorization';
@@ -118,6 +118,7 @@ router.patch('/:id/status', requirePermission('kitchen.status.update'), requireK
         ? db.prepare("UPDATE order_items SET status = ?, updated_at = ? WHERE id = ? AND status NOT IN ('voided', 'void_adjustment', 'completed', 'cancelled', 'refunded')").run(status, now(), itemId)
         : db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ? AND status = ?').run(status, now(), itemId, expectedStatus);
       if (updateResult.changes !== 1) throw new Error('STATUS_CONFLICT');
+      stampKitchenTimes(db, item.order_id, status);
 
       const order = db.prepare('SELECT * FROM orders WHERE id = ?').get(item.order_id) as any;
 

@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "Binubuksan ang WhatsApp kasama ang ulat...",
     "salesSummary": "BUOD NG BENTA",
     "paymentBreakdown": "MGA BAYAD",
-    "drawerReconciliation": "PAGTUTUGMA NG CASH DRAWER"
+    "drawerReconciliation": "PAGTUTUGMA NG CASH DRAWER",
+    "lowStockSupplies": "Mga sangkap na paubos na"
   },
   "inventory": {
     "tabSupplies": "Mga Supply",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Nakatago ang netong tubo kapag may piniling kategorya.",
     "incomplete": "Kulang: may mga produktong walang gastos.",
     "unitCost": "Gastos kada piraso",
-    "unitProfit": "Tubo kada piraso"
+    "unitProfit": "Tubo kada piraso",
+    "hourlyTitle": "Benta kada oras",
+    "bestSeller": "Pinakamabenta",
+    "mostProfitable": "Pinakakumikita",
+    "lowestMargin": "Pinakamababang margin",
+    "staffTitle": "Mga tauhan",
+    "customersTitle": "Mga customer",
+    "colName": "Pangalan",
+    "avgOrder": "Karaniwang order",
+    "repeatCustomer": "Bumabalik"
   }
 }

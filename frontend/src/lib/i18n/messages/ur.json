@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "رپورٹ کے ساتھ WhatsApp کھولا جا رہا ہے...",
     "salesSummary": "فروخت کا خلاصہ",
     "paymentBreakdown": "ادائیگیاں",
-    "drawerReconciliation": "کیش دراز کی مطابقت"
+    "drawerReconciliation": "کیش دراز کی مطابقت",
+    "lowStockSupplies": "ختم ہوتا خام مال"
   },
   "inventory": {
     "tabSupplies": "سامان",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "زمرہ منتخب ہونے پر خالص منافع نہیں دکھایا جاتا۔",
     "incomplete": "نامکمل: کچھ مصنوعات کی لاگت درج نہیں۔",
     "unitCost": "فی عدد لاگت",
-    "unitProfit": "فی عدد منافع"
+    "unitProfit": "فی عدد منافع",
+    "hourlyTitle": "فی گھنٹہ فروخت",
+    "bestSeller": "سب سے زیادہ بکنے والا",
+    "mostProfitable": "سب سے منافع بخش",
+    "lowestMargin": "سب سے کم مارجن",
+    "staffTitle": "عملہ",
+    "customersTitle": "گاہک",
+    "colName": "نام",
+    "avgOrder": "اوسط آرڈر",
+    "repeatCustomer": "بار بار آنے والا"
   }
 }

@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "WhatsApp wordt geopend met het rapport...",
     "salesSummary": "VERKOOPOVERZICHT",
     "paymentBreakdown": "BETALINGEN",
-    "drawerReconciliation": "KASLA-RECONCILIATIE"
+    "drawerReconciliation": "KASLA-RECONCILIATIE",
+    "lowStockSupplies": "Ingrediënten bijna op"
   },
   "inventory": {
     "tabSupplies": "Voorraadartikelen",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "Nettowinst is verborgen als een categorie is gekozen.",
     "incomplete": "Onvolledig: sommige producten hebben geen kostprijs.",
     "unitCost": "Kostprijs per stuk",
-    "unitProfit": "Winst per stuk"
+    "unitProfit": "Winst per stuk",
+    "hourlyTitle": "Omzet per uur",
+    "bestSeller": "Bestverkocht",
+    "mostProfitable": "Meest winstgevend",
+    "lowestMargin": "Laagste marge",
+    "staffTitle": "Personeel",
+    "customersTitle": "Klanten",
+    "colName": "Naam",
+    "avgOrder": "Gemiddelde bestelling",
+    "repeatCustomer": "Terugkerend"
   }
 }

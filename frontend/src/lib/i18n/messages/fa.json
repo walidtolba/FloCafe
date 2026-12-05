@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "در حال باز کردن واتساپ همراه گزارش...",
     "salesSummary": "خلاصه فروش",
     "paymentBreakdown": "پرداخت‌ها",
-    "drawerReconciliation": "تطبیق صندوق"
+    "drawerReconciliation": "تطبیق صندوق",
+    "lowStockSupplies": "مواد اولیه رو به اتمام"
   },
   "inventory": {
     "tabSupplies": "مواد اولیه",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "هنگام انتخاب دسته، سود خالص نمایش داده نمی‌شود.",
     "incomplete": "ناقص: برخی کالاها بهای تمام‌شده ندارند.",
     "unitCost": "هزینه هر واحد",
-    "unitProfit": "سود هر واحد"
+    "unitProfit": "سود هر واحد",
+    "hourlyTitle": "فروش به تفکیک ساعت",
+    "bestSeller": "پرفروش‌ترین",
+    "mostProfitable": "سودآورترین",
+    "lowestMargin": "کمترین حاشیه سود",
+    "staffTitle": "کارکنان",
+    "customersTitle": "مشتریان",
+    "colName": "نام",
+    "avgOrder": "میانگین سفارش",
+    "repeatCustomer": "تکراری"
   }
 }

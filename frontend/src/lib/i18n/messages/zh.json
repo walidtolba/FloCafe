@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "正在打开附带报表的 WhatsApp...",
     "salesSummary": "销售摘要",
     "paymentBreakdown": "付款",
-    "drawerReconciliation": "钱箱对账"
+    "drawerReconciliation": "钱箱对账",
+    "lowStockSupplies": "即将用完的原料"
   },
   "inventory": {
     "tabSupplies": "库存",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "选择分类时不显示净利润。",
     "incomplete": "不完整：部分商品没有成本。",
     "unitCost": "单件成本",
-    "unitProfit": "单件利润"
+    "unitProfit": "单件利润",
+    "hourlyTitle": "按小时销售额",
+    "bestSeller": "最畅销",
+    "mostProfitable": "利润最高",
+    "lowestMargin": "利润率最低",
+    "staffTitle": "员工",
+    "customersTitle": "顾客",
+    "colName": "姓名",
+    "avgOrder": "平均订单金额",
+    "repeatCustomer": "回头客"
   }
 }

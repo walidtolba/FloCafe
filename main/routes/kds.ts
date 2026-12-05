@@ -5,7 +5,7 @@ import { randomUUID } from 'crypto';
 import { requireKdsEnabled, requireKdsEnabledOr404, isTokenRevoked, isTokenStale } from '../middleware/security';
 import { hasPermission, requirePermission } from '../services/authorization';
 import { parseCategoryIds } from './auth';
-import { notifyKdsUpdate } from '../services/kds';
+import { notifyKdsUpdate, stampKitchenTimes } from '../services/kds';
 import { ROLE_ACCESS, hasRole } from '../../shared/role-permissions';
 
 const router = Router();
@@ -437,6 +437,7 @@ router.patch('/items/:id/status', requirePermission('kitchen.status.update'), re
         ? db.prepare("UPDATE order_items SET status = ?, updated_at = ? WHERE id = ? AND status NOT IN ('voided', 'void_adjustment', 'completed', 'cancelled', 'refunded')").run(status, now(), req.params.id)
         : db.prepare('UPDATE order_items SET status = ?, updated_at = ? WHERE id = ? AND status = ?').run(status, now(), req.params.id, expectedStatus);
       if (updateResult.changes !== 1) throw new Error('STATUS_CONFLICT');
+      stampKitchenTimes(db, item.order_id, status);
 
       return db.prepare('SELECT * FROM order_items WHERE id = ?').get(req.params.id);
     });

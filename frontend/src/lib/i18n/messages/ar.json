@@ -351,7 +351,8 @@
     "reportOpeningWhatsAppWeb": "جارٍ فتح واتساب مع التقرير...",
     "salesSummary": "ملخص المبيعات",
     "paymentBreakdown": "المدفوعات",
-    "drawerReconciliation": "مطابقة درج النقد"
+    "drawerReconciliation": "مطابقة درج النقد",
+    "lowStockSupplies": "مكونات أوشكت على النفاد"
   },
   "inventory": {
     "tabSupplies": "المستلزمات",
@@ -3107,6 +3108,15 @@
     "netProfitFiltered": "يُخفى صافي الربح عند اختيار فئة.",
     "incomplete": "غير مكتمل: بعض المنتجات بلا تكلفة.",
     "unitCost": "تكلفة الوحدة",
-    "unitProfit": "ربح الوحدة"
+    "unitProfit": "ربح الوحدة",
+    "hourlyTitle": "المبيعات حسب الساعة",
+    "bestSeller": "الأكثر مبيعًا",
+    "mostProfitable": "الأكثر ربحًا",
+    "lowestMargin": "أدنى هامش",
+    "staffTitle": "الموظفون",
+    "customersTitle": "العملاء",
+    "colName": "الاسم",
+    "avgOrder": "متوسط الطلب",
+    "repeatCustomer": "متكرر"
   }
 }
