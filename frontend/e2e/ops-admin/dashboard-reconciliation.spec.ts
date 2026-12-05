@@ -51,15 +51,6 @@ async function readLedgers(page: import('@playwright/test').Page): Promise<{ sum
   return { summary: summary.summary, money: financial.financialSummary };
 }
 
-async function readRunningOrders(page: import('@playwright/test').Page): Promise<number> {
-  const token = await page.evaluate(() => localStorage.getItem('token'));
-  const response = await page.request.get(`${E2E_BASE_URL}/api/reports/daily-stats`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  expect(response.ok(), 'the running-orders report must be available').toBeTruthy();
-  return ((await response.json()) as { runningOrders: number }).runningOrders;
-}
-
 /** The headline figures the dashboard renders, read off the screen itself. */
 async function readDashboard(page: import('@playwright/test').Page): Promise<Record<string, number>> {
   // The dashboard fetches several reports before it paints, so wait for the
@@ -72,15 +63,9 @@ async function readDashboard(page: import('@playwright/test').Page): Promise<Rec
     if (at < 0) throw new Error(`the dashboard did not render "${label}"`);
     return money(text.slice(at + label.length, at + label.length + 40).match(/฿([\d,]+\.\d{2})/)?.[1] ?? '');
   };
-  const countAfter = (label: string) => {
-    const at = text.indexOf(label);
-    if (at < 0) throw new Error(`the dashboard did not render "${label}"`);
-    return Number(text.slice(at + label.length, at + label.length + 20).match(/\d+/)?.[0] ?? 'NaN');
-  };
   return {
     todaysSales: after("Today's Sales"),
     avgOrderValue: after('Avg Order Value'),
-    runningOrders: countAfter('Running Orders'),
   };
 }
 
@@ -204,16 +189,6 @@ test.describe('@ci-tier2 operations admin - dashboard reconciliation', () => {
     expect(shown.todaysSales).toBeCloseTo(afterSale.summary.bills.collected - sold.total, 2);
   });
 
-  test('running orders counts exactly the orders still open', async ({ page }) => {
-    const runningOrders = await readRunningOrders(page);
-
-    await page.goto(`${E2E_BASE_URL}/dashboard`);
-    await expect(page.getByText('Running Orders')).toBeVisible({ timeout: 20_000 });
-    const shown = await readDashboard(page);
-
-    expect(shown.runningOrders, 'the live order count must match the reports API').toBe(runningOrders);
-  });
-
   test('today\'s sales exclude orders that were never paid for', async ({ page }) => {
     // Open a handful of orders and leave them unpaid. The day's takings must not
     // move, which is the difference between "sold" and "paid".
@@ -232,10 +207,9 @@ test.describe('@ci-tier2 operations admin - dashboard reconciliation', () => {
     expect(after.summary.bills.collected, 'unpaid orders must not be counted as takings').toBeCloseTo(before.summary.bills.collected, 2);
     expect(after.summary.orders.count).toBe(before.summary.orders.count + 3);
 
-    // The screen must still show the same money, only more running orders.
+    // The screen must still show the same money.
     await page.goto(`${E2E_BASE_URL}/dashboard`);
     const shown = await readDashboard(page);
     expect(shown.todaysSales).toBeCloseTo(after.summary.bills.collected, 2);
-    expect(shown.runningOrders).toBe(await readRunningOrders(page));
   });
 });

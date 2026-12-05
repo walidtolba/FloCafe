@@ -39,7 +39,7 @@ test('Batch 5C Pages (Dashboard, Orders, Tables, Customers, OrderHistoryGrid) re
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Dashboard');
   await expect(page.getByText("Today's Sales")).toBeVisible();
-  await expect(page.getByText('Running Orders')).toBeVisible();
+  await expect(page.getByText('Items sold')).toBeVisible();
   await captureScreenshot(page, 'dashboard-en.png');
 
   // 1b. Orders (EN)
@@ -85,7 +85,7 @@ test('Batch 5C Pages (Dashboard, Orders, Tables, Customers, OrderHistoryGrid) re
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('پیشخوان');
     await expect(page.getByText('فروش امروز')).toBeVisible();
-    await expect(page.getByText('سفارش‌های در جریان')).toBeVisible();
+    await expect(page.getByText('اقلام فروخته‌شده')).toBeVisible();
     await captureScreenshot(page, 'dashboard-fa.png');
 
     // 2b. Orders (FA)
