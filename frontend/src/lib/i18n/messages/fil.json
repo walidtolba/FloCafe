@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Kunin ang {amount} ngayon? Mananatiling babayaran ang {remaining}.",
     "boxExtras": "Karagdagan sa kahon",
-    "orderNotesTab": "Tala"
+    "orderNotesTab": "Tala",
+    "showExtras": "Ipakita ang mga extra",
+    "hideExtras": "Itago ang mga extra"
   },
   "printTest": {
     "amt": "Halaga",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Walang itinakdang gastos ang produktong ito, kaya ang tubo nito ay katumbas ng benta.",
     "missingCostBanner": "{count, plural, one {# produkto ang walang} other {# produkto ang walang}} itinakdang gastos, kaya mas mataas ang ipinapakitang tubo.",
     "setCosts": "Itakda ang gastos ng mga produkto",
-    "loadFailed": "Hindi ma-load ang ulat ng tubo"
+    "loadFailed": "Hindi ma-load ang ulat ng tubo",
+    "total": "Kabuuan",
+    "avgPerDay": "{value} karaniwan bawat araw",
+    "avgPerMonth": "{value} karaniwan bawat buwan",
+    "daysWithSales": "Mga araw na may benta lang ang binibilang sa average: {count}",
+    "monthsWithSales": "Mga buwan na may benta lang ang binibilang sa average: {count}"
   }
 }

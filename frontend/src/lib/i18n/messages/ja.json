@@ -914,7 +914,9 @@
     "tagHalal": "ハラール",
     "partialPaymentConfirm": "今すぐ {amount} を徴収しますか？{remaining} は未払いのままです。",
     "boxExtras": "ボックス追加",
-    "orderNotesTab": "メモ"
+    "orderNotesTab": "メモ",
+    "showExtras": "追加オプションを表示",
+    "hideExtras": "追加オプションを隠す"
   },
   "printTest": {
     "amt": "金額",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "この商品には原価が設定されていないため、利益は売上と同額になります。",
     "missingCostBanner": "{count, plural, other {#件の商品に}}原価が設定されていないため、利益が実際より高く表示されています。",
     "setCosts": "商品の原価を設定",
-    "loadFailed": "利益レポートを読み込めませんでした"
+    "loadFailed": "利益レポートを読み込めませんでした",
+    "total": "合計",
+    "avgPerDay": "1日平均 {value}",
+    "avgPerMonth": "月平均 {value}",
+    "daysWithSales": "平均は売上のある日のみで計算: {count}",
+    "monthsWithSales": "平均は売上のある月のみで計算: {count}"
   }
 }

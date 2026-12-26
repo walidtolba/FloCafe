@@ -914,7 +914,9 @@
     "tagHalal": "हलाल",
     "partialPaymentConfirm": "अभी {amount} लें? {remaining} बाकी रहेगा।",
     "boxExtras": "बॉक्स एक्स्ट्रा",
-    "orderNotesTab": "नोट"
+    "orderNotesTab": "नोट",
+    "showExtras": "एक्स्ट्रा दिखाएँ",
+    "hideExtras": "एक्स्ट्रा छिपाएँ"
   },
   "printTest": {
     "amt": "राशि",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "इस उत्पाद की लागत दर्ज नहीं है, इसलिए इसका मुनाफ़ा इसकी बिक्री के बराबर दिखता है।",
     "missingCostBanner": "{count, plural, one {# उत्पाद की} other {# उत्पादों की}} लागत दर्ज नहीं है, जिससे मुनाफ़ा बढ़ा हुआ दिखता है।",
     "setCosts": "उत्पाद की लागत सेट करें",
-    "loadFailed": "मुनाफ़ा रिपोर्ट लोड नहीं हो सकी"
+    "loadFailed": "मुनाफ़ा रिपोर्ट लोड नहीं हो सकी",
+    "total": "कुल",
+    "avgPerDay": "प्रतिदिन औसतन {value}",
+    "avgPerMonth": "प्रति माह औसतन {value}",
+    "daysWithSales": "औसत में केवल बिक्री वाले दिन गिने गए हैं: {count}",
+    "monthsWithSales": "औसत में केवल बिक्री वाले महीने गिने गए हैं: {count}"
   }
 }

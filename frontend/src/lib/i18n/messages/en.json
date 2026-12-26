@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Collect {amount} now? {remaining} will still be due.",
     "boxExtras": "Box extras",
-    "orderNotesTab": "Note"
+    "orderNotesTab": "Note",
+    "showExtras": "Show extras",
+    "hideExtras": "Hide extras"
   },
   "printTest": {
     "amt": "Amt",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "This product has no cost set, so its profit equals its sales.",
     "missingCostBanner": "{count, plural, one {# product has} other {# products have}} no cost set, which overstates profit.",
     "setCosts": "Set product costs",
-    "loadFailed": "Failed to load profit report"
+    "loadFailed": "Failed to load profit report",
+    "total": "Total",
+    "avgPerDay": "{value} per day on average",
+    "avgPerMonth": "{value} per month on average",
+    "daysWithSales": "Averages count only days with sales: {count}",
+    "monthsWithSales": "Averages count only months with sales: {count}"
   }
 }

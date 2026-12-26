@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Të arkëtohet {amount} tani? {remaining} do të mbetet e papaguar.",
     "boxExtras": "Shtesa e kutisë",
-    "orderNotesTab": "Shënim"
+    "orderNotesTab": "Shënim",
+    "showExtras": "Shfaq shtesat",
+    "hideExtras": "Fshih shtesat"
   },
   "printTest": {
     "amt": "Shuma",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Ky produkt nuk ka kosto të caktuar, ndaj fitimi i tij është i barabartë me shitjet.",
     "missingCostBanner": "{count, plural, one {# produkt nuk ka} other {# produkte nuk kanë}} kosto të caktuar, gjë që e rrit fitimin.",
     "setCosts": "Cakto kostot e produkteve",
-    "loadFailed": "Raporti i fitimit nuk u ngarkua"
+    "loadFailed": "Raporti i fitimit nuk u ngarkua",
+    "total": "Totali",
+    "avgPerDay": "Mesatarisht {value} në ditë",
+    "avgPerMonth": "Mesatarisht {value} në muaj",
+    "daysWithSales": "Mesataret llogarisin vetëm ditët me shitje: {count}",
+    "monthsWithSales": "Mesataret llogarisin vetëm muajt me shitje: {count}"
   }
 }

@@ -914,7 +914,9 @@
     "tagHalal": "清真",
     "partialPaymentConfirm": "现在收取 {amount}？{remaining} 仍将欠款。",
     "boxExtras": "盒装附加项",
-    "orderNotesTab": "备注"
+    "orderNotesTab": "备注",
+    "showExtras": "显示加料",
+    "hideExtras": "隐藏加料"
   },
   "printTest": {
     "amt": "金额",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "该商品未设置成本，因此利润等于销售额。",
     "missingCostBanner": "{count, plural, other {# 个商品}}未设置成本，导致利润被高估。",
     "setCosts": "设置商品成本",
-    "loadFailed": "无法加载利润报表"
+    "loadFailed": "无法加载利润报表",
+    "total": "合计",
+    "avgPerDay": "日均 {value}",
+    "avgPerMonth": "月均 {value}",
+    "daysWithSales": "平均值仅计算有销售的天数：{count}",
+    "monthsWithSales": "平均值仅计算有销售的月数：{count}"
   }
 }

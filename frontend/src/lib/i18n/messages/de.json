@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "{amount} jetzt einnehmen? {remaining} bleibt offen.",
     "boxExtras": "Box-Extras",
-    "orderNotesTab": "Notiz"
+    "orderNotesTab": "Notiz",
+    "showExtras": "Extras anzeigen",
+    "hideExtras": "Extras ausblenden"
   },
   "printTest": {
     "amt": "Betrag",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Für dieses Produkt sind keine Kosten hinterlegt, daher entspricht der Gewinn dem Umsatz.",
     "missingCostBanner": "{count, plural, one {Für # Produkt sind} other {Für # Produkte sind}} keine Kosten hinterlegt, was den Gewinn überschätzt.",
     "setCosts": "Kosten festlegen",
-    "loadFailed": "Bericht konnte nicht geladen werden"
+    "loadFailed": "Bericht konnte nicht geladen werden",
+    "total": "Gesamt",
+    "avgPerDay": "Im Schnitt {value} pro Tag",
+    "avgPerMonth": "Im Schnitt {value} pro Monat",
+    "daysWithSales": "Durchschnitt nur über Tage mit Umsatz: {count}",
+    "monthsWithSales": "Durchschnitt nur über Monate mit Umsatz: {count}"
   }
 }

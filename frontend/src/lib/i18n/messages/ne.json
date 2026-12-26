@@ -914,7 +914,9 @@
     "tagHalal": "हलाल",
     "partialPaymentConfirm": "अहिले {amount} लिनुहुन्छ? {remaining} बाँकी रहनेछ।",
     "boxExtras": "बक्स थप",
-    "orderNotesTab": "टिप्पणी"
+    "orderNotesTab": "टिप्पणी",
+    "showExtras": "एक्स्ट्रा देखाउनुहोस्",
+    "hideExtras": "एक्स्ट्रा लुकाउनुहोस्"
   },
   "printTest": {
     "amt": "रकम",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "यो उत्पादनको लागत राखिएको छैन, त्यसैले यसको नाफा बिक्रीसँग बराबर देखिन्छ।",
     "missingCostBanner": "{count, plural, one {# उत्पादनको} other {# उत्पादनको}} लागत राखिएको छैन, जसले नाफा बढी देखाउँछ।",
     "setCosts": "उत्पादनको लागत सेट गर्नुहोस्",
-    "loadFailed": "नाफा रिपोर्ट लोड गर्न सकिएन"
+    "loadFailed": "नाफा रिपोर्ट लोड गर्न सकिएन",
+    "total": "जम्मा",
+    "avgPerDay": "प्रतिदिन औसत {value}",
+    "avgPerMonth": "प्रतिमहिना औसत {value}",
+    "daysWithSales": "औसतमा बिक्री भएका दिन मात्र गनिन्छ: {count}",
+    "monthsWithSales": "औसतमा बिक्री भएका महिना मात्र गनिन्छ: {count}"
   }
 }

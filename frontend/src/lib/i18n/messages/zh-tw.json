@@ -914,7 +914,9 @@
     "tagHalal": "清真",
     "partialPaymentConfirm": "現在收取 {amount}？{remaining} 將仍為欠款。",
     "boxExtras": "盒裝附加項",
-    "orderNotesTab": "備註"
+    "orderNotesTab": "備註",
+    "showExtras": "顯示加料",
+    "hideExtras": "隱藏加料"
   },
   "printTest": {
     "amt": "金額",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "此商品未設定成本，因此利潤等於銷售額。",
     "missingCostBanner": "{count, plural, other {# 個商品}}未設定成本，導致利潤被高估。",
     "setCosts": "設定商品成本",
-    "loadFailed": "無法載入利潤報表"
+    "loadFailed": "無法載入利潤報表",
+    "total": "合計",
+    "avgPerDay": "日均 {value}",
+    "avgPerMonth": "月均 {value}",
+    "daysWithSales": "平均值僅計算有銷售的天數：{count}",
+    "monthsWithSales": "平均值僅計算有銷售的月數：{count}"
   }
 }

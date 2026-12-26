@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import {
   ShoppingCart, UtensilsCrossed, Package, Truck, Globe,
   Plus, Minus, Trash2, Pause, MapPin, Phone, SquarePen,
-  Wallet, StickyNote, Check,
+  Wallet, StickyNote, Check, ListPlus
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api from '@/lib/api';
@@ -147,16 +147,23 @@ function chipExtras(item: CartItem): Addon[] {
     .filter((addon) => addon.is_active);
 }
 
+const COLLAPSE_EXTRAS_ABOVE = 4;
+
 function ExtraChips({
   item,
+  open,
   onToggle,
 }: {
   item: CartItem;
+  open: boolean;
   onToggle: (cartItemId: string, addon: Addon) => void;
 }) {
   const groups = (item.product.addon_groups || [])
     .filter((group) => !group.is_required)
-    .map((group) => ({ group, addons: (group.addons || []).filter((addon) => addon.is_active) }))
+    .map((group) => ({
+      group,
+      addons: (group.addons || []).filter((addon) => addon.is_active && (open || item.addons.some((a) => a.id === addon.id))),
+    }))
     .filter(({ addons }) => addons.length > 0);
   if (groups.length === 0) return null;
 
@@ -164,7 +171,7 @@ function ExtraChips({
     <div className="mt-2 space-y-1.5 border-t border-dashed border-border/70 pt-2">
       {groups.map(({ group, addons }) => (
         <div key={group.id} className="flex flex-wrap items-center gap-1.5">
-          <span className="me-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{group.name}</span>
+          {open && <span className="me-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{group.name}</span>}
           {addons.map((addon) => {
             const selected = item.addons.some((a) => a.id === addon.id);
             return (
@@ -276,6 +283,8 @@ export default function CartPanel({ tables, submitting, cartTabsBusy = false, on
   };
 
   const isDrawer = variant === 'drawer';
+  const [extrasOpen, setExtrasOpen] = useState<Record<string, boolean>>({});
+  const isExtrasOpen = (item: CartItem) => extrasOpen[item.id] ?? chipExtras(item).length <= COLLAPSE_EXTRAS_ABOVE;
   const boxIds = new Set(boxExtraProducts.map((p) => p.id));
   const mealItems = cart.items.filter((item) => !boxIds.has(item.product.id));
   const hasBoxExtras = mealItems.length > 0 && boxExtraProducts.length > 0;
@@ -467,6 +476,18 @@ export default function CartPanel({ tables, submitting, cartTabsBusy = false, on
                       ? `${item.product.name} (${item.variant.name})`
                       : item.product.name}
                   </p>
+                  {chipExtras(item).length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setExtrasOpen((prev) => ({ ...prev, [item.id]: !isExtrasOpen(item) }))}
+                      className={`touch-target -mt-2 shrink-0 rounded-full transition-colors hover:bg-muted active:bg-muted ${isExtrasOpen(item) ? 'text-brand' : 'text-muted-foreground'}`}
+                      aria-expanded={isExtrasOpen(item)}
+                      aria-label={t(isExtrasOpen(item) ? 'hideExtras' : 'showExtras')}
+                      title={t(isExtrasOpen(item) ? 'hideExtras' : 'showExtras')}
+                    >
+                      <ListPlus size={16} />
+                    </button>
+                  )}
                   <button
                     onClick={() => cart.removeItem(item.id)}
                     className="touch-target -me-2 -mt-2 shrink-0 rounded-full text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40 dark:hover:text-red-400 active:bg-red-50 dark:active:bg-red-950/40"
@@ -506,7 +527,7 @@ export default function CartPanel({ tables, submitting, cartTabsBusy = false, on
                     <ItemQuantityControl item={item} updateQuantity={cart.updateQuantity} />
                   </div>
                 </div>
-                <ExtraChips item={item} onToggle={cart.toggleItemAddon} />
+                <ExtraChips item={item} open={isExtrasOpen(item)} onToggle={cart.toggleItemAddon} />
               </div>
             ))}
           </div>

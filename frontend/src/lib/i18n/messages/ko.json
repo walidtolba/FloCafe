@@ -914,7 +914,9 @@
     "tagHalal": "할랄",
     "partialPaymentConfirm": "지금 {amount}을 받으시겠습니까? {remaining}은 미결제로 남습니다.",
     "boxExtras": "박스 추가 항목",
-    "orderNotesTab": "메모"
+    "orderNotesTab": "메모",
+    "showExtras": "추가 옵션 표시",
+    "hideExtras": "추가 옵션 숨기기"
   },
   "printTest": {
     "amt": "금액",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "이 상품에는 원가가 설정되어 있지 않아 수익이 매출과 같습니다.",
     "missingCostBanner": "{count, plural, other {상품 #개에}} 원가가 설정되어 있지 않아 수익이 과대 표시됩니다.",
     "setCosts": "상품 원가 설정",
-    "loadFailed": "수익 보고서를 불러오지 못했습니다"
+    "loadFailed": "수익 보고서를 불러오지 못했습니다",
+    "total": "합계",
+    "avgPerDay": "일평균 {value}",
+    "avgPerMonth": "월평균 {value}",
+    "daysWithSales": "평균은 매출이 있는 날만 계산: {count}",
+    "monthsWithSales": "평균은 매출이 있는 달만 계산: {count}"
   }
 }

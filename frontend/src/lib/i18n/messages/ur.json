@@ -914,7 +914,9 @@
     "tagHalal": "حلال",
     "partialPaymentConfirm": "ابھی {amount} وصول کریں؟ {remaining} واجب الادا رہے گا۔",
     "boxExtras": "باکس ایکسٹرا",
-    "orderNotesTab": "نوٹ"
+    "orderNotesTab": "نوٹ",
+    "showExtras": "اضافی چیزیں دکھائیں",
+    "hideExtras": "اضافی چیزیں چھپائیں"
   },
   "printTest": {
     "amt": "رقم",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "اس مصنوعات کی لاگت درج نہیں، اس لیے اس کا منافع اس کی فروخت کے برابر ہے۔",
     "missingCostBanner": "{count, plural, one {# مصنوعات کی} other {# مصنوعات کی}} لاگت درج نہیں، جس سے منافع زیادہ ظاہر ہوتا ہے۔",
     "setCosts": "مصنوعات کی لاگت مقرر کریں",
-    "loadFailed": "منافع کی رپورٹ لوڈ نہیں ہو سکی"
+    "loadFailed": "منافع کی رپورٹ لوڈ نہیں ہو سکی",
+    "total": "کل",
+    "avgPerDay": "روزانہ اوسط {value}",
+    "avgPerMonth": "ماہانہ اوسط {value}",
+    "daysWithSales": "اوسط میں صرف فروخت والے دن شمار ہوتے ہیں: {count}",
+    "monthsWithSales": "اوسط میں صرف فروخت والے مہینے شمار ہوتے ہیں: {count}"
   }
 }

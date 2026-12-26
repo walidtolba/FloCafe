@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "{amount} nu innen? {remaining} blijft verschuldigd.",
     "boxExtras": "Doosextra's",
-    "orderNotesTab": "Notitie"
+    "orderNotesTab": "Notitie",
+    "showExtras": "Extra's tonen",
+    "hideExtras": "Extra's verbergen"
   },
   "printTest": {
     "amt": "Bedrag",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Dit product heeft geen kosten ingesteld, dus de winst is gelijk aan de omzet.",
     "missingCostBanner": "{count, plural, one {# product heeft} other {# producten hebben}} geen kosten ingesteld, waardoor de winst te hoog wordt weergegeven.",
     "setCosts": "Productkosten instellen",
-    "loadFailed": "Winstrapport laden mislukt"
+    "loadFailed": "Winstrapport laden mislukt",
+    "total": "Totaal",
+    "avgPerDay": "Gemiddeld {value} per dag",
+    "avgPerMonth": "Gemiddeld {value} per maand",
+    "daysWithSales": "Gemiddelden tellen alleen dagen met verkoop: {count}",
+    "monthsWithSales": "Gemiddelden tellen alleen maanden met verkoop: {count}"
   }
 }

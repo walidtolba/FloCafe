@@ -914,7 +914,9 @@
     "tagHalal": "حلال",
     "partialPaymentConfirm": "اکنون {amount} دریافت شود؟ {remaining} همچنان بدهی می‌ماند.",
     "boxExtras": "افزودنی‌های جعبه",
-    "orderNotesTab": "یادداشت"
+    "orderNotesTab": "یادداشت",
+    "showExtras": "نمایش افزودنی‌ها",
+    "hideExtras": "پنهان کردن افزودنی‌ها"
   },
   "printTest": {
     "amt": "مبلغ",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "برای این محصول هزینه‌ای ثبت نشده، بنابراین سود آن برابر فروشش است.",
     "missingCostBanner": "{count, plural, one {برای # محصول} other {برای # محصول}} هزینه ثبت نشده است و این سود را بیشتر از واقعیت نشان می‌دهد.",
     "setCosts": "تنظیم هزینه محصولات",
-    "loadFailed": "بارگذاری گزارش سود ناموفق بود"
+    "loadFailed": "بارگذاری گزارش سود ناموفق بود",
+    "total": "جمع کل",
+    "avgPerDay": "میانگین روزانه {value}",
+    "avgPerMonth": "میانگین ماهانه {value}",
+    "daysWithSales": "میانگین فقط روزهای دارای فروش را حساب می‌کند: {count}",
+    "monthsWithSales": "میانگین فقط ماه‌های دارای فروش را حساب می‌کند: {count}"
   }
 }

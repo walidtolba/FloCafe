@@ -914,7 +914,9 @@
     "tagHalal": "Helal",
     "partialPaymentConfirm": "Şimdi {amount} tahsil edilsin mi? {remaining} borç olarak kalacak.",
     "boxExtras": "Kutu ekstraları",
-    "orderNotesTab": "Not"
+    "orderNotesTab": "Not",
+    "showExtras": "Ekstraları göster",
+    "hideExtras": "Ekstraları gizle"
   },
   "printTest": {
     "amt": "Tutar",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Bu ürüne maliyet girilmemiş, bu yüzden kârı satışına eşit görünüyor.",
     "missingCostBanner": "{count, plural, one {# ürüne} other {# ürüne}} maliyet girilmemiş; bu, kârı olduğundan yüksek gösterir.",
     "setCosts": "Ürün maliyetlerini ayarla",
-    "loadFailed": "Kâr raporu yüklenemedi"
+    "loadFailed": "Kâr raporu yüklenemedi",
+    "total": "Toplam",
+    "avgPerDay": "Günde ortalama {value}",
+    "avgPerMonth": "Ayda ortalama {value}",
+    "daysWithSales": "Ortalamalar yalnızca satış olan günleri sayar: {count}",
+    "monthsWithSales": "Ortalamalar yalnızca satış olan ayları sayar: {count}"
   }
 }

@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Tagih {amount} sekarang? {remaining} tetap terutang.",
     "boxExtras": "Tambahan kotak",
-    "orderNotesTab": "Catatan"
+    "orderNotesTab": "Catatan",
+    "showExtras": "Tampilkan tambahan",
+    "hideExtras": "Sembunyikan tambahan"
   },
   "printTest": {
     "amt": "Jml",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Produk ini belum memiliki biaya, jadi labanya sama dengan penjualannya.",
     "missingCostBanner": "{count, plural, other {# produk belum memiliki}} biaya, sehingga laba terlihat terlalu tinggi.",
     "setCosts": "Atur biaya produk",
-    "loadFailed": "Gagal memuat laporan laba"
+    "loadFailed": "Gagal memuat laporan laba",
+    "total": "Total keseluruhan",
+    "avgPerDay": "Rata-rata {value} per hari",
+    "avgPerMonth": "Rata-rata {value} per bulan",
+    "daysWithSales": "Rata-rata hanya menghitung hari dengan penjualan: {count}",
+    "monthsWithSales": "Rata-rata hanya menghitung bulan dengan penjualan: {count}"
   }
 }

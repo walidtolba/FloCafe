@@ -914,7 +914,9 @@
     "tagHalal": "হালাল",
     "partialPaymentConfirm": "এখন {amount} নিন? {remaining} বাকি থাকবে।",
     "boxExtras": "বক্স এক্সট্রা",
-    "orderNotesTab": "নোট"
+    "orderNotesTab": "নোট",
+    "showExtras": "অতিরিক্ত দেখান",
+    "hideExtras": "অতিরিক্ত লুকান"
   },
   "printTest": {
     "amt": "এএমটি",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "এই পণ্যের কোনো খরচ দেওয়া নেই, তাই এর মুনাফা বিক্রয়ের সমান।",
     "missingCostBanner": "{count, plural, one {#টি পণ্যের} other {#টি পণ্যের}} খরচ দেওয়া নেই, ফলে মুনাফা বেশি দেখায়।",
     "setCosts": "পণ্যের খরচ নির্ধারণ করুন",
-    "loadFailed": "মুনাফার রিপোর্ট লোড করা যায়নি"
+    "loadFailed": "মুনাফার রিপোর্ট লোড করা যায়নি",
+    "total": "মোট",
+    "avgPerDay": "প্রতিদিন গড়ে {value}",
+    "avgPerMonth": "প্রতি মাসে গড়ে {value}",
+    "daysWithSales": "গড় হিসাবে শুধু বিক্রি হওয়া দিন ধরা হয়েছে: {count}",
+    "monthsWithSales": "গড় হিসাবে শুধু বিক্রি হওয়া মাস ধরা হয়েছে: {count}"
   }
 }

@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Encaisser {amount} maintenant ? {remaining} restera dû.",
     "boxExtras": "Suppléments boîte",
-    "orderNotesTab": "Remarque"
+    "orderNotesTab": "Remarque",
+    "showExtras": "Afficher les suppléments",
+    "hideExtras": "Masquer les suppléments"
   },
   "printTest": {
     "amt": "Montant",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Ce produit n'a pas de coût défini : son bénéfice égale ses ventes.",
     "missingCostBanner": "{count, plural, one {# produit n'a} other {# produits n'ont}} pas de coût défini, ce qui surestime le bénéfice.",
     "setCosts": "Définir les coûts",
-    "loadFailed": "Échec du chargement du rapport"
+    "loadFailed": "Échec du chargement du rapport",
+    "total": "Total général",
+    "avgPerDay": "{value} en moyenne par jour",
+    "avgPerMonth": "{value} en moyenne par mois",
+    "daysWithSales": "Moyennes sur les seuls jours avec ventes : {count}",
+    "monthsWithSales": "Moyennes sur les seuls mois avec ventes : {count}"
   }
 }

@@ -43,6 +43,7 @@ interface ProfitReport {
   endDate: string;
   groupBy: 'day' | 'month';
   totals: Totals;
+  activeDays: number;
   previous: { startDate: string; endDate: string; totals: Totals } | null;
   series: ProfitPoint[];
   bestPeriod: ProfitPoint | null;
@@ -185,6 +186,17 @@ export default function ProfitPage() {
   const presets: Preset[] = ['today', 'yesterday', 'last7', 'thisMonth', 'lastMonth', 'day', 'custom'];
   const pct = (value: number | null | undefined) => (value == null ? '—' : `${value.toFixed(1)}%`);
 
+  const activeMonths = report?.groupBy === 'month' ? report.series.filter((point) => point.netSales !== 0 || point.cost !== 0).length : 0;
+  const perMonth = activeMonths > 1;
+  const averageOver = perMonth ? activeMonths : report?.activeDays ?? 0;
+  const average = (value: number) => (averageOver > 1
+    ? <p className="text-sm font-medium text-foreground">{t(perMonth ? 'avgPerMonth' : 'avgPerDay', { value: fmt(value / averageOver) })}</p>
+    : null);
+  const productTotals = products.reduce(
+    (sum, row) => ({ quantity: sum.quantity + row.quantity, netSales: sum.netSales + row.netSales, cost: sum.cost + row.cost, profit: sum.profit + row.profit }),
+    { quantity: 0, netSales: 0, cost: 0, profit: 0 },
+  );
+
   if (!canView) return null;
 
   return (
@@ -260,12 +272,15 @@ export default function ProfitPage() {
       <div className={loading ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Tile label={t('netSales')} value={fmt(totals?.netSales ?? 0)} icon={Wallet} tone="bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
+            {average(totals?.netSales ?? 0)}
             {compare && totals && <Delta current={totals.netSales} previous={previous?.netSales} />}
           </Tile>
           <Tile label={t('cost')} value={fmt(totals?.cost ?? 0)} icon={ShoppingBag} tone="bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300">
+            {average(totals?.cost ?? 0)}
             {compare && totals && <Delta current={totals.cost} previous={previous?.cost} invert />}
           </Tile>
           <Tile label={t('profit')} value={fmt(totals?.profit ?? 0)} icon={PiggyBank} tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+            {average(totals?.profit ?? 0)}
             {compare && totals && <Delta current={totals.profit} previous={previous?.profit} />}
           </Tile>
           <Tile label={t('margin')} value={pct(totals?.marginPct)} icon={Percent} tone="bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
@@ -283,6 +298,10 @@ export default function ProfitPage() {
               <Link href="/products" className="font-medium underline">{t('setCosts')}</Link>
             </p>
           </div>
+        )}
+
+        {averageOver > 1 && (
+          <p className="mt-2 text-xs text-muted-foreground">{t(perMonth ? 'monthsWithSales' : 'daysWithSales', { count: averageOver })}</p>
         )}
 
         <div className="mt-5 grid gap-5 xl:grid-cols-3">
@@ -372,6 +391,16 @@ export default function ProfitPage() {
                     </tr>
                   ))}
                 </tbody>
+                <tfoot>
+                  <tr data-testid="profit-products-total" className="border-t-2 border-border bg-muted/40 font-semibold text-foreground">
+                    <td className="px-5 py-3">{t('total')}</td>
+                    <td className="px-3 py-3 text-end tabular-nums">{Math.round(productTotals.quantity * 1000) / 1000}</td>
+                    <td className="px-3 py-3 text-end tabular-nums">{fmt(productTotals.netSales)}</td>
+                    <td className="px-3 py-3 text-end tabular-nums">{fmt(productTotals.cost)}</td>
+                    <td className={`px-3 py-3 text-end tabular-nums ${productTotals.profit < 0 ? 'text-red-600' : ''}`}>{fmt(productTotals.profit)}</td>
+                    <td className="px-5 py-3 text-end tabular-nums">{pct(productTotals.netSales > 0 ? (productTotals.profit / productTotals.netSales) * 100 : null)}</td>
+                  </tr>
+                </tfoot>
               </table>
             </div>
           )}

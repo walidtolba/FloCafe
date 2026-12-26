@@ -914,7 +914,9 @@
     "tagHalal": "Халяль",
     "partialPaymentConfirm": "Принять {amount} сейчас? {remaining} останется к оплате.",
     "boxExtras": "Дополнения к коробке",
-    "orderNotesTab": "Заметка"
+    "orderNotesTab": "Заметка",
+    "showExtras": "Показать добавки",
+    "hideExtras": "Скрыть добавки"
   },
   "printTest": {
     "amt": "Сумма",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "У этого товара не указана себестоимость, поэтому его прибыль равна продажам.",
     "missingCostBanner": "{count, plural, one {У # товара} few {У # товаров} many {У # товаров} other {У # товара}} не указана себестоимость, что завышает прибыль.",
     "setCosts": "Указать себестоимость товаров",
-    "loadFailed": "Не удалось загрузить отчёт о прибыли"
+    "loadFailed": "Не удалось загрузить отчёт о прибыли",
+    "total": "Итого",
+    "avgPerDay": "В среднем {value} в день",
+    "avgPerMonth": "В среднем {value} в месяц",
+    "daysWithSales": "Среднее только по дням с продажами: {count}",
+    "monthsWithSales": "Среднее только по месяцам с продажами: {count}"
   }
 }

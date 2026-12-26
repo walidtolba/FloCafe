@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Incassare {amount} ora? {remaining} resterà dovuto.",
     "boxExtras": "Extra scatola",
-    "orderNotesTab": "Nota"
+    "orderNotesTab": "Nota",
+    "showExtras": "Mostra extra",
+    "hideExtras": "Nascondi extra"
   },
   "printTest": {
     "amt": "Importo",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Questo prodotto non ha un costo impostato, quindi il profitto coincide con le vendite.",
     "missingCostBanner": "{count, plural, one {# prodotto non ha} other {# prodotti non hanno}} un costo impostato, il che sovrastima il profitto.",
     "setCosts": "Imposta i costi dei prodotti",
-    "loadFailed": "Impossibile caricare il report dei profitti"
+    "loadFailed": "Impossibile caricare il report dei profitti",
+    "total": "Totale",
+    "avgPerDay": "{value} in media al giorno",
+    "avgPerMonth": "{value} in media al mese",
+    "daysWithSales": "Le medie contano solo i giorni con vendite: {count}",
+    "monthsWithSales": "Le medie contano solo i mesi con vendite: {count}"
   }
 }

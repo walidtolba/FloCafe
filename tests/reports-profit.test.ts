@@ -150,6 +150,7 @@ async function main() {
     assertEqualOrThrow(profit.totals.cost, 50, 'cost uses the sale-time snapshot and falls back to current cost when NULL');
     assertEqualOrThrow(profit.totals.profit, 210, 'profit is net sales minus cost');
     assertEqualOrThrow(profit.totals.orders, 2, 'cancelled orders are not counted');
+    assertEqualOrThrow(profit.activeDays, profit.series.filter((point: any) => point.netSales !== 0 || point.cost !== 0).length, 'active days count only days with sales');
 
     assertEqualOrThrow(profit.series.length, 2, 'daily series has one point per day');
     assertEqualOrThrow(profit.series[0].profit, 160, 'first day profit');

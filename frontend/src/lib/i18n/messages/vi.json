@@ -914,7 +914,9 @@
     "tagHalal": "Halal",
     "partialPaymentConfirm": "Thu {amount} ngay bây giờ? {remaining} vẫn sẽ còn nợ.",
     "boxExtras": "Phụ thu hộp",
-    "orderNotesTab": "Ghi chú"
+    "orderNotesTab": "Ghi chú",
+    "showExtras": "Hiện món thêm",
+    "hideExtras": "Ẩn món thêm"
   },
   "printTest": {
     "amt": "Số tiền",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "Sản phẩm này chưa có chi phí, nên lợi nhuận bằng doanh thu.",
     "missingCostBanner": "{count, plural, other {# sản phẩm chưa có}} chi phí, khiến lợi nhuận bị tính cao hơn thực tế.",
     "setCosts": "Đặt chi phí sản phẩm",
-    "loadFailed": "Không tải được báo cáo lợi nhuận"
+    "loadFailed": "Không tải được báo cáo lợi nhuận",
+    "total": "Tổng cộng",
+    "avgPerDay": "Trung bình {value} mỗi ngày",
+    "avgPerMonth": "Trung bình {value} mỗi tháng",
+    "daysWithSales": "Trung bình chỉ tính những ngày có bán hàng: {count}",
+    "monthsWithSales": "Trung bình chỉ tính những tháng có bán hàng: {count}"
   }
 }

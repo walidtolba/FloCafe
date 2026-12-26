@@ -527,10 +527,13 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
     for (let offset = 0; offset < spanDays; offset += 1) {
       buckets.set(bucketKey(shiftIsoDate(startDate, offset)), { netSales: 0, cost: 0 });
     }
+    const salesDays = new Set<string>();
     const products = new Map<string, { productId: string; name: string; quantity: number; netSales: number; cost: number; missingCost: boolean }>();
     for (const row of rows) {
       if (!Number(row.quantity) && !Number(row.net_sales)) continue;
-      const key = bucketKey(localDateInTimezone(parseDbTimestamp(row.created_at), timeZone, startTime));
+      const day = localDateInTimezone(parseDbTimestamp(row.created_at), timeZone, startTime);
+      salesDays.add(day);
+      const key = bucketKey(day);
       const bucket = buckets.get(key) ?? { netSales: 0, cost: 0 };
       const lineCost = (Number(row.unit_cost) || 0) * (Number(row.quantity) || 0);
       bucket.netSales += Number(row.net_sales) || 0;
@@ -572,6 +575,7 @@ router.get('/profit', requirePermission('reports.financial.view'), (req: Request
         endDate,
         groupBy,
         totals,
+        activeDays: salesDays.size,
         previous,
         series,
         bestPeriod: best,

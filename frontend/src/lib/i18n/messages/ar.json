@@ -914,7 +914,9 @@
     "tagHalal": "حلال",
     "partialPaymentConfirm": "تحصيل {amount} الآن؟ سيظل {remaining} مستحقًا.",
     "boxExtras": "إضافات العلبة",
-    "orderNotesTab": "ملاحظة"
+    "orderNotesTab": "ملاحظة",
+    "showExtras": "إظهار الإضافات",
+    "hideExtras": "إخفاء الإضافات"
   },
   "printTest": {
     "amt": "المبلغ",
@@ -3090,6 +3092,11 @@
     "missingCostHint": "هذا المنتج بلا تكلفة محددة، لذا يساوي ربحه مبيعاته.",
     "missingCostBanner": "{count, plural, one {# منتج بلا تكلفة محددة} other {# منتجات بلا تكلفة محددة}}، مما يضخّم الربح.",
     "setCosts": "تحديد التكاليف",
-    "loadFailed": "فشل تحميل التقرير"
+    "loadFailed": "فشل تحميل التقرير",
+    "total": "الإجمالي",
+    "avgPerDay": "{value} في المتوسط يوميًا",
+    "avgPerMonth": "{value} في المتوسط شهريًا",
+    "daysWithSales": "تُحسب المتوسطات على أيام البيع فقط: {count}",
+    "monthsWithSales": "تُحسب المتوسطات على أشهر البيع فقط: {count}"
   }
 }
