@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "در حال باز کردن واتساپ همراه گزارش...",
     "salesSummary": "خلاصه فروش",
     "paymentBreakdown": "پرداخت‌ها",
-    "drawerReconciliation": "تطبیق صندوق",
-    "lowStockSupplies": "مواد اولیه رو به اتمام"
+    "drawerReconciliation": "تطبیق صندوق"
   },
   "inventory": {
     "tabSupplies": "مواد اولیه",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "موارد حذف: {orders} سفارش، {bills} صورتحساب، {refunds} بازپرداخت، {closures} بستن روز.",
     "clearSalesMasterPinPrompt": "برای پاک کردن همه داده‌های فروش، PIN اصلی دستگاه را وارد کنید.",
     "clearSalesFailed": "پاک کردن داده‌های فروش ناموفق بود",
-    "clearSalesDone": "داده‌های فروش پاک شد ({orders} سفارش حذف شد).",
-    "clearSalesExpenses": "هزینه‌های ثبت‌شده نیز حذف می‌شوند."
+    "clearSalesDone": "داده‌های فروش پاک شد ({orders} سفارش حذف شد)."
   },
   "setup": {
     "alreadyCompleted": "راه‌اندازی در این نصب پیش‌تر انجام شده است. در حال بازگشت به ورود…",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "برای این محصول هزینه‌ای ثبت نشده، بنابراین سود آن برابر فروشش است.",
     "missingCostBanner": "{count, plural, one {برای # محصول} other {برای # محصول}} هزینه ثبت نشده است و این سود را بیشتر از واقعیت نشان می‌دهد.",
     "setCosts": "تنظیم هزینه محصولات",
-    "loadFailed": "بارگذاری گزارش سود ناموفق بود",
-    "grossProfit": "سود ناخالص",
-    "netProfit": "سود خالص",
-    "expenses": "هزینه‌ها",
-    "addExpense": "افزودن هزینه",
-    "expenseDate": "تاریخ",
-    "expenseCategory": "دسته (اجاره، حقوق…)",
-    "expenseAmount": "مبلغ",
-    "expenseNote": "یادداشت",
-    "noExpenses": "در این بازه هزینه‌ای نیست.",
-    "deleteExpenseConfirm": "این هزینه حذف شود؟",
-    "registerPayouts": "وجه برداشت‌شده از صندوق",
-    "addAsExpense": "ثبت به‌عنوان هزینه",
-    "netProfitFiltered": "هنگام انتخاب دسته، سود خالص نمایش داده نمی‌شود.",
-    "incomplete": "ناقص: برخی کالاها بهای تمام‌شده ندارند.",
-    "unitCost": "هزینه هر واحد",
-    "unitProfit": "سود هر واحد",
-    "hourlyTitle": "فروش به تفکیک ساعت",
-    "bestSeller": "پرفروش‌ترین",
-    "mostProfitable": "سودآورترین",
-    "lowestMargin": "کمترین حاشیه سود",
-    "staffTitle": "کارکنان",
-    "customersTitle": "مشتریان",
-    "colName": "نام",
-    "avgOrder": "میانگین سفارش",
-    "repeatCustomer": "تکراری"
+    "loadFailed": "بارگذاری گزارش سود ناموفق بود"
   }
 }

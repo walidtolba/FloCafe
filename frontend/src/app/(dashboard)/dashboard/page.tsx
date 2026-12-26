@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useAuthStore } from '@/store/auth';
 import api from '@/lib/api';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Banknote, BarChart3, CalendarDays, ChevronDown, ClipboardList, Download, FileSpreadsheet, FileText, Lock, Minus, PiggyBank, ReceiptText, RotateCcw, ShoppingBag, Tags, Timer, TrendingUp, Trophy, Wallet, type LucideIcon } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Banknote, BarChart3, CalendarDays, ChefHat, ChevronDown, ClipboardList, Clock, Download, FileSpreadsheet, FileText, Hourglass, LayoutGrid, Lock, Minus, ReceiptText, RotateCcw, Tags, Timer, TrendingUp, Trophy, Wallet, type LucideIcon } from 'lucide-react';
 import { useTranslations, useLocale, type AppConfig } from 'use-intl';
 import { Ltr } from '@/components/layout/Ltr';
 import { CashCloseModal } from '@/components/dashboard/CashCloseModal';
@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { PAYMENT_METHODS } from '@/lib/payment-methods';
 import { ORDER_STATUS_LABEL_KEYS } from '@/lib/i18n-enums';
+import { splitHoursMinutes } from '@/lib/table-timing';
 import { tenantCan } from '@/lib/permissions';
 import { businessDateForInstant } from '@shared/business-date';
 import { downloadBlob } from '@/lib/download';
@@ -34,13 +35,13 @@ interface PaymentMethodBreakdown {
   total: number;
 }
 
-interface TodayProfit {
-  profit: number;
-  netProfit: number | null;
-  expenses: number | null;
-  marginPct: number | null;
-  orders: number;
-  itemsSold: number;
+interface DailyStats {
+  sales: number;
+  runningOrders: number;
+  pendingOrders: number;
+  tablesOccupied: number;
+  avgTableTurnMinutes?: number | null;
+  paymentMethods: PaymentMethodBreakdown[];
 }
 
 interface DaySummary {
@@ -203,13 +204,11 @@ export default function DashboardPage() {
   const searchParams = useSearchParams();
   const { currentTenant } = useAuthStore();
   const t = useTranslations('dashboard');
-  const tProfit = useTranslations('profit');
   const tCommon = useTranslations('common');
   const tPos = useTranslations('pos');
   const tOrders = useTranslations('orders');
   const router = useRouter();
-  const [todayProfit, setTodayProfit] = useState<TodayProfit | null>(null);
-  const [lowStock, setLowStock] = useState<{ id: string; name: string; stock_quantity: number; base_unit: string }[]>([]);
+  const [stats, setStats] = useState<DailyStats | null>(null);
   const [daySummary, setDaySummary] = useState<DaySummary | null>(null);
   const [financialSummary, setFinancialSummary] = useState<FinancialSummary | null>(null);
   const [topProducts, setTopProducts] = useState<TopProduct[]>([]);
@@ -265,14 +264,6 @@ export default function DashboardPage() {
     }
   }, [currentTenant, isOwner, router]);
 
-  const canManageSupplies = tenantCan(currentTenant, 'supplies.manage');
-  useEffect(() => {
-    if (!isOwner || !canManageSupplies) return;
-    api.get('/supplies', { params: { low_stock: true } })
-      .then((res) => setLowStock(res.data.supplies || []))
-      .catch(() => setLowStock([]));
-  }, [isOwner, canManageSupplies]);
-
   // Reset loading state during render when query parameters change.
   const syncKey = `${isOwner}:${periodMode}:${range.startDate}:${range.endDate}`;
   const [syncedKey, setSyncedKey] = useState(syncKey);
@@ -284,6 +275,9 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!isOwner) return;
     const controller = new AbortController();
+    const dailyStatsRequest = isToday
+      ? api.get('/reports/daily-stats', { signal: controller.signal })
+      : Promise.resolve(null);
     const scopedSummary = periodMode === 'month'
       ? Promise.resolve(null)
       : api.get('/reports/summary', { params: { date: selectedDate }, signal: controller.signal });
@@ -305,14 +299,12 @@ export default function DashboardPage() {
     // `dashboard.view` and `reports.financial.view` are independently configurable, so an
     // owner may grant one without the other. Skip the financial-summary call entirely in
     // that case rather than letting its 403 reject the whole Promise.all and blank the tiles
-    // (top products, recent orders, ...) that only need `dashboard.view`.
+    // (running orders, tables, top products, ...) that only need `dashboard.view`.
     const financialSummaryRequest = canViewFinancials
       ? api.get('/reports/financial-summary', { params: { start_date: range.startDate, end_date: range.endDate }, signal: controller.signal })
       : Promise.resolve(null);
-    const todayProfitRequest = isToday && canViewFinancials
-      ? api.get('/reports/profit', { params: { start_date: selectedDate, end_date: selectedDate }, signal: controller.signal })
-      : Promise.resolve(null);
     Promise.all([
+      dailyStatsRequest,
       scopedSummary,
       financialSummaryRequest,
       api.get('/reports/topProducts', { params: { start_date: range.startDate, end_date: range.endDate, limit: 5 }, signal: controller.signal }),
@@ -325,10 +317,9 @@ export default function DashboardPage() {
       api.get('/reports/insights', { params: { days: 30 }, signal: controller.signal }),
       api.get('/reports/topCategories', { params: { start_date: range.startDate, end_date: range.endDate, limit: 5 }, signal: controller.signal }),
       comparisonRequest,
-      todayProfitRequest,
     ])
-      .then(([summaryRes, financialRes, topRes, recentRes, insightsRes, categoriesRes, comparisonRes, profitRes]) => {
-        setTodayProfit(profitRes?.data.profit.totals ?? null);
+      .then(([statsRes, summaryRes, financialRes, topRes, recentRes, insightsRes, categoriesRes, comparisonRes]) => {
+        setStats(statsRes?.data ?? null);
         setDaySummary(summaryRes?.data?.summary ?? null);
         setFinancialSummary(financialRes?.data.financialSummary ?? null);
         setTopProducts(topRes.data.topProducts || []);
@@ -470,31 +461,31 @@ export default function DashboardPage() {
             href: '/orders',
           },
           {
-            label: tProfit('netProfit'),
-            value: todayProfit ? fmt(todayProfit.netProfit ?? todayProfit.profit) : '—',
-            meta: todayProfit ? `${tProfit('expenses')}: ${fmt(todayProfit.expenses ?? 0)}` : undefined,
-            icon: PiggyBank,
+            label: t('runningOrders'),
+            value: stats?.runningOrders ?? 0,
+            meta: t('liveNow'),
+            icon: ChefHat,
             color: 'border-blue-200 bg-blue-50/80 dark:border-blue-800/50 dark:bg-blue-950/30',
             iconBg: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
-            href: '/profit',
+            href: '/orders',
           },
           {
-            label: t('orders'),
-            value: todayProfit?.orders ?? '—',
-            meta: undefined,
-            icon: ClipboardList,
+            label: t('pendingOrders'),
+            value: stats?.pendingOrders ?? 0,
+            meta: t('liveNow'),
+            icon: Clock,
             color: 'border-amber-200 bg-amber-50/80 dark:border-amber-800/50 dark:bg-amber-950/30',
             iconBg: 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
             href: '/orders',
           },
           {
-            label: tProfit('itemsSold'),
-            value: todayProfit?.itemsSold ?? '—',
-            meta: undefined,
-            icon: ShoppingBag,
+            label: t('tablesOccupied'),
+            value: stats?.tablesOccupied ?? 0,
+            meta: t('liveNow'),
+            icon: LayoutGrid,
             color: 'border-violet-200 bg-violet-50/80 dark:border-violet-800/50 dark:bg-violet-950/30',
             iconBg: 'bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300',
-            href: '/profit',
+            href: '/tables',
           },
         ]
       : [
@@ -535,6 +526,17 @@ export default function DashboardPage() {
 
   const secondaryMetrics: DashboardMetric[] = periodMode === 'day' && isToday
     ? [
+        {
+          label: t('avgTableTurn'),
+          value: stats?.avgTableTurnMinutes != null
+            ? (() => {
+                const { h, m } = splitHoursMinutes(stats.avgTableTurnMinutes);
+                return h > 0 ? tCommon('timeHoursMinutes', { h, m }) : tCommon('timeMinutes', { m });
+              })()
+            : '—',
+          icon: Hourglass,
+          iconBg: 'bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300',
+        },
         {
           label: t('aov'),
           value: fmtFinancial(financialSummary?.averageOrderValue ?? 0),
@@ -694,15 +696,8 @@ export default function DashboardPage() {
             ))}
           </div>
 
-          {lowStock.length > 0 && (
-            <Link href="/inventory" className="mt-5 block rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
-              <p className="font-semibold">{t('lowStockSupplies')}</p>
-              <p className="mt-1">{lowStock.map((supply) => `${supply.name} (${supply.stock_quantity} ${supply.base_unit})`).join(' · ')}</p>
-            </Link>
-          )}
-
           {secondaryMetrics.length > 0 && (
-            <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:grid-cols-3">
               {secondaryMetrics.map((metric, index) => (
                 <div key={metric.label} className={`flex items-center gap-3 p-4 sm:p-5 ${index > 0 ? 'border-t border-border sm:border-s-0 sm:border-t-0 sm:border-s' : ''}`}>
                   <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${metric.iconBg}`}>

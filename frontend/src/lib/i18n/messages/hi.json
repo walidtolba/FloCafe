@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "रिपोर्ट के साथ WhatsApp खुल रहा है...",
     "salesSummary": "बिक्री सारांश",
     "paymentBreakdown": "भुगतान",
-    "drawerReconciliation": "कैश ड्रॉअर मिलान",
-    "lowStockSupplies": "खत्म हो रही सामग्री"
+    "drawerReconciliation": "कैश ड्रॉअर मिलान"
   },
   "inventory": {
     "tabSupplies": "आपूर्ति",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "हटाए जाएँगे: {orders} ऑर्डर, {bills} बिल, {refunds} रिफ़ंड, {closures} दिन-समापन।",
     "clearSalesMasterPinPrompt": "सारा बिक्री डेटा साफ़ करने के लिए डिवाइस का मास्टर PIN दर्ज करें।",
     "clearSalesFailed": "बिक्री डेटा साफ़ नहीं हो सका",
-    "clearSalesDone": "बिक्री डेटा साफ़ हो गया ({orders} ऑर्डर हटाए गए)।",
-    "clearSalesExpenses": "दर्ज किए गए खर्च भी हटा दिए जाएँगे।"
+    "clearSalesDone": "बिक्री डेटा साफ़ हो गया ({orders} ऑर्डर हटाए गए)।"
   },
   "setup": {
     "alreadyCompleted": "इस इंस्टाल पर सेटअप पहले ही पूरा हो चुका है. लॉगिन करने के लिए पुनः निर्देशित किया जा रहा है...",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "इस उत्पाद की लागत दर्ज नहीं है, इसलिए इसका मुनाफ़ा इसकी बिक्री के बराबर दिखता है।",
     "missingCostBanner": "{count, plural, one {# उत्पाद की} other {# उत्पादों की}} लागत दर्ज नहीं है, जिससे मुनाफ़ा बढ़ा हुआ दिखता है।",
     "setCosts": "उत्पाद की लागत सेट करें",
-    "loadFailed": "मुनाफ़ा रिपोर्ट लोड नहीं हो सकी",
-    "grossProfit": "सकल लाभ",
-    "netProfit": "शुद्ध लाभ",
-    "expenses": "खर्च",
-    "addExpense": "खर्च जोड़ें",
-    "expenseDate": "तारीख",
-    "expenseCategory": "श्रेणी (किराया, वेतन…)",
-    "expenseAmount": "राशि",
-    "expenseNote": "टिप्पणी",
-    "noExpenses": "इस अवधि में कोई खर्च नहीं।",
-    "deleteExpenseConfirm": "यह खर्च हटाएँ?",
-    "registerPayouts": "गल्ले से निकाली गई नकदी",
-    "addAsExpense": "खर्च के रूप में दर्ज करें",
-    "netProfitFiltered": "श्रेणी चुनने पर शुद्ध लाभ नहीं दिखता।",
-    "incomplete": "अधूरा: कुछ उत्पादों की लागत नहीं है।",
-    "unitCost": "प्रति इकाई लागत",
-    "unitProfit": "प्रति इकाई लाभ",
-    "hourlyTitle": "घंटे के अनुसार बिक्री",
-    "bestSeller": "सबसे ज़्यादा बिकने वाला",
-    "mostProfitable": "सबसे लाभदायक",
-    "lowestMargin": "सबसे कम मार्जिन",
-    "staffTitle": "कर्मचारी",
-    "customersTitle": "ग्राहक",
-    "colName": "नाम",
-    "avgOrder": "औसत ऑर्डर",
-    "repeatCustomer": "दोबारा आए"
+    "loadFailed": "मुनाफ़ा रिपोर्ट लोड नहीं हो सकी"
   }
 }

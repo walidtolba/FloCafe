@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "جارٍ فتح واتساب مع التقرير...",
     "salesSummary": "ملخص المبيعات",
     "paymentBreakdown": "المدفوعات",
-    "drawerReconciliation": "مطابقة درج النقد",
-    "lowStockSupplies": "مكونات أوشكت على النفاد"
+    "drawerReconciliation": "مطابقة درج النقد"
   },
   "inventory": {
     "tabSupplies": "المستلزمات",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "سيتم حذف: {orders} طلب، {bills} فاتورة، {refunds} مبلغ مسترد، {closures} إغلاق يوم.",
     "clearSalesMasterPinPrompt": "أدخل رمز PIN الرئيسي للجهاز لمسح جميع بيانات المبيعات.",
     "clearSalesFailed": "فشل مسح بيانات المبيعات",
-    "clearSalesDone": "تم مسح بيانات المبيعات (حُذف {orders} طلب).",
-    "clearSalesExpenses": "تُحذف المصاريف المسجلة أيضًا."
+    "clearSalesDone": "تم مسح بيانات المبيعات (حُذف {orders} طلب)."
   },
   "setup": {
     "alreadyCompleted": "تم الانتهاء من عملية الإعداد في هذا التثبيت. يتم إعادة التوجيه إلى صفحة تسجيل الدخول…",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "هذا المنتج بلا تكلفة محددة، لذا يساوي ربحه مبيعاته.",
     "missingCostBanner": "{count, plural, one {# منتج بلا تكلفة محددة} other {# منتجات بلا تكلفة محددة}}، مما يضخّم الربح.",
     "setCosts": "تحديد التكاليف",
-    "loadFailed": "فشل تحميل التقرير",
-    "grossProfit": "إجمالي الربح",
-    "netProfit": "صافي الربح",
-    "expenses": "المصاريف",
-    "addExpense": "إضافة مصروف",
-    "expenseDate": "التاريخ",
-    "expenseCategory": "الفئة (إيجار، راتب…)",
-    "expenseAmount": "المبلغ",
-    "expenseNote": "ملاحظة",
-    "noExpenses": "لا توجد مصاريف في هذه الفترة.",
-    "deleteExpenseConfirm": "هل تريد حذف هذا المصروف؟",
-    "registerPayouts": "نقود مسحوبة من الصندوق",
-    "addAsExpense": "تسجيل كمصروف",
-    "netProfitFiltered": "يُخفى صافي الربح عند اختيار فئة.",
-    "incomplete": "غير مكتمل: بعض المنتجات بلا تكلفة.",
-    "unitCost": "تكلفة الوحدة",
-    "unitProfit": "ربح الوحدة",
-    "hourlyTitle": "المبيعات حسب الساعة",
-    "bestSeller": "الأكثر مبيعًا",
-    "mostProfitable": "الأكثر ربحًا",
-    "lowestMargin": "أدنى هامش",
-    "staffTitle": "الموظفون",
-    "customersTitle": "العملاء",
-    "colName": "الاسم",
-    "avgOrder": "متوسط الطلب",
-    "repeatCustomer": "متكرر"
+    "loadFailed": "فشل تحميل التقرير"
   }
 }

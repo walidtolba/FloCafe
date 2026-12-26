@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "WhatsApp wordt geopend met het rapport...",
     "salesSummary": "VERKOOPOVERZICHT",
     "paymentBreakdown": "BETALINGEN",
-    "drawerReconciliation": "KASLA-RECONCILIATIE",
-    "lowStockSupplies": "Ingrediënten bijna op"
+    "drawerReconciliation": "KASLA-RECONCILIATIE"
   },
   "inventory": {
     "tabSupplies": "Voorraadartikelen",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "Te verwijderen: {orders} bestellingen, {bills} rekeningen, {refunds} terugbetalingen, {closures} dagafsluitingen.",
     "clearSalesMasterPinPrompt": "Voer de master-pincode van het apparaat in om alle verkoopgegevens te wissen.",
     "clearSalesFailed": "Verkoopgegevens wissen mislukt",
-    "clearSalesDone": "Verkoopgegevens gewist ({orders} bestellingen verwijderd).",
-    "clearSalesExpenses": "Geboekte uitgaven worden ook verwijderd."
+    "clearSalesDone": "Verkoopgegevens gewist ({orders} bestellingen verwijderd)."
   },
   "setup": {
     "alreadyCompleted": "De installatie is bij deze installatie al voltooid. Omleiden naar inloggen…",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "Dit product heeft geen kosten ingesteld, dus de winst is gelijk aan de omzet.",
     "missingCostBanner": "{count, plural, one {# product heeft} other {# producten hebben}} geen kosten ingesteld, waardoor de winst te hoog wordt weergegeven.",
     "setCosts": "Productkosten instellen",
-    "loadFailed": "Winstrapport laden mislukt",
-    "grossProfit": "Brutowinst",
-    "netProfit": "Nettowinst",
-    "expenses": "Uitgaven",
-    "addExpense": "Uitgave toevoegen",
-    "expenseDate": "Datum",
-    "expenseCategory": "Categorie (huur, salaris…)",
-    "expenseAmount": "Bedrag",
-    "expenseNote": "Notitie",
-    "noExpenses": "Geen uitgaven in deze periode.",
-    "deleteExpenseConfirm": "Deze uitgave verwijderen?",
-    "registerPayouts": "Contant geld uit de kassa",
-    "addAsExpense": "Als uitgave boeken",
-    "netProfitFiltered": "Nettowinst is verborgen als een categorie is gekozen.",
-    "incomplete": "Onvolledig: sommige producten hebben geen kostprijs.",
-    "unitCost": "Kostprijs per stuk",
-    "unitProfit": "Winst per stuk",
-    "hourlyTitle": "Omzet per uur",
-    "bestSeller": "Bestverkocht",
-    "mostProfitable": "Meest winstgevend",
-    "lowestMargin": "Laagste marge",
-    "staffTitle": "Personeel",
-    "customersTitle": "Klanten",
-    "colName": "Naam",
-    "avgOrder": "Gemiddelde bestelling",
-    "repeatCustomer": "Terugkerend"
+    "loadFailed": "Winstrapport laden mislukt"
   }
 }

@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "Открываем WhatsApp с отчётом...",
     "salesSummary": "СВОДКА ПРОДАЖ",
     "paymentBreakdown": "ПЛАТЕЖИ",
-    "drawerReconciliation": "СВЕРКА ДЕНЕЖНОГО ЯЩИКА",
-    "lowStockSupplies": "Заканчиваются ингредиенты"
+    "drawerReconciliation": "СВЕРКА ДЕНЕЖНОГО ЯЩИКА"
   },
   "inventory": {
     "tabSupplies": "Расходные материалы",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "Будет удалено: заказов — {orders}, счетов — {bills}, возвратов — {refunds}, закрытий дня — {closures}.",
     "clearSalesMasterPinPrompt": "Введите мастер-PIN устройства, чтобы очистить все данные о продажах.",
     "clearSalesFailed": "Не удалось очистить данные о продажах",
-    "clearSalesDone": "Данные о продажах очищены (удалено заказов: {orders}).",
-    "clearSalesExpenses": "Записанные расходы тоже будут удалены."
+    "clearSalesDone": "Данные о продажах очищены (удалено заказов: {orders})."
   },
   "setup": {
     "alreadyCompleted": "Настройка этой установки уже завершена. Перенаправление на вход…",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "У этого товара не указана себестоимость, поэтому его прибыль равна продажам.",
     "missingCostBanner": "{count, plural, one {У # товара} few {У # товаров} many {У # товаров} other {У # товара}} не указана себестоимость, что завышает прибыль.",
     "setCosts": "Указать себестоимость товаров",
-    "loadFailed": "Не удалось загрузить отчёт о прибыли",
-    "grossProfit": "Валовая прибыль",
-    "netProfit": "Чистая прибыль",
-    "expenses": "Расходы",
-    "addExpense": "Добавить расход",
-    "expenseDate": "Дата",
-    "expenseCategory": "Статья (аренда, зарплата…)",
-    "expenseAmount": "Сумма",
-    "expenseNote": "Примечание",
-    "noExpenses": "За этот период расходов нет.",
-    "deleteExpenseConfirm": "Удалить этот расход?",
-    "registerPayouts": "Наличные, взятые из кассы",
-    "addAsExpense": "Записать как расход",
-    "netProfitFiltered": "Чистая прибыль скрыта, пока выбрана категория.",
-    "incomplete": "Неполные данные: у некоторых товаров нет себестоимости.",
-    "unitCost": "Себестоимость единицы",
-    "unitProfit": "Прибыль с единицы",
-    "hourlyTitle": "Продажи по часам",
-    "bestSeller": "Хит продаж",
-    "mostProfitable": "Самый прибыльный",
-    "lowestMargin": "Самая низкая маржа",
-    "staffTitle": "Сотрудники",
-    "customersTitle": "Клиенты",
-    "colName": "Имя",
-    "avgOrder": "Средний чек",
-    "repeatCustomer": "Повторный"
+    "loadFailed": "Не удалось загрузить отчёт о прибыли"
   }
 }

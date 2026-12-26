@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "Po hapet WhatsApp me raportin...",
     "salesSummary": "PËRMBLEDHJE E SHITJEVE",
     "paymentBreakdown": "PAGESAT",
-    "drawerReconciliation": "RAKORDIMI I ARKËS",
-    "lowStockSupplies": "Përbërës që po mbarojnë"
+    "drawerReconciliation": "RAKORDIMI I ARKËS"
   },
   "inventory": {
     "tabSupplies": "Materialet",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "Do të fshihen: {orders} porosi, {bills} fatura, {refunds} rimbursime, {closures} mbyllje dite.",
     "clearSalesMasterPinPrompt": "Fut PIN-in kryesor të pajisjes për të pastruar të gjitha të dhënat e shitjeve.",
     "clearSalesFailed": "Pastrimi i të dhënave të shitjeve dështoi",
-    "clearSalesDone": "Të dhënat e shitjeve u pastruan (u hoqën {orders} porosi).",
-    "clearSalesExpenses": "Fshihen edhe shpenzimet e regjistruara."
+    "clearSalesDone": "Të dhënat e shitjeve u pastruan (u hoqën {orders} porosi)."
   },
   "setup": {
     "alreadyCompleted": "Konfigurimi në këtë instalim është përfunduar. Po ridrejtohemi te hyrja...",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "Ky produkt nuk ka kosto të caktuar, ndaj fitimi i tij është i barabartë me shitjet.",
     "missingCostBanner": "{count, plural, one {# produkt nuk ka} other {# produkte nuk kanë}} kosto të caktuar, gjë që e rrit fitimin.",
     "setCosts": "Cakto kostot e produkteve",
-    "loadFailed": "Raporti i fitimit nuk u ngarkua",
-    "grossProfit": "Fitimi bruto",
-    "netProfit": "Fitimi neto",
-    "expenses": "Shpenzimet",
-    "addExpense": "Shto shpenzim",
-    "expenseDate": "Data",
-    "expenseCategory": "Kategoria (qira, rrogë…)",
-    "expenseAmount": "Shuma",
-    "expenseNote": "Shënim",
-    "noExpenses": "Nuk ka shpenzime në këtë periudhë.",
-    "deleteExpenseConfirm": "Të fshihet ky shpenzim?",
-    "registerPayouts": "Para të marra nga arka",
-    "addAsExpense": "Regjistro si shpenzim",
-    "netProfitFiltered": "Fitimi neto fshihet kur zgjidhet një kategori.",
-    "incomplete": "E paplotë: disa produkte nuk kanë kosto.",
-    "unitCost": "Kostoja për njësi",
-    "unitProfit": "Fitimi për njësi",
-    "hourlyTitle": "Shitjet sipas orës",
-    "bestSeller": "Më i shituri",
-    "mostProfitable": "Më fitimprurësi",
-    "lowestMargin": "Marzhi më i ulët",
-    "staffTitle": "Stafi",
-    "customersTitle": "Klientët",
-    "colName": "Emri",
-    "avgOrder": "Porosia mesatare",
-    "repeatCustomer": "I rregullt"
+    "loadFailed": "Raporti i fitimit nuk u ngarkua"
   }
 }

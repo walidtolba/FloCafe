@@ -13,7 +13,6 @@ import { useFormatCurrency } from '@/hooks/useFormatCurrency';
 import { businessDateForInstant } from '@shared/business-date';
 import { ProfitTrendChart, type ProfitPoint } from '@/components/profit/ProfitTrendChart';
 import type { Category } from '@/lib/types';
-import { ExpensesSection } from '@/components/profit/ExpensesSection';
 import { ProductProfitBars } from '@/components/profit/ProductProfitBars';
 
 type Preset = 'today' | 'yesterday' | 'last7' | 'thisMonth' | 'lastMonth' | 'day' | 'custom';
@@ -26,8 +25,6 @@ interface Totals {
   marginPct: number | null;
   orders: number;
   itemsSold: number;
-  expenses: number | null;
-  netProfit: number | null;
 }
 
 interface ProductRow {
@@ -41,14 +38,6 @@ interface ProductRow {
   missingCost: boolean;
 }
 
-interface PersonRow {
-  id: string;
-  name: string;
-  orders: number;
-  netSales: number;
-  averageOrder: number;
-}
-
 interface ProfitReport {
   startDate: string;
   endDate: string;
@@ -56,9 +45,6 @@ interface ProfitReport {
   totals: Totals;
   previous: { startDate: string; endDate: string; totals: Totals } | null;
   series: ProfitPoint[];
-  hourly: ProfitPoint[] | null;
-  staff: PersonRow[];
-  customers: PersonRow[];
   bestPeriod: ProfitPoint | null;
   worstPeriod: ProfitPoint | null;
   products: ProductRow[];
@@ -135,7 +121,6 @@ export default function ProfitPage() {
   const [categoryId, setCategoryId] = useState('');
   const [report, setReport] = useState<ProfitReport | null>(null);
   const [loadedKey, setLoadedKey] = useState('');
-  const [expensesVersion, setExpensesVersion] = useState(0);
 
   const range = useMemo(() => {
     switch (preset) {
@@ -149,7 +134,7 @@ export default function ProfitPage() {
     }
   }, [preset, todayLocal, selectedDay, customStart, customEnd]);
 
-  const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}:${categoryId}:${expensesVersion}`;
+  const queryKey = `${range.start}:${range.end}:${groupBy}:${compare}:${categoryId}`;
   const loading = loadedKey !== queryKey;
 
   useEffect(() => {
@@ -197,17 +182,8 @@ export default function ProfitPage() {
   const previous = report?.previous?.totals;
   const totals = report?.totals;
   const missingCostCount = report?.products.filter((p) => p.missingCost).length ?? 0;
-  const comparablePeriods = (report?.series.filter((point) => point.netSales !== 0 || point.cost !== 0).length ?? 0) > 1;
   const presets: Preset[] = ['today', 'yesterday', 'last7', 'thisMonth', 'lastMonth', 'day', 'custom'];
   const pct = (value: number | null | undefined) => (value == null ? '—' : `${value.toFixed(1)}%`);
-
-  const sold = products.filter((row) => row.quantity > 0);
-  const costed = sold.filter((row) => !row.missingCost && row.marginPct != null);
-  const productHighlights = [
-    { label: t('bestSeller'), row: [...sold].sort((a, b) => b.quantity - a.quantity)[0] },
-    { label: t('mostProfitable'), row: [...costed].sort((a, b) => b.profit - a.profit)[0] },
-    { label: t('lowestMargin'), row: [...costed].sort((a, b) => (a.marginPct ?? 0) - (b.marginPct ?? 0))[0] },
-  ];
 
   if (!canView) return null;
 
@@ -289,9 +265,8 @@ export default function ProfitPage() {
           <Tile label={t('cost')} value={fmt(totals?.cost ?? 0)} icon={ShoppingBag} tone="bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300">
             {compare && totals && <Delta current={totals.cost} previous={previous?.cost} invert />}
           </Tile>
-          <Tile label={t('grossProfit')} value={fmt(totals?.profit ?? 0)} icon={PiggyBank} tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
+          <Tile label={t('profit')} value={fmt(totals?.profit ?? 0)} icon={PiggyBank} tone="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">
             {compare && totals && <Delta current={totals.profit} previous={previous?.profit} />}
-            {missingCostCount > 0 && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{t('incomplete')}</p>}
           </Tile>
           <Tile label={t('margin')} value={pct(totals?.marginPct)} icon={Percent} tone="bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
             {compare && totals && previous && totals.marginPct != null && previous.marginPct != null && (
@@ -299,20 +274,6 @@ export default function ProfitPage() {
             )}
           </Tile>
         </div>
-
-        {categoryId ? (
-          <p className="mt-3 text-sm text-muted-foreground">{t('netProfitFiltered')}</p>
-        ) : (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Tile label={t('expenses')} value={fmt(totals?.expenses ?? 0)} icon={Receipt} tone="bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">
-              {compare && totals && <Delta current={totals.expenses ?? 0} previous={previous?.expenses ?? undefined} invert />}
-            </Tile>
-            <Tile label={t('netProfit')} value={fmt(totals?.netProfit ?? 0)} icon={PiggyBank} tone="bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300">
-              {compare && totals && <Delta current={totals.netProfit ?? 0} previous={previous?.netProfit ?? undefined} />}
-              {missingCostCount > 0 && <p className="text-xs font-medium text-amber-700 dark:text-amber-300">{t('incomplete')}</p>}
-            </Tile>
-          </div>
-        )}
 
         {missingCostCount > 0 && (
           <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-300/60 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-200">
@@ -326,9 +287,9 @@ export default function ProfitPage() {
 
         <div className="mt-5 grid gap-5 xl:grid-cols-3">
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm xl:col-span-2">
-            <h2 className="mb-3 font-semibold text-foreground">{report?.hourly ? t('hourlyTitle') : t('trendTitle')}</h2>
+            <h2 className="mb-3 font-semibold text-foreground">{t('trendTitle')}</h2>
             {report && report.series.some((p) => p.netSales !== 0 || p.cost !== 0) ? (
-              <ProfitTrendChart series={report.hourly ?? report.series} labelFor={report.hourly ? (hour) => `${hour}:00` : periodLabel} />
+              <ProfitTrendChart series={report.series} labelFor={periodLabel} />
             ) : (
               <p className="py-16 text-center text-sm text-muted-foreground">{t('noData')}</p>
             )}
@@ -337,8 +298,6 @@ export default function ProfitPage() {
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
             <h2 className="mb-3 font-semibold text-foreground">{t('highlights')}</h2>
             <dl className="space-y-3 text-sm">
-              {comparablePeriods && (
-                <>
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">{t('bestPeriod')}</dt>
                 <dd className="text-end font-medium text-foreground">{report?.bestPeriod ? `${periodLabel(report.bestPeriod.period)} · ${fmt(report.bestPeriod.profit)}` : '—'}</dd>
@@ -347,8 +306,6 @@ export default function ProfitPage() {
                 <dt className="text-muted-foreground">{t('worstPeriod')}</dt>
                 <dd className="text-end font-medium text-foreground">{report?.worstPeriod ? `${periodLabel(report.worstPeriod.period)} · ${fmt(report.worstPeriod.profit)}` : '—'}</dd>
               </div>
-                </>
-              )}
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">{t('orders')}</dt>
                 <dd className="font-medium text-foreground">{totals?.orders ?? 0}</dd>
@@ -361,12 +318,6 @@ export default function ProfitPage() {
                 <dt className="text-muted-foreground">{t('profitPerOrder')}</dt>
                 <dd className="font-medium text-foreground">{totals && totals.orders > 0 ? fmt(totals.profit / totals.orders) : '—'}</dd>
               </div>
-              {productHighlights.map(({ label, row }) => (
-                <div key={label} className="flex items-center justify-between gap-3">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="min-w-0 truncate text-end font-medium text-foreground">{row?.name ?? '—'}</dd>
-                </div>
-              ))}
             </dl>
             {products.length > 0 && (
               <>
@@ -399,8 +350,6 @@ export default function ProfitPage() {
                     <th className="px-3 py-2.5 text-end font-medium">{t('netSales')}</th>
                     <th className="px-3 py-2.5 text-end font-medium">{t('cost')}</th>
                     <th className="px-3 py-2.5 text-end font-medium">{t('profit')}</th>
-                    <th className="px-3 py-2.5 text-end font-medium">{t('unitCost')}</th>
-                    <th className="px-3 py-2.5 text-end font-medium">{t('unitProfit')}</th>
                     <th className="px-5 py-2.5 text-end font-medium">{t('margin')}</th>
                   </tr>
                 </thead>
@@ -419,8 +368,6 @@ export default function ProfitPage() {
                       <td className="px-3 py-2.5 text-end tabular-nums">{fmt(row.netSales)}</td>
                       <td className="px-3 py-2.5 text-end tabular-nums">{fmt(row.cost)}</td>
                       <td className={`px-3 py-2.5 text-end font-semibold tabular-nums ${row.profit < 0 ? 'text-red-600' : 'text-foreground'}`}>{fmt(row.profit)}</td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{row.quantity > 0 && !row.missingCost ? fmt(row.cost / row.quantity) : '—'}</td>
-                      <td className="px-3 py-2.5 text-end tabular-nums">{row.quantity > 0 && !row.missingCost ? fmt(row.profit / row.quantity) : '—'}</td>
                       <td className="px-5 py-2.5 text-end tabular-nums">{pct(row.marginPct)}</td>
                     </tr>
                   ))}
@@ -429,43 +376,6 @@ export default function ProfitPage() {
             </div>
           )}
         </section>
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {([['staffTitle', report?.staff], ['customersTitle', report?.customers]] as const).map(([title, rows]) => (
-            <section key={title} className="overflow-x-auto rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <h2 className="mb-3 font-semibold text-foreground">{t(title)}</h2>
-              {!rows?.length ? (
-                <p className="py-6 text-center text-sm text-muted-foreground">{t('noData')}</p>
-              ) : (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-border text-xs uppercase text-muted-foreground">
-                      <th className="py-2 text-start font-medium">{t('colName')}</th>
-                      <th className="px-2 py-2 text-end font-medium">{t('orders')}</th>
-                      <th className="px-2 py-2 text-end font-medium">{t('netSales')}</th>
-                      <th className="py-2 text-end font-medium">{t('avgOrder')}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {rows.map((row) => (
-                      <tr key={row.id}>
-                        <td className="py-2 font-medium text-foreground">
-                          {row.name}
-                          {title === 'customersTitle' && row.orders > 1 && <span className="ms-2 text-xs text-brand">{t('repeatCustomer')}</span>}
-                        </td>
-                        <td className="px-2 py-2 text-end tabular-nums">{row.orders}</td>
-                        <td className="px-2 py-2 text-end tabular-nums">{fmt(row.netSales)}</td>
-                        <td className="py-2 text-end tabular-nums">{fmt(row.averageOrder)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </section>
-          ))}
-        </div>
-
-        <ExpensesSection startDate={range.start} endDate={range.end} today={todayLocal} onChange={() => setExpensesVersion((value) => value + 1)} />
       </div>
     </div>
   );

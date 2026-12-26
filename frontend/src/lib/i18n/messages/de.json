@@ -351,8 +351,7 @@
     "reportOpeningWhatsAppWeb": "WhatsApp mit Bericht wird geöffnet...",
     "salesSummary": "UMSATZÜBERSICHT",
     "paymentBreakdown": "ZAHLUNGEN",
-    "drawerReconciliation": "KASSENABSTIMMUNG",
-    "lowStockSupplies": "Zutaten werden knapp"
+    "drawerReconciliation": "KASSENABSTIMMUNG"
   },
   "inventory": {
     "tabSupplies": "Vorräte",
@@ -2248,8 +2247,7 @@
     "clearSalesCounts": "Zu löschen: {orders} Bestellungen, {bills} Rechnungen, {refunds} Erstattungen, {closures} Tagesabschlüsse.",
     "clearSalesMasterPinPrompt": "Gib die Master-PIN des Geräts ein, um alle Verkaufsdaten zu löschen.",
     "clearSalesFailed": "Verkaufsdaten konnten nicht gelöscht werden",
-    "clearSalesDone": "Verkaufsdaten gelöscht ({orders} Bestellungen entfernt).",
-    "clearSalesExpenses": "Erfasste Ausgaben werden ebenfalls gelöscht."
+    "clearSalesDone": "Verkaufsdaten gelöscht ({orders} Bestellungen entfernt)."
   },
   "setup": {
     "alreadyCompleted": "Die Ersteinrichtung wurde bereits abgeschlossen. Weiterleitung zur Anmeldung…",
@@ -3092,31 +3090,6 @@
     "missingCostHint": "Für dieses Produkt sind keine Kosten hinterlegt, daher entspricht der Gewinn dem Umsatz.",
     "missingCostBanner": "{count, plural, one {Für # Produkt sind} other {Für # Produkte sind}} keine Kosten hinterlegt, was den Gewinn überschätzt.",
     "setCosts": "Kosten festlegen",
-    "loadFailed": "Bericht konnte nicht geladen werden",
-    "grossProfit": "Rohgewinn",
-    "netProfit": "Reingewinn",
-    "expenses": "Ausgaben",
-    "addExpense": "Ausgabe hinzufügen",
-    "expenseDate": "Datum",
-    "expenseCategory": "Kategorie (Miete, Gehalt…)",
-    "expenseAmount": "Betrag",
-    "expenseNote": "Notiz",
-    "noExpenses": "Keine Ausgaben in diesem Zeitraum.",
-    "deleteExpenseConfirm": "Diese Ausgabe löschen?",
-    "registerPayouts": "Bargeld aus der Kasse",
-    "addAsExpense": "Als Ausgabe erfassen",
-    "netProfitFiltered": "Bei ausgewählter Kategorie wird der Reingewinn ausgeblendet.",
-    "incomplete": "Unvollständig: Bei manchen Produkten fehlen die Kosten.",
-    "unitCost": "Kosten pro Stück",
-    "unitProfit": "Gewinn pro Stück",
-    "hourlyTitle": "Umsatz nach Stunde",
-    "bestSeller": "Meistverkauft",
-    "mostProfitable": "Am profitabelsten",
-    "lowestMargin": "Niedrigste Marge",
-    "staffTitle": "Personal",
-    "customersTitle": "Kunden",
-    "colName": "Bezeichnung",
-    "avgOrder": "Ø Bestellwert",
-    "repeatCustomer": "Wiederkehrend"
+    "loadFailed": "Bericht konnte nicht geladen werden"
   }
 }
