@@ -372,6 +372,16 @@ export default function ProfitPage() {
                     <th className="px-5 py-2.5 text-end font-medium">{t('margin')}</th>
                   </tr>
                 </thead>
+                <tbody>
+                  <tr data-testid="profit-products-total" className="border-b-2 border-border bg-muted/40 font-semibold text-foreground">
+                    <td className="px-5 py-3">{t('total')}</td>
+                    <td className="px-3 py-3 text-end tabular-nums">{Math.round(productTotals.quantity * 1000) / 1000}</td>
+                    <td className="px-3 py-3 text-end tabular-nums">{fmt(productTotals.netSales)}</td>
+                    <td className="px-3 py-3 text-end tabular-nums">{fmt(productTotals.cost)}</td>
+                    <td className={`px-3 py-3 text-end tabular-nums ${productTotals.profit < 0 ? 'text-red-600' : ''}`}>{fmt(productTotals.profit)}</td>
+                    <td className="px-5 py-3 text-end tabular-nums">{pct(productTotals.netSales > 0 ? (productTotals.profit / productTotals.netSales) * 100 : null)}</td>
+                  </tr>
+                </tbody>
                 <tbody className="divide-y divide-border">
                   {products.map((row) => (
                     <tr key={row.productId}>
@@ -391,16 +401,6 @@ export default function ProfitPage() {
                     </tr>
                   ))}
                 </tbody>
-                <tfoot>
-                  <tr data-testid="profit-products-total" className="border-t-2 border-border bg-muted/40 font-semibold text-foreground">
-                    <td className="px-5 py-3">{t('total')}</td>
-                    <td className="px-3 py-3 text-end tabular-nums">{Math.round(productTotals.quantity * 1000) / 1000}</td>
-                    <td className="px-3 py-3 text-end tabular-nums">{fmt(productTotals.netSales)}</td>
-                    <td className="px-3 py-3 text-end tabular-nums">{fmt(productTotals.cost)}</td>
-                    <td className={`px-3 py-3 text-end tabular-nums ${productTotals.profit < 0 ? 'text-red-600' : ''}`}>{fmt(productTotals.profit)}</td>
-                    <td className="px-5 py-3 text-end tabular-nums">{pct(productTotals.netSales > 0 ? (productTotals.profit / productTotals.netSales) * 100 : null)}</td>
-                  </tr>
-                </tfoot>
               </table>
             </div>
           )}

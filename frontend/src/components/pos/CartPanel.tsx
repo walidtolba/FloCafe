@@ -284,7 +284,7 @@ export default function CartPanel({ tables, submitting, cartTabsBusy = false, on
 
   const isDrawer = variant === 'drawer';
   const [extrasOpen, setExtrasOpen] = useState<Record<string, boolean>>({});
-  const isExtrasOpen = (item: CartItem) => extrasOpen[item.id] ?? chipExtras(item).length <= COLLAPSE_EXTRAS_ABOVE;
+  const isExtrasOpen = (item: CartItem) => extrasOpen[item.product.id] ?? chipExtras(item).length <= COLLAPSE_EXTRAS_ABOVE;
   const boxIds = new Set(boxExtraProducts.map((p) => p.id));
   const mealItems = cart.items.filter((item) => !boxIds.has(item.product.id));
   const hasBoxExtras = mealItems.length > 0 && boxExtraProducts.length > 0;
@@ -479,7 +479,7 @@ export default function CartPanel({ tables, submitting, cartTabsBusy = false, on
                   {chipExtras(item).length > 0 && (
                     <button
                       type="button"
-                      onClick={() => setExtrasOpen((prev) => ({ ...prev, [item.id]: !isExtrasOpen(item) }))}
+                      onClick={() => setExtrasOpen((prev) => ({ ...prev, [item.product.id]: !isExtrasOpen(item) }))}
                       className={`touch-target -mt-2 shrink-0 rounded-full transition-colors hover:bg-muted active:bg-muted ${isExtrasOpen(item) ? 'text-brand' : 'text-muted-foreground'}`}
                       aria-expanded={isExtrasOpen(item)}
                       aria-label={t(isExtrasOpen(item) ? 'hideExtras' : 'showExtras')}
