@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Turning this off deactivates every variant of this product. Historical orders keep them.",
     "addonAppliesToCategories": "Available in categories",
     "selectAll": "Select all",
-    "clearAll": "Clear"
+    "clearAll": "Clear",
+    "allStock": "All stock",
+    "inStock": "In stock"
   },
   "receipt": {
     "amount": "Amount",

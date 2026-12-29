@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Al desactivarlo se desactivarán todas las variantes de este producto. Los pedidos anteriores las conservan.",
     "addonAppliesToCategories": "Disponible en categorías",
     "selectAll": "Seleccionar todo",
-    "clearAll": "Borrar"
+    "clearAll": "Borrar",
+    "allStock": "Todo el inventario",
+    "inStock": "En existencias"
   },
   "receipt": {
     "amount": "Monto",

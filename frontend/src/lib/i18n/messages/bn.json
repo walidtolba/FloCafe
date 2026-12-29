@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "এটি বন্ধ করলে এই পণ্যের সব ভ্যারিয়েন্ট নিষ্ক্রিয় হয়ে যাবে। পুরোনো অর্ডারে সেগুলো থাকবে।",
     "addonAppliesToCategories": "ক্যাটাগরিতে পাওয়া যায়",
     "selectAll": "সব নির্বাচন করুন",
-    "clearAll": "পরিষ্কার করুন"
+    "clearAll": "পরিষ্কার করুন",
+    "allStock": "সব স্টক",
+    "inStock": "স্টকে আছে"
   },
   "receipt": {
     "amount": "পরিমাণ",

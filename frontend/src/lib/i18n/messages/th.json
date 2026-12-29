@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "การปิดตัวนี้จะปิดใช้งานตัวเลือกทั้งหมดของสินค้านี้ คำสั่งซื้อเดิมจะยังคงอยู่",
     "addonAppliesToCategories": "มีในหมวดหมู่",
     "selectAll": "เลือกทั้งหมด",
-    "clearAll": "ล้าง"
+    "clearAll": "ล้าง",
+    "allStock": "สต็อกทั้งหมด",
+    "inStock": "มีสินค้า"
   },
   "receipt": {
     "amount": "จำนวนเงิน",

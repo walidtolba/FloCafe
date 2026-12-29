@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "關閉後將停用該商品的所有變體，歷史訂單仍會保留。",
     "addonAppliesToCategories": "適用分類",
     "selectAll": "全選",
-    "clearAll": "清除"
+    "clearAll": "清除",
+    "allStock": "全部庫存",
+    "inStock": "有庫存"
   },
   "receipt": {
     "amount": "金額",

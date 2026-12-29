@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Nëse e çaktivizoni, do të çaktivizohen të gjitha variantet e këtij produkti. Porositë e vjetra i ruajnë.",
     "addonAppliesToCategories": "E disponueshme në kategori",
     "selectAll": "Zgjidh të gjitha",
-    "clearAll": "Pastro"
+    "clearAll": "Pastro",
+    "allStock": "I gjithë stoku",
+    "inStock": "Në stok"
   },
   "receipt": {
     "amount": "Shuma",

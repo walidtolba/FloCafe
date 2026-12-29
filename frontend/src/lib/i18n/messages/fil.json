@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Kapag pinatay ito, made-deactivate ang lahat ng variant ng produktong ito. Nananatili ang dating mga order.",
     "addonAppliesToCategories": "Available sa mga kategorya",
     "selectAll": "Piliin lahat",
-    "clearAll": "I-clear"
+    "clearAll": "I-clear",
+    "allStock": "Lahat ng stock",
+    "inStock": "May stock"
   },
   "receipt": {
     "amount": "Halaga",

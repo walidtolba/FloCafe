@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "끄면 이 상품의 모든 옵션이 비활성화됩니다. 기존 주문에는 그대로 남습니다.",
     "addonAppliesToCategories": "적용 카테고리",
     "selectAll": "모두 선택",
-    "clearAll": "지우기"
+    "clearAll": "지우기",
+    "allStock": "전체 재고",
+    "inStock": "재고 있음"
   },
   "receipt": {
     "amount": "금액",

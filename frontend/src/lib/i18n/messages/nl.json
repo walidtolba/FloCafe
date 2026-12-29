@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Als u dit uitschakelt, worden alle varianten van dit product gedeactiveerd. Eerdere bestellingen behouden ze.",
     "addonAppliesToCategories": "Beschikbaar in categorieën",
     "selectAll": "Alles selecteren",
-    "clearAll": "Wissen"
+    "clearAll": "Wissen",
+    "allStock": "Alle voorraad",
+    "inStock": "Op voorraad"
   },
   "receipt": {
     "amount": "Bedrag",

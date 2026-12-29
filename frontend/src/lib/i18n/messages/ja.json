@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "オフにするとこの商品のすべてのバリアントが無効になります。過去の注文には残ります。",
     "addonAppliesToCategories": "対象カテゴリ",
     "selectAll": "すべて選択",
-    "clearAll": "クリア"
+    "clearAll": "クリア",
+    "allStock": "すべての在庫",
+    "inStock": "在庫あり"
   },
   "receipt": {
     "amount": "金額",

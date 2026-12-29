@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "इसे बंद करने पर इस उत्पाद के सभी वेरिएंट निष्क्रिय हो जाएँगे। पुराने ऑर्डर उन्हें बनाए रखेंगे।",
     "addonAppliesToCategories": "श्रेणियों में उपलब्ध",
     "selectAll": "सभी चुनें",
-    "clearAll": "साफ़ करें"
+    "clearAll": "साफ़ करें",
+    "allStock": "सभी स्टॉक",
+    "inStock": "स्टॉक में"
   },
   "receipt": {
     "amount": "रकम",

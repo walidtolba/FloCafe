@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Bunu kapatırsanız bu ürünün tüm varyantları devre dışı bırakılır. Eski siparişler korunur.",
     "addonAppliesToCategories": "Kategorilerde mevcut",
     "selectAll": "Tümünü seç",
-    "clearAll": "Temizle"
+    "clearAll": "Temizle",
+    "allStock": "Tüm stok",
+    "inStock": "Stokta"
   },
   "receipt": {
     "amount": "Tutar",

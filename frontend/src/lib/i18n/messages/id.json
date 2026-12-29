@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Mematikannya akan menonaktifkan semua varian produk ini. Pesanan lama tetap menyimpannya.",
     "addonAppliesToCategories": "Tersedia di kategori",
     "selectAll": "Pilih semua",
-    "clearAll": "Hapus"
+    "clearAll": "Hapus",
+    "allStock": "Semua stok",
+    "inStock": "Tersedia"
   },
   "receipt": {
     "amount": "Jumlah",

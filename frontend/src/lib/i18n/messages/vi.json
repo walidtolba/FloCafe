@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Tắt mục này sẽ vô hiệu hóa mọi biến thể của sản phẩm này. Các đơn hàng cũ vẫn giữ chúng.",
     "addonAppliesToCategories": "Có trong các danh mục",
     "selectAll": "Chọn tất cả",
-    "clearAll": "Xóa chọn"
+    "clearAll": "Xóa chọn",
+    "allStock": "Tất cả tồn kho",
+    "inStock": "Còn hàng"
   },
   "receipt": {
     "amount": "Số tiền",

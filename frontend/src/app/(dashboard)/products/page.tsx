@@ -105,6 +105,9 @@ export default function ProductsPage() {
   const t = useTranslations('products');
   const tCommon = useTranslations('common');
   const tPos = useTranslations('pos');
+  const tOrders = useTranslations('orders');
+  const tInventory = useTranslations('inventory');
+  const tProfit = useTranslations('profit');
 
   // Translate a raw tag string: known tags go through the `pos` namespace;
   // custom tags render a formatted name (reuses DietaryBadge's tagLabel).
@@ -149,6 +152,10 @@ export default function ProductsPage() {
   });
   const [imageTouched, setImageTouched] = useState(false);
   const [search, setSearch] = useState('');
+  const [filterCategory, setFilterCategory] = useState('');
+  const [filterStatus, setFilterStatus] = useState<'' | 'active' | 'inactive'>('');
+  const [filterStock, setFilterStock] = useState<'' | 'in' | 'low' | 'out'>('');
+  const [filterNoCost, setFilterNoCost] = useState(false);
 
   const [showCsvModal, setShowCsvModal] = useState(false);
   const [showPrintMenuModal, setShowPrintMenuModal] = useState(false);
@@ -697,15 +704,36 @@ export default function ProductsPage() {
   const normalizedSearch = search.trim().toLowerCase();
   const matchesSearch = (fields: Array<string | null | undefined>) =>
     fields.some((field) => typeof field === 'string' && field.toLowerCase().includes(normalizedSearch));
-  const visibleProducts = normalizedSearch === ''
-    ? products
-    : products.filter((product) => matchesSearch([
-        product.name,
-        product.sku,
-        product.barcode,
-        product.category?.name,
-        categories.find((c) => String(c.id) === String(product.category_id || product.category?.id))?.name,
-      ]));
+  const stockState = (product: Product) => {
+    if (!product.track_inventory) return null;
+    if (product.stock_quantity <= 0) return 'out';
+    return product.stock_quantity <= (product.low_stock_threshold || 0) ? 'low' : 'in';
+  };
+  const hasNoCost = (product: Product) => {
+    const variants = (product.variants || []).filter((variant) => variant.is_active);
+    return variants.length > 0
+      ? variants.some((variant) => !(variant.cost_price ?? product.cost))
+      : !product.cost;
+  };
+  const hasProductFilters = Boolean(filterCategory || filterStatus || filterStock || filterNoCost);
+  const clearProductFilters = () => {
+    setFilterCategory('');
+    setFilterStatus('');
+    setFilterStock('');
+    setFilterNoCost(false);
+  };
+  const visibleProducts = products.filter((product) =>
+    (!filterCategory || String(product.category_id || product.category?.id) === filterCategory)
+    && (!filterStatus || Boolean(product.is_active) === (filterStatus === 'active'))
+    && (!filterStock || stockState(product) === filterStock)
+    && (!filterNoCost || hasNoCost(product))
+    && (normalizedSearch === '' || matchesSearch([
+      product.name,
+      product.sku,
+      product.barcode,
+      product.category?.name,
+      categories.find((c) => String(c.id) === String(product.category_id || product.category?.id))?.name,
+    ])));
   const visibleCategories = normalizedSearch === ''
     ? categories
     : categories.filter((category) => matchesSearch([category.name, category.description]));
@@ -772,7 +800,33 @@ export default function ProductsPage() {
         </TabsList>
 
         <TabsContent value="products" className="dashboard-scroll-pane flex min-h-0 flex-1 flex-col">
-          <div className="flex shrink-0 justify-end gap-2 mb-4">
+          <div className="flex shrink-0 flex-wrap justify-end gap-2 mb-4">
+            <div data-testid="product-filters" className="me-auto flex flex-wrap items-center gap-2">
+              <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm" aria-label={t('columnCategory')}>
+                <option value="">{tOrders('allCategories')}</option>
+                {categories.map((c) => <option key={c.id} value={String(c.id)}>{c.name}</option>)}
+              </select>
+              <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value as typeof filterStatus)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm" aria-label={t('columnStatus')}>
+                <option value="">{tOrders('allStatuses')}</option>
+                <option value="active">{tCommon('active')}</option>
+                <option value="inactive">{tCommon('inactive')}</option>
+              </select>
+              <select value={filterStock} onChange={(e) => setFilterStock(e.target.value as typeof filterStock)} className="h-9 rounded-lg border border-border bg-card px-2 text-sm" aria-label={t('columnStock')}>
+                <option value="">{t('allStock')}</option>
+                <option value="in">{t('inStock')}</option>
+                <option value="low">{tInventory('lowStock')}</option>
+                <option value="out">{tPos('outOfStock')}</option>
+              </select>
+              <label className="flex items-center gap-2 text-sm text-foreground">
+                <input type="checkbox" checked={filterNoCost} onChange={(e) => setFilterNoCost(e.target.checked)} className="size-4 accent-[var(--brand)]" />
+                {tProfit('missingCost')}
+              </label>
+              {hasProductFilters && (
+                <Button variant="ghost" onClick={clearProductFilters}>
+                  <X size={14} className="me-1" /> {tCommon('clear')}
+                </Button>
+              )}
+            </div>
             {isOwnerOrManager && taxCategories.length > 0 && (
               <Button variant="outline" onClick={() => { setBulkTaxCategoryId(''); setShowBulkTaxModal(true); }}>
                 {t('assignTaxCategory')}
@@ -930,7 +984,7 @@ export default function ProductsPage() {
           </tbody>
         </table>
         {visibleProducts.length === 0 && (
-          <p className="text-center text-muted-foreground py-12">{normalizedSearch === '' ? t('empty') : tCommon('noResults')}</p>
+          <p className="text-center text-muted-foreground py-12">{normalizedSearch === '' && !hasProductFilters ? t('empty') : tCommon('noResults')}</p>
         )}
       </div>
 

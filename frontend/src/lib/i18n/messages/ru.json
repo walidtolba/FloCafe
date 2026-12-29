@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "Если выключить, будут отключены все варианты этого товара. В прежних заказах они сохранятся.",
     "addonAppliesToCategories": "Доступно в категориях",
     "selectAll": "Выбрать все",
-    "clearAll": "Очистить"
+    "clearAll": "Очистить",
+    "allStock": "Все остатки",
+    "inStock": "В наличии"
   },
   "receipt": {
     "amount": "Сумма",

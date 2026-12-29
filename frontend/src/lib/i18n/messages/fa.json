@@ -1296,7 +1296,9 @@
     "variantRemoveAllConfirm": "با خاموش کردن این، همه گزینه‌های این محصول غیرفعال می‌شوند. سفارش‌های قبلی آن‌ها را نگه می‌دارند.",
     "addonAppliesToCategories": "موجود در دسته‌بندی‌ها",
     "selectAll": "انتخاب همه",
-    "clearAll": "پاک کردن"
+    "clearAll": "پاک کردن",
+    "allStock": "همهٔ موجودی",
+    "inStock": "موجود"
   },
   "receipt": {
     "amount": "مبلغ",
